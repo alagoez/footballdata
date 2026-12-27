@@ -1,0 +1,151 @@
+{
+  "tuning_grid": [
+    {
+      "sigma_meas": 0.3,
+      "sigma_acc": 1.0,
+      "gate": 1.5,
+      "coverage_pct": 90.88322988925398,
+      "unmatched_tracks_per_frame": 10.256024096385541,
+      "position_rmse_m": 0.7132333425030799,
+      "id_switches_per_min": 388.0522088353414
+    },
+    {
+      "sigma_meas": 0.3,
+      "sigma_acc": 1.0,
+      "gate": 2.5,
+      "coverage_pct": 90.17433369843009,
+      "unmatched_tracks_per_frame": 9.931392235609103,
+      "position_rmse_m": 0.7753758636416603,
+      "id_switches_per_min": 227.40963855421685
+    },
+    {
+      "sigma_meas": 0.3,
+      "sigma_acc": 3.0,
+      "gate": 1.5,
+      "coverage_pct": 91.02166240720457,
+      "unmatched_tracks_per_frame": 9.97657295850067,
+      "position_rmse_m": 0.6165053636498401,
+      "id_switches_per_min": 290.66265060240966
+    },
+    {
+      "sigma_meas": 0.3,
+      "sigma_acc": 3.0,
+      "gate": 2.5,
+      "coverage_pct": 90.66873554825362,
+      "unmatched_tracks_per_frame": 9.5880187416332,
+      "position_rmse_m": 0.6350230483865861,
+      "id_switches_per_min": 179.21686746987953
+    },
+    {
+      "sigma_meas": 0.6,
+      "sigma_acc": 1.0,
+      "gate": 1.5,
+      "coverage_pct": 90.69459656809055,
+      "unmatched_tracks_per_frame": 10.53078982597055,
+      "position_rmse_m": 0.7750526468849228,
+      "id_switches_per_min": 470.3815261044177
+    },
+    {
+      "sigma_meas": 0.6,
+      "sigma_acc": 1.0,
+      "gate": 2.5,
+      "coverage_pct": 88.9193136181088,
+      "unmatched_tracks_per_frame": 10.46251673360107,
+      "position_rmse_m": 0.8897950738400996,
+      "id_switches_per_min": 291.6666666666667
+    },
+    {
+      "sigma_meas": 0.6,
+      "sigma_acc": 3.0,
+      "gate": 1.5,
+      "coverage_pct": 90.83607155896313,
+      "unmatched_tracks_per_frame": 10.153279785809906,
+      "position_rmse_m": 0.6798079067433921,
+      "id_switches_per_min": 351.40562248995985
+    },
+    {
+      "sigma_meas": 0.6,
+      "sigma_acc": 3.0,
+      "gate": 2.5,
+      "coverage_pct": 90.36600949251552,
+      "unmatched_tracks_per_frame": 9.821619812583668,
+      "position_rmse_m": 0.7272305579170579,
+      "id_switches_per_min": 199.7991967871486
+    },
+    {
+      "sigma_meas": 1.0,
+      "sigma_acc": 1.0,
+      "gate": 1.5,
+      "coverage_pct": 91.12358525009127,
+      "unmatched_tracks_per_frame": 10.683400267737618,
+      "position_rmse_m": 0.7892090743876967,
+      "id_switches_per_min": 531.6265060240964
+    },
+    {
+      "sigma_meas": 1.0,
+      "sigma_acc": 1.0,
+      "gate": 2.5,
+      "coverage_pct": 87.88487282463186,
+      "unmatched_tracks_per_frame": 10.809236947791165,
+      "position_rmse_m": 0.9255041542875095,
+      "id_switches_per_min": 328.8152610441767
+    },
+    {
+      "sigma_meas": 1.0,
+      "sigma_acc": 3.0,
+      "gate": 1.5,
+      "coverage_pct": 90.66721431179262,
+      "unmatched_tracks_per_frame": 10.352409638554217,
+      "position_rmse_m": 0.7248749012443827,
+      "id_switches_per_min": 403.1124497991968
+    },
+    {
+      "sigma_meas": 1.0,
+      "sigma_acc": 3.0,
+      "gate": 2.5,
+      "coverage_pct": 89.6251673360107,
+      "unmatched_tracks_per_frame": 10.071619812583668,
+      "position_rmse_m": 0.7999039155398381,
+      "id_switches_per_min": 222.38955823293173
+    }
+  ],
+  "chosen": {
+    "sigma_meas": 0.3,
+    "sigma_acc": 3.0,
+    "gate_m": 2.5
+  },
+  "test_second_half": {
+    "No motion model (defaults)": {
+      "coverage_pct": 94.18583424607522,
+      "unmatched_tracks_per_frame": 7.389892904953146,
+      "position_rmse_m": 0.48738385350812197,
+      "id_switches_per_min": 207.83132530120483
+    },
+    "Kalman (simulation defaults)": {
+      "coverage_pct": 96.84343434343434,
+      "unmatched_tracks_per_frame": 9.019076305220883,
+      "position_rmse_m": 0.5485775949539061,
+      "id_switches_per_min": 211.84738955823292
+    },
+    "Kalman (tuned on first half)": {
+      "coverage_pct": 96.85560423512231,
+      "unmatched_tracks_per_frame": 8.635876840696119,
+      "position_rmse_m": 0.5594809384557412,
+      "id_switches_per_min": 77.81124497991968
+    },
+    "No motion model (same gate)": {
+      "coverage_pct": 96.3170865279299,
+      "unmatched_tracks_per_frame": 8.6285140562249,
+      "position_rmse_m": 0.5054088408810258,
+      "id_switches_per_min": 97.38955823293173
+    }
+  },
+  "frames_tune": [
+    0,
+    2987
+  ],
+  "frames_test": [
+    2988,
+    5975
+  ]
+}

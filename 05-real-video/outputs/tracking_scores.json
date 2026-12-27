@@ -1,0 +1,35 @@
+{
+  "calibration": {
+    "keypoints": 65,
+    "smoothing": 0.0,
+    "loo_median_m": 1.853257653795255,
+    "loo_p90_m": 5.372600364405412
+  },
+  "mask": {
+    "detections_per_frame_before": 36.302543507362785,
+    "detections_per_frame_after": 28.64859437751004,
+    "recall_before": 0.8940610928562736,
+    "recall_after": 0.8886226725082147,
+    "extra_per_frame_after": 9.098895582329316
+  },
+  "tracking": {
+    "No motion model": {
+      "coverage_pct": 96.3170865279299,
+      "unmatched_tracks_per_frame": 8.6285140562249,
+      "position_rmse_m": 0.5054088408810258,
+      "id_switches_per_min": 97.38955823293173
+    },
+    "Kalman (simulation settings)": {
+      "coverage_pct": 96.84343434343434,
+      "unmatched_tracks_per_frame": 9.019076305220883,
+      "position_rmse_m": 0.5485775949539061,
+      "id_switches_per_min": 211.84738955823292
+    },
+    "Kalman (tuned on first half)": {
+      "coverage_pct": 96.85560423512231,
+      "unmatched_tracks_per_frame": 8.635876840696119,
+      "position_rmse_m": 0.5594809384557412,
+      "id_switches_per_min": 77.81124497991968
+    }
+  }
+}

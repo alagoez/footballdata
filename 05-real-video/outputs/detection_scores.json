@@ -1,0 +1,103 @@
+{
+  "whole": {
+    "0.2": {
+      "recall": 0.6473,
+      "unmatched_per_frame": 14.16
+    },
+    "0.25": {
+      "recall": 0.6111,
+      "unmatched_per_frame": 9.17
+    },
+    "0.3": {
+      "recall": 0.5669,
+      "unmatched_per_frame": 6.24
+    },
+    "0.35": {
+      "recall": 0.5115,
+      "unmatched_per_frame": 4.76
+    },
+    "0.4": {
+      "recall": 0.4454,
+      "unmatched_per_frame": 3.74
+    },
+    "0.45": {
+      "recall": 0.3724,
+      "unmatched_per_frame": 2.92
+    },
+    "0.5": {
+      "recall": 0.3009,
+      "unmatched_per_frame": 2.32
+    },
+    "0.6": {
+      "recall": 0.172,
+      "unmatched_per_frame": 1.39
+    },
+    "0.7": {
+      "recall": 0.0616,
+      "unmatched_per_frame": 0.58
+    }
+  },
+  "tiled": {
+    "0.2": {
+      "recall": 0.9529,
+      "unmatched_per_frame": 38.39
+    },
+    "0.25": {
+      "recall": 0.9451,
+      "unmatched_per_frame": 23.38
+    },
+    "0.3": {
+      "recall": 0.9354,
+      "unmatched_per_frame": 15.72
+    },
+    "0.35": {
+      "recall": 0.9237,
+      "unmatched_per_frame": 11.21
+    },
+    "0.4": {
+      "recall": 0.9074,
+      "unmatched_per_frame": 8.18
+    },
+    "0.45": {
+      "recall": 0.884,
+      "unmatched_per_frame": 6.39
+    },
+    "0.5": {
+      "recall": 0.8504,
+      "unmatched_per_frame": 5.34
+    },
+    "0.6": {
+      "recall": 0.7574,
+      "unmatched_per_frame": 4.3
+    },
+    "0.7": {
+      "recall": 0.615,
+      "unmatched_per_frame": 3.66
+    }
+  },
+  "recall_by_box_height_at_0.3": {
+    "whole": {
+      "[0, 30)": 0.0227,
+      "[30, 45)": 0.2907,
+      "[45, 60)": 0.7506,
+      "[60, 90)": 0.9571,
+      "[90, 1000)": 0.9845
+    },
+    "tiled": {
+      "[0, 30)": 0.6853,
+      "[30, 45)": 0.8958,
+      "[45, 60)": 0.9747,
+      "[60, 90)": 0.9939,
+      "[90, 1000)": 0.9994
+    }
+  },
+  "gt_boxes_by_height": {
+    "[0, 30)": 3664,
+    "[30, 45)": 58732,
+    "[45, 60)": 43043,
+    "[60, 90)": 20821,
+    "[90, 1000)": 5212
+  },
+  "frames": 5976,
+  "gt_boxes": 131472
+}
