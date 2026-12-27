@@ -1,0 +1,30 @@
+{
+  "Constant (training goal rate)": {
+    "log_loss": 0.2685433742578045,
+    "brier": 0.06978450276954003,
+    "auc": 0.5,
+    "xg_sum": 119.78726833199036,
+    "goals": 98
+  },
+  "Model A: distance + angle": {
+    "log_loss": 0.24824364319576328,
+    "brier": 0.06658870119296043,
+    "auc": 0.7053338748434698,
+    "xg_sum": 116.1327094889112,
+    "goals": 98
+  },
+  "Model B: + header, free kick, first time, pressure, defenders in cone, keeper position": {
+    "log_loss": 0.23691322618201496,
+    "brier": 0.06419939537949851,
+    "auc": 0.750363827122889,
+    "xg_sum": 109.19472995767103,
+    "goals": 98
+  },
+  "StatsBomb xG": {
+    "log_loss": 0.22511228927281637,
+    "brier": 0.061542100704847655,
+    "auc": 0.7867423088638441,
+    "xg_sum": 111.411970544,
+    "goals": 98
+  }
+}

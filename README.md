@@ -1,0 +1,28 @@
+# Football analytics portfolio
+
+Mechatronics engineer moving into football data analysis. Each folder answers one question with open data and ends in a published output.
+
+| Folder | Question | Data | Status |
+|---|---|---|---|
+| [`00-setup`](00-setup/) | Does the toolchain work end to end? A shot map of the Euro 2024 final. | Hudl StatsBomb open data | Done |
+| [`01-xg-model`](01-xg-model/) | How close can a simple logistic regression get to StatsBomb xG? It closes 73% of the gap on Euro 2024. | Hudl StatsBomb open data | Done |
+| `02-value-models` | Who progressed the ball most at Euro 2024 (xT vs VAEP)? | Hudl StatsBomb open data | Next |
+| `03-tracking` | How much space does a back line leave, and when (pitch control)? | Metrica, SkillCorner open data | Planned |
+
+![Euro 2024 final shot map](00-setup/outputs/euro2024_final_shot_map.png)
+
+## Setup
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows; on macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python 00-setup/first_shot_map.py
+```
+
+Data is streamed from the public sources on first run; nothing is stored in this repository.
+
+## Data credits
+
+- Event data: [Hudl StatsBomb open data](https://github.com/statsbomb/open-data)
+- Tracking data: [Metrica Sports sample data](https://github.com/metrica-sports/sample-data), [SkillCorner open data](https://skillcorner.github.io/opendata/)

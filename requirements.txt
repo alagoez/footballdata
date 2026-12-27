@@ -1,0 +1,11 @@
+statsbombpy==1.22.0
+mplsoccer==1.8.2
+kloppy==3.19.1
+socceraction==1.5.3
+pandas==2.3.3
+numpy==1.26.4
+matplotlib==3.11.2
+scikit-learn==1.10.0
+pyarrow==20.0.0  # pyarrow 21+ needs NumPy 2; socceraction keeps NumPy 1.26
+joblib==1.6.0
+jupyter
