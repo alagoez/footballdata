@@ -17,19 +17,22 @@
       "coverage_pct": 96.3170865279299,
       "unmatched_tracks_per_frame": 8.6285140562249,
       "position_rmse_m": 0.5054088408810258,
-      "id_switches_per_min": 97.38955823293173
+      "id_switches_per_min": 97.38955823293173,
+      "switches_to_new_track_per_min": 47.69076305220884
     },
     "Kalman (simulation settings)": {
       "coverage_pct": 96.84343434343434,
       "unmatched_tracks_per_frame": 9.019076305220883,
       "position_rmse_m": 0.5485775949539061,
-      "id_switches_per_min": 211.84738955823292
+      "id_switches_per_min": 211.84738955823292,
+      "switches_to_new_track_per_min": 149.09638554216866
     },
     "Kalman (tuned on first half)": {
       "coverage_pct": 96.85560423512231,
       "unmatched_tracks_per_frame": 8.635876840696119,
       "position_rmse_m": 0.5594809384557412,
-      "id_switches_per_min": 77.81124497991968
+      "id_switches_per_min": 77.81124497991968,
+      "switches_to_new_track_per_min": 39.1566265060241
     }
   }
 }

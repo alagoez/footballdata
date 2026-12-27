@@ -2,7 +2,7 @@
 
 **Question:** does the pipeline from project 04 hold up on real footage, and where does it break?
 
-**Answer:** detection works once the frame is tiled. RF-DETR Medium finds **93.5%** of players in six overlapping tiles, against 56.7% in one pass, because most players are only 30–60 px tall in a 4K panorama. Tracking is the weak point. Even tuned, the tracker swaps identities **78 times a minute** on held-out footage; that is 20% fewer than the same tracker without a motion model, far from the 2.5–3.4× gap seen in simulation.
+**Answer:** detection works once the frame is tiled. RF-DETR Medium finds **93.5%** of players in six overlapping tiles, against 56.7% in one pass, because most players are only 30–60 px tall in a 4K panorama. Tracking is the weak point. Even tuned, the tracker swaps identities **78 times a minute** on held-out footage; that is 20% fewer than the same tracker without a motion model, far from the 2.5–3.4× gap seen in simulation. Shirt colour and offline tracklet stitching bring it to **66** (−15%). Perfect team labels alone would only reach 69: most of the remaining switches are between teammates, which colour cannot separate.
 
 ## Data
 
@@ -59,9 +59,36 @@ The tracker is the one from [project 04](../04-broadcast-tracking/): Kalman pred
 - I first expected larger measurement noise to be the problem, since a single 0.9 m jump in a detection reads as a 20 m/s sprint to a filter that trusts it. The noise turned out to be modest: detections sit a median 0.27 m and a 90th-percentile 0.88 m from the true foot point. On the tuning half, raising the filter's measurement noise made switches worse.
 - The setting that mattered was the gate. Widening it from 1.5 m to 2.5 m halved the switches. After a few missed detections, a player can reappear further away on real footage than in the simulation.
 
+## 4. Shirt colour and tracklet stitching
+
+Players are 15–30 px wide here, too small for a learned re-identification model or for reading shirt numbers. Shirt colour is still visible.
+
+- [`shirt_colour.py`](shirt_colour.py) takes the torso of every box (20–50% of its height, middle 60% of its width), drops grass pixels, and keeps a coarse 3 × 4 × 4 Lab colour histogram. A median colour was not enough: it pulled white shirts in shadow towards blue, and 20–39% of the frames of each white-shirted player fell in the blue cluster.
+- [`team_tracking.py`](team_tracking.py) trains a logistic regression on the ground-truth boxes of the **first second only** (25 frames). That stands for what an operator does once at kick-off: name the two teams and the keepers. Three classes: blue, white, goalkeepers. On the second half it is right for **94.8%** of the detections that sit on a player.
+- The tracker adds `w_team` × P(different team) to the distance cost. The gate still uses distance alone, so colour can reorder nearby candidates but never pulls a track across the pitch. `w_team` = 2 m was chosen on the first half.
+
+Splitting the switches showed two different failures. In about half of them, the track is lost and a new one is born (fragmentation); in the other half, two existing tracks swap players. Colour targets the swaps between teams. For fragmentation, an offline **stitching** step links the end of a lost track to the start of a later one: within 2 s, within reach at 7 m/s, with the same team cost. It needs the whole clip, so it is for analysis after the match, not for live use. Its settings were also chosen on the first half.
+
+| Last 2 minutes | Switches per minute | of which to the other team | to a newly born track | Players within 2 m |
+|---|---|---|---|---|
+| Kalman, position only | 78 | 26 | 39 | 96.9% |
+| + shirt colour | 75 | **18** | 44 | 96.8% |
+| + perfect team labels (ceiling) | 69 | 16 | 43 | 97.1% |
+| Stitching, position only | 70 | 29 | 23 | 96.9% |
+| **+ shirt colour + stitching** | **66** | 24 | **23** | 96.8% |
+
+![Team tracking](outputs/team_tracking.png)
+
+**What this says:**
+
+- Colour cut switches to the other team by 31%, from 26 to 18 a minute, close to the 16 that perfect team labels give. The classifier is not the bottleneck.
+- Even perfect team labels leave 69 switches a minute. The rest are between teammates in the same shirt, so team colour cannot fix them, whatever the classifier.
+- Stitching halved the fragmentation, from 39 to 23 a minute. It also made some wrong links across teams (18 → 24); the team cost in stitching is soft, and a hard rule for confident labels is an obvious next try.
+- The first 2 minutes are much harder than the last 2 (about 145 switches a minute on the tuning half against 66–78 on the test half), so these numbers come from one clip and one match.
+
 ## What would help next
 
-1. **Appearance:** shirt colour, and jersey numbers where readable, to keep identities apart when players cross; most remaining switches happen in crowds.
+1. **Separate teammates:** the remaining switches are within a team. That needs either a higher-resolution view (to read shirt numbers) or a stronger motion model in crowds, for example one that keeps a player's direction through a collision.
 2. **Fine-tune the detector** on the six training matches of SoccerTrack v2, with classes for players, goalkeepers and referees. That removes most non-player detections, and the score can stay on the benchmark's own split.
 3. **Check the mapping** against the dataset's game-state annotations in metres, and score on a second match.
 
@@ -75,6 +102,8 @@ The tracker is the one from [project 04](../04-broadcast-tracking/): Kalman pred
 python 05-real-video/evaluate_detection.py
 python 05-real-video/tune_tracker.py
 python 05-real-video/track_and_score.py
+.venv-cv/Scripts/python 05-real-video/shirt_colour.py   # ~2 minutes
+python 05-real-video/team_tracking.py                    # ~8 minutes
 ```
 
 Data: SoccerTrack v2 (CC BY 4.0), Scott et al., 2025.

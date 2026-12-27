@@ -52,10 +52,14 @@ def boxes_to_feet(df, cols=("x1", "y1", "x2", "y2")):
     return np.c_[(x1 + x2) / 2, y2]
 
 
-def score(out_frames, gt_xy, thresh=2.0):
-    """CLEAR-MOT-style: keep last frame's valid correspondences, Hungarian for the rest."""
+def score(out_frames, gt_xy, thresh=2.0, gt_team=None):
+    """CLEAR-MOT-style: keep last frame's valid correspondences, Hungarian for the rest.
+    With gt_team (per frame, team of each ground-truth box), a switch counts as cross-team when the new track
+    was last matched to a player of the other team. A switch "to a new track" means the player's identity moved
+    to a track that had never been matched before: the old track was lost and a fresh one was born (fragmentation),
+    rather than two existing tracks swapping players."""
     matched = total = n_out = 0
-    sq, last_id, switches = [], {}, 0
+    sq, last_id, switches, cross, track_team, fresh, seen = [], {}, 0, 0, {}, 0, set()
     for f, out in enumerate(out_frames):
         g = gt_xy[f]
         total += len(g)
@@ -83,10 +87,20 @@ def score(out_frames, gt_xy, thresh=2.0):
             sq.append(cost[a, b] ** 2)
             if b in last_id and last_id[b] != ids[a]:
                 switches += 1
+                fresh += ids[a] not in seen
+                if gt_team is not None and ids[a] in track_team and track_team[ids[a]] != gt_team[f][b]:
+                    cross += 1
             last_id[b] = ids[a]
+            seen.add(ids[a])
+            if gt_team is not None:
+                track_team[ids[a]] = gt_team[f][b]
     minutes = len(out_frames) / FPS / 60
-    return {"coverage_pct": 100 * matched / total, "unmatched_tracks_per_frame": (n_out - matched) / len(out_frames),
-            "position_rmse_m": float(np.sqrt(np.mean(sq))), "id_switches_per_min": switches / minutes}
+    res = {"coverage_pct": 100 * matched / total, "unmatched_tracks_per_frame": (n_out - matched) / len(out_frames),
+           "position_rmse_m": float(np.sqrt(np.mean(sq))), "id_switches_per_min": switches / minutes}
+    res["switches_to_new_track_per_min"] = fresh / minutes
+    if gt_team is not None:
+        res["cross_team_switches_per_min"] = cross / minutes
+    return res
 
 
 def main():

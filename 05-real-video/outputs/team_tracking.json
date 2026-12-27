@@ -1,0 +1,285 @@
+{
+  "classifier": {
+    "label_frames": 25,
+    "accuracy_gt_boxes_second_half": 0.94593525617622,
+    "accuracy_matched_detections_second_half": 0.9484551298871687,
+    "non_player_detections_share": 0.31760356066447043
+  },
+  "tuning_grid": [
+    {
+      "w_team": 0.0,
+      "team_memory": 0.05,
+      "coverage_pct": 90.66873554825362,
+      "unmatched_tracks_per_frame": 9.5880187416332,
+      "position_rmse_m": 0.6350230483865861,
+      "id_switches_per_min": 179.21686746987953,
+      "switches_to_new_track_per_min": 90.36144578313252,
+      "cross_team_switches_per_min": 43.674698795180724
+    },
+    {
+      "w_team": 0.5,
+      "team_memory": 0.05,
+      "coverage_pct": 90.72045758792747,
+      "unmatched_tracks_per_frame": 9.579986613119143,
+      "position_rmse_m": 0.6292009526704464,
+      "id_switches_per_min": 177.20883534136547,
+      "switches_to_new_track_per_min": 90.86345381526104,
+      "cross_team_switches_per_min": 44.678714859437754
+    },
+    {
+      "w_team": 0.5,
+      "team_memory": 0.2,
+      "coverage_pct": 90.70828769623951,
+      "unmatched_tracks_per_frame": 9.558232931726907,
+      "position_rmse_m": 0.6400529154805341,
+      "id_switches_per_min": 185.7429718875502,
+      "switches_to_new_track_per_min": 89.35742971887551,
+      "cross_team_switches_per_min": 49.196787148594375
+    },
+    {
+      "w_team": 1.0,
+      "team_memory": 0.05,
+      "coverage_pct": 90.83150784958013,
+      "unmatched_tracks_per_frame": 9.507697456492638,
+      "position_rmse_m": 0.6392128350605953,
+      "id_switches_per_min": 177.20883534136547,
+      "switches_to_new_track_per_min": 89.35742971887551,
+      "cross_team_switches_per_min": 45.18072289156626
+    },
+    {
+      "w_team": 1.0,
+      "team_memory": 0.2,
+      "coverage_pct": 90.75848849945235,
+      "unmatched_tracks_per_frame": 9.504350736278447,
+      "position_rmse_m": 0.6366658794910743,
+      "id_switches_per_min": 182.7309236947791,
+      "switches_to_new_track_per_min": 88.35341365461848,
+      "cross_team_switches_per_min": 47.18875502008032
+    },
+    {
+      "w_team": 2.0,
+      "team_memory": 0.05,
+      "coverage_pct": 90.86801752464403,
+      "unmatched_tracks_per_frame": 9.48293172690763,
+      "position_rmse_m": 0.6310808192045247,
+      "id_switches_per_min": 170.18072289156626,
+      "switches_to_new_track_per_min": 94.37751004016064,
+      "cross_team_switches_per_min": 43.17269076305221
+    },
+    {
+      "w_team": 2.0,
+      "team_memory": 0.2,
+      "coverage_pct": 90.77522210052331,
+      "unmatched_tracks_per_frame": 9.488286479250334,
+      "position_rmse_m": 0.6329748752318292,
+      "id_switches_per_min": 176.20481927710844,
+      "switches_to_new_track_per_min": 91.86746987951807,
+      "cross_team_switches_per_min": 41.16465863453815
+    },
+    {
+      "w_team": 4.0,
+      "team_memory": 0.05,
+      "coverage_pct": 90.53030303030303,
+      "unmatched_tracks_per_frame": 9.43239625167336,
+      "position_rmse_m": 0.6365642059596857,
+      "id_switches_per_min": 175.70281124497993,
+      "switches_to_new_track_per_min": 100.90361445783132,
+      "cross_team_switches_per_min": 30.622489959839356
+    },
+    {
+      "w_team": 4.0,
+      "team_memory": 0.2,
+      "coverage_pct": 90.66873554825362,
+      "unmatched_tracks_per_frame": 9.417670682730924,
+      "position_rmse_m": 0.6305581685531622,
+      "id_switches_per_min": 177.710843373494,
+      "switches_to_new_track_per_min": 99.39759036144578,
+      "cross_team_switches_per_min": 35.140562248995984
+    }
+  ],
+  "chosen": {
+    "w_team": 2.0,
+    "team_memory": 0.05
+  },
+  "stitching_grid": [
+    {
+      "max_gap_s": 1.0,
+      "speed": 4.0,
+      "w_team": 0.0,
+      "coverage_pct": 90.85128392357308,
+      "unmatched_tracks_per_frame": 9.48661311914324,
+      "position_rmse_m": 0.631037148502143,
+      "id_switches_per_min": 146.58634538152612,
+      "switches_to_new_track_per_min": 54.21686746987952,
+      "cross_team_switches_per_min": 48.69477911646587
+    },
+    {
+      "max_gap_s": 1.0,
+      "speed": 4.0,
+      "w_team": 2.0,
+      "coverage_pct": 90.85432639649507,
+      "unmatched_tracks_per_frame": 9.485943775100402,
+      "position_rmse_m": 0.6319020212222989,
+      "id_switches_per_min": 148.09236947791166,
+      "switches_to_new_track_per_min": 54.21686746987952,
+      "cross_team_switches_per_min": 50.70281124497992
+    },
+    {
+      "max_gap_s": 1.0,
+      "speed": 7.0,
+      "w_team": 0.0,
+      "coverage_pct": 90.84824145065109,
+      "unmatched_tracks_per_frame": 9.487282463186078,
+      "position_rmse_m": 0.6321875699579651,
+      "id_switches_per_min": 149.59839357429718,
+      "switches_to_new_track_per_min": 48.19277108433735,
+      "cross_team_switches_per_min": 52.208835341365464
+    },
+    {
+      "max_gap_s": 1.0,
+      "speed": 7.0,
+      "w_team": 2.0,
+      "coverage_pct": 90.84824145065109,
+      "unmatched_tracks_per_frame": 9.487282463186078,
+      "position_rmse_m": 0.6312163969338581,
+      "id_switches_per_min": 146.58634538152612,
+      "switches_to_new_track_per_min": 48.19277108433735,
+      "cross_team_switches_per_min": 49.69879518072289
+    },
+    {
+      "max_gap_s": 2.0,
+      "speed": 4.0,
+      "w_team": 0.0,
+      "coverage_pct": 90.78282828282828,
+      "unmatched_tracks_per_frame": 9.501673360107095,
+      "position_rmse_m": 0.6314207462959411,
+      "id_switches_per_min": 150.6024096385542,
+      "switches_to_new_track_per_min": 40.16064257028113,
+      "cross_team_switches_per_min": 58.734939759036145
+    },
+    {
+      "max_gap_s": 2.0,
+      "speed": 4.0,
+      "w_team": 2.0,
+      "coverage_pct": 90.83607155896313,
+      "unmatched_tracks_per_frame": 9.48995983935743,
+      "position_rmse_m": 0.6334220770977464,
+      "id_switches_per_min": 152.10843373493975,
+      "switches_to_new_track_per_min": 40.16064257028113,
+      "cross_team_switches_per_min": 60.24096385542169
+    },
+    {
+      "max_gap_s": 2.0,
+      "speed": 7.0,
+      "w_team": 0.0,
+      "coverage_pct": 90.80716806620421,
+      "unmatched_tracks_per_frame": 9.49631860776439,
+      "position_rmse_m": 0.6288303581972842,
+      "id_switches_per_min": 144.57831325301206,
+      "switches_to_new_track_per_min": 31.12449799196787,
+      "cross_team_switches_per_min": 54.21686746987952
+    },
+    {
+      "max_gap_s": 2.0,
+      "speed": 7.0,
+      "w_team": 2.0,
+      "coverage_pct": 90.85584763295607,
+      "unmatched_tracks_per_frame": 9.485609103078982,
+      "position_rmse_m": 0.6283656474487852,
+      "id_switches_per_min": 144.07630522088354,
+      "switches_to_new_track_per_min": 31.12449799196787,
+      "cross_team_switches_per_min": 55.22088353413655
+    },
+    {
+      "max_gap_s": 4.0,
+      "speed": 4.0,
+      "w_team": 0.0,
+      "coverage_pct": 90.7737008640623,
+      "unmatched_tracks_per_frame": 9.50368139223561,
+      "position_rmse_m": 0.6305236763211435,
+      "id_switches_per_min": 154.61847389558233,
+      "switches_to_new_track_per_min": 25.100401606425702,
+      "cross_team_switches_per_min": 59.738955823293175
+    },
+    {
+      "max_gap_s": 4.0,
+      "speed": 4.0,
+      "w_team": 2.0,
+      "coverage_pct": 90.77522210052331,
+      "unmatched_tracks_per_frame": 9.50334672021419,
+      "position_rmse_m": 0.6296525312075378,
+      "id_switches_per_min": 149.59839357429718,
+      "switches_to_new_track_per_min": 25.100401606425702,
+      "cross_team_switches_per_min": 55.72289156626506
+    },
+    {
+      "max_gap_s": 4.0,
+      "speed": 7.0,
+      "w_team": 0.0,
+      "coverage_pct": 90.77978580990629,
+      "unmatched_tracks_per_frame": 9.502342704149934,
+      "position_rmse_m": 0.6318795685604714,
+      "id_switches_per_min": 154.61847389558233,
+      "switches_to_new_track_per_min": 17.068273092369477,
+      "cross_team_switches_per_min": 67.26907630522088
+    },
+    {
+      "max_gap_s": 4.0,
+      "speed": 7.0,
+      "w_team": 2.0,
+      "coverage_pct": 90.8086893026652,
+      "unmatched_tracks_per_frame": 9.495983935742972,
+      "position_rmse_m": 0.631833576585838,
+      "id_switches_per_min": 150.6024096385542,
+      "switches_to_new_track_per_min": 17.068273092369477,
+      "cross_team_switches_per_min": 66.26506024096386
+    }
+  ],
+  "stitching_chosen": {
+    "max_gap_s": 2.0,
+    "speed": 7.0,
+    "w_team": 2.0
+  },
+  "test_second_half": {
+    "Kalman, position only": {
+      "coverage_pct": 96.85560423512231,
+      "unmatched_tracks_per_frame": 8.635876840696119,
+      "position_rmse_m": 0.5594809384557412,
+      "id_switches_per_min": 77.81124497991968,
+      "switches_to_new_track_per_min": 39.1566265060241,
+      "cross_team_switches_per_min": 26.104417670682732
+    },
+    "Kalman + shirt colour": {
+      "coverage_pct": 96.84951928927832,
+      "unmatched_tracks_per_frame": 8.606425702811245,
+      "position_rmse_m": 0.5501516333184872,
+      "id_switches_per_min": 74.79919678714859,
+      "switches_to_new_track_per_min": 43.674698795180724,
+      "cross_team_switches_per_min": 18.072289156626507
+    },
+    "Kalman + perfect team labels": {
+      "coverage_pct": 97.08074723134965,
+      "unmatched_tracks_per_frame": 8.546184738955823,
+      "position_rmse_m": 0.546398318736536,
+      "id_switches_per_min": 69.27710843373494,
+      "switches_to_new_track_per_min": 43.17269076305221,
+      "cross_team_switches_per_min": 16.06425702811245
+    },
+    "Kalman + shirt colour + stitching": {
+      "coverage_pct": 96.83887063405136,
+      "unmatched_tracks_per_frame": 8.608768406961177,
+      "position_rmse_m": 0.5522034197300562,
+      "id_switches_per_min": 65.76305220883535,
+      "switches_to_new_track_per_min": 22.59036144578313,
+      "cross_team_switches_per_min": 23.59437751004016
+    },
+    "Stitching, position only": {
+      "coverage_pct": 96.85560423512231,
+      "unmatched_tracks_per_frame": 8.635876840696119,
+      "position_rmse_m": 0.5594809384557412,
+      "id_switches_per_min": 70.28112449799197,
+      "switches_to_new_track_per_min": 23.092369477911646,
+      "cross_team_switches_per_min": 29.116465863453815
+    }
+  }
+}
