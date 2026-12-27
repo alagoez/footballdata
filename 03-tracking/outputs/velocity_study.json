@@ -1,0 +1,44 @@
+{
+  "noise_sigma_m": 0.03994922675155322,
+  "kalman_sigma_acc": 3,
+  "kalman_grid_rmse": {
+    "1": 0.13345584647167394,
+    "2": 0.09941006808069905,
+    "3": 0.09426808266441625,
+    "5": 0.10666067436923696,
+    "8": 0.13721562624498881
+  },
+  "synthetic": {
+    "Finite difference": {
+      "speed_rmse_m_s": 0.6980680318488373,
+      "p99_abs_error_m_s": 1.800843915524576
+    },
+    "Savitzky-Golay": {
+      "speed_rmse_m_s": 0.10462740373836371,
+      "p99_abs_error_m_s": 0.2705286469314324
+    },
+    "Kalman + RTS": {
+      "speed_rmse_m_s": 0.09426808266441625,
+      "p99_abs_error_m_s": 0.24297913889652806
+    }
+  },
+  "gaps": {
+    "gaps": 260,
+    "linear_rmse_m": 0.37998839373757404,
+    "kalman_rmse_m": 0.15067820356665554
+  },
+  "real_plausibility": {
+    "Finite difference": {
+      "frames_over_12_m_s_pct": 0.028337442262461387,
+      "accel_over_10_m_s2_pct": 0.5072165622624338
+    },
+    "Savitzky-Golay": {
+      "frames_over_12_m_s_pct": 0.02384159805735934,
+      "accel_over_10_m_s2_pct": 0.2174914101519606
+    },
+    "Kalman + RTS": {
+      "frames_over_12_m_s_pct": 0.02506773738602354,
+      "accel_over_10_m_s2_pct": 0.2279545398811454
+    }
+  }
+}

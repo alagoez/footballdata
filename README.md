@@ -7,7 +7,7 @@ Mechatronics engineer moving into football data analysis. Each folder answers on
 | [`00-setup`](00-setup/) | Does the toolchain work end to end? A shot map of the Euro 2024 final. | Hudl StatsBomb open data | Done |
 | [`01-xg-model`](01-xg-model/) | How close can a simple logistic regression get to StatsBomb xG? It closes 73% of the gap on Euro 2024. | Hudl StatsBomb open data | Done |
 | [`02-value-models`](02-value-models/) | Who moved the ball into danger at Euro 2024? xT from scratch, compared with VAEP and checked for stability. | Hudl StatsBomb open data | Done |
-| `03-tracking` | How much space does a back line leave, and when (pitch control)? | Metrica, SkillCorner open data | Next |
+| [`03-tracking`](03-tracking/) | How much space does a back line leave behind it? Kalman velocities, pitch control from scratch, line-to-ball gap. | Metrica open data | Done |
 
 ![Euro 2024 final shot map](00-setup/outputs/euro2024_final_shot_map.png)
 

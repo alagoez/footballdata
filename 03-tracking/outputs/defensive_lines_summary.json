@@ -1,0 +1,61 @@
+{
+  "Away": {
+    "seconds": 1491,
+    "median_line_height_m": 29.799,
+    "median_width_m": 31.254839999999994,
+    "median_space_behind_m2": 151.72500000000002,
+    "corr_line_vs_space": -0.29246865421356405
+  },
+  "Home": {
+    "seconds": 1416,
+    "median_line_height_m": 30.509324999999997,
+    "median_width_m": 32.6213,
+    "median_space_behind_m2": 169.57500000000002,
+    "corr_line_vs_space": -0.32724358436029155
+  },
+  "all": {
+    "spearman_line_vs_ball_depth": 0.9218233629261422,
+    "by_ball_depth": [
+      {
+        "ball_depth": "0-30 m",
+        "seconds": 463,
+        "median_gap_m": 7.38255,
+        "spearman_gap_space": 0.020204155276627105,
+        "space_tight_m2": 194.11875000000003,
+        "space_loose_m2": 200.81250000000003
+      },
+      {
+        "ball_depth": "30-45 m",
+        "seconds": 684,
+        "median_gap_m": 15.515849999999999,
+        "spearman_gap_space": 0.06569519416792,
+        "space_tight_m2": 191.88750000000002,
+        "space_loose_m2": 218.66250000000002
+      },
+      {
+        "ball_depth": "45-60 m",
+        "seconds": 718,
+        "median_gap_m": 22.180725,
+        "spearman_gap_space": 0.29400522677556645,
+        "space_tight_m2": 116.025,
+        "space_loose_m2": 223.12500000000003
+      },
+      {
+        "ball_depth": "60-75 m",
+        "seconds": 569,
+        "median_gap_m": 27.81555,
+        "spearman_gap_space": 0.3780122671019797,
+        "space_tight_m2": 49.087500000000006,
+        "space_loose_m2": 138.3375
+      },
+      {
+        "ball_depth": "75-105 m",
+        "seconds": 473,
+        "median_gap_m": 38.80695000000001,
+        "spearman_gap_space": 0.38862638747995143,
+        "space_tight_m2": 17.85,
+        "space_loose_m2": 151.72500000000002
+      }
+    ]
+  }
+}
