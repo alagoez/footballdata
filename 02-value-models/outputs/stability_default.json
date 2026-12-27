@@ -1,0 +1,13 @@
+{
+  "learner": "default",
+  "params": {
+    "max_iter": 300,
+    "learning_rate": 0.1
+  },
+  "runs": 5,
+  "players": 190,
+  "vaep_spearman_mean": 0.2706541222165361,
+  "vaep_spearman_min": 0.1569149750466918,
+  "xt_spearman_mean": 0.9896566897173125,
+  "xt_spearman_min": 0.9811063435202317
+}
