@@ -1,0 +1,43 @@
+{
+  "calibration": {
+    "mean_error_m": 0.16177307087730852,
+    "p95_error_m": 0.31154437928528234,
+    "fallback_frames_pct": 0.0,
+    "median_keypoints": 11.0
+  },
+  "view": {
+    "players_visible_mean": 14.653555555555556,
+    "players_total": 22,
+    "raw_detection_error_m": 0.3407929930427318
+  },
+  "tracking": {
+    "Kalman + Hungarian": {
+      "coverage_pct": 90.7432401692422,
+      "precision_pct": 99.97994953967485,
+      "position_rmse_m": 0.21855466482845484,
+      "id_switches_per_min": 30.666666666666668,
+      "reentries_per_min": 31.666666666666668
+    },
+    "No motion model": {
+      "coverage_pct": 89.9637554783822,
+      "precision_pct": 99.95282303583764,
+      "position_rmse_m": 0.3650393875949796,
+      "id_switches_per_min": 78.66666666666667,
+      "reentries_per_min": 32.333333333333336
+    },
+    "Kalman, coasting 5 frames": {
+      "coverage_pct": 98.76404664776088,
+      "precision_pct": 99.1006893193542,
+      "position_rmse_m": 0.22221358528345195,
+      "id_switches_per_min": 25.0,
+      "reentries_per_min": 31.666666666666668
+    }
+  },
+  "pitch_control_mae_in_view": {
+    "Camera view only": 0.021242723521686182,
+    "Pipeline, no coasting": 0.10408370692318783,
+    "Pipeline, 5-frame coasting": 0.06659559923962247,
+    "Coasting pipeline, true velocities": 0.05408644202305227,
+    "frames": 101
+  }
+}
