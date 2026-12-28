@@ -57,6 +57,7 @@ metrics shrunk for small samples · P(top 5) from 4,000 draws with random weight
 <section class="method" style="border-top:1px solid var(--line)"><h2>How to read it</h2><div id="method"></div></section>
 <script>
 const DATA = __DATA__;
+const CLIPS = __CLIPS__;
 const M = DATA.meta, P = DATA.players, byId = Object.fromEntries(P.map(p => [p.id, p]));
 const roleSel = document.getElementById('role');
 Object.entries(M.roles).forEach(([k, v]) => { const o = document.createElement('option'); o.value = k; o.textContent = `${k} (${v.group})`; roleSel.appendChild(o); });
@@ -103,15 +104,56 @@ function show(id, rerender = true) {
     return `<div class="metric"><div>${meta.label}<div class="mute" style="font-size:11px">${rel}${disc !== null && disc < 0.5 ? ' · <span class="warn">mostly noise</span>' : ''}</div></div>
       <div class="track"><div class="fill" style="width:${pc ?? 0}%"></div><div class="mid"></div></div>
       <div class="num" title="raw ${fmt(v.raw)} · shrunk ${fmt(v.post)} ± ${fmt(v.sd)}">${pc === null ? '–' : ord(pc)}<div class="mute" style="font-size:11px">${fmt(v.post)}${v.raw !== null && v.post !== null && Math.abs(v.raw - v.post) > 0.05 * Math.abs(v.raw || 1) ? ` <span title="raw value">(raw ${fmt(v.raw)})</span>` : ''}</div></div></div>`; }).join('');
+  const val = Object.entries(p.value || {}).map(([m, v]) => { const meta = M.metrics[m], rel = g.value_reliability[m], pc = v.pct === null || (rel !== null && rel < 0.05) ? null : v.pct * 100;   // no between-player signal: no percentile
+    return `<div class="metric"><div>${meta.label}<div class="mute" style="font-size:11px">${m === 'xt_added' ? 'grid from project 02, StatsBomb data' : "SkillCorner's own model"} · reliability ${rel === null ? '–' : rel.toFixed(2)}${rel !== null && rel < 0.5 ? ' · <span class="warn">mostly noise</span>' : ''}</div></div>
+      <div class="track"><div class="fill" style="width:${pc ?? 0}%"></div><div class="mid"></div></div>
+      <div class="num">${pc === null ? '–' : ord(pc)}<div class="mute" style="font-size:11px">${fmt(v.post, 3)} ± ${fmt(v.sd, 3)}</div></div></div>`; }).join('');
+  const pid = id.split('-')[0], clip = CLIPS[pid];
+  const clipHtml = clip ? `<h3>Best xT action in the tracking data</h3><div class="mute" style="font-size:12px">${clip.label} · period ${clip.period}, ${clip.clock} · xT added ${clip.xt.toFixed(3)} · ends in ${clip.end.replace('_', ' ')} ·
+      ${(clip.detected * 100).toFixed(0)}% of positions seen on screen, hollow = extrapolated</div>
+      <canvas id="pitch" width="480" height="318" style="margin-top:6px;border-radius:6px;background:#f3f7f2;max-width:100%"></canvas>
+      <div><button id="play" style="font:inherit;font-size:12px;padding:3px 10px">Pause</button> <span class="mute" style="font-size:11.5px">orange ring: ${p.name} · blue: his team, attacking right · red: opponents · shaded bar: his possession</span></div>`
+    : `<h3>Tracking clip</h3><p class="mute">No clip: this player is not in the four matches with open tracking data, or had no possession that added xT.</p>`;
   const sim = p.similar.map(s => byId[s]).filter(Boolean).map(s => `<a data-id="${s.id}">${s.name} <span class="mute">(${s.team})</span></a>`).join('');
   document.getElementById('detail').innerHTML = `<h2>${p.full_name}</h2>
     <div class="mute">${p.team} · ${p.group} · age ${fmt(p.age, 1)} · ${p.matches} matches with physical data ·
       event data: ${p.event_matches ? `${p.event_matches} match${p.event_matches > 1 ? 'es' : ''}, ${p.event_tip.toFixed(0)} min in possession` : '<span class="warn">none, event metrics sit at the league prior</span>'}</div>
     <h3>Role fit</h3>${roles}<h3>Profile (percentile among ${p.group.toLowerCase()}s with ${M.min_matches}+ matches; value after shrinkage)</h3>${mets}
+    <h3>Value added (headline metrics, not part of the role fit)</h3>${val}
+    ${clipHtml}
     <h3>Most similar players</h3><div class="sim">${sim || '–'}</div>
     <p class="note">Similarity: cosine of the shrunk profile within the position group, each metric weighted by its reliability. Hover a value to see raw and shrunk numbers.</p>`;
   document.querySelectorAll('.sim a').forEach(a => a.onclick = () => { const t = byId[a.dataset.id]; if (t.group !== M.roles[roleSel.value].group) roleSel.value = g.roles[0]; show(a.dataset.id); });
+  if (clip) animate(clip);
   if (rerender) render();
+}
+let timer = null;
+function animate(c) {
+  if (timer) clearInterval(timer);
+  const cv = document.getElementById('pitch'), x = cv.getContext('2d'), W = cv.width, H = cv.height, k = W / 1050;
+  const X = v => W / 2 + v * k, Y = v => H / 2 - v * k;
+  let i = 0, playing = true;
+  document.getElementById('play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; };
+  function pitch() {
+    x.clearRect(0, 0, W, H); x.strokeStyle = '#c9d6c6'; x.lineWidth = 1;
+    x.strokeRect(1, 1, W - 2, H - 2); x.beginPath(); x.moveTo(W / 2, 0); x.lineTo(W / 2, H); x.stroke();
+    x.beginPath(); x.arc(W / 2, H / 2, 91.5 * k, 0, 7); x.stroke();
+    [[-1, 0], [1, W]].forEach(([s, e]) => { x.strokeRect(s < 0 ? 1 : W - 165 * k - 1, H / 2 - 201.6 * k, 165 * k, 403.2 * k); x.strokeRect(s < 0 ? 1 : W - 55 * k - 1, H / 2 - 91.6 * k, 55 * k, 183.2 * k); });
+  }
+  function frame() {
+    pitch(); const f = c.f[i], d = c.d[i];
+    c.ids.forEach((_, j) => { if (f[2 * j] === null) return; const seen = d[j] === '1';
+      x.beginPath(); x.arc(X(f[2 * j]), Y(f[2 * j + 1]), j === c.me ? 6 : 4.5, 0, 7);
+      const col = c.mate[j] ? '#1D3C6E' : '#C8102E'; x.lineWidth = 1.6; x.strokeStyle = col;
+      if (seen) { x.fillStyle = col; x.fill(); } else { x.fillStyle = '#ffffff'; x.fill(); x.stroke(); }
+      if (j === c.me) { x.beginPath(); x.arc(X(f[2 * j]), Y(f[2 * j + 1]), 10, 0, 7); x.strokeStyle = '#f08c00'; x.lineWidth = 2.5; x.stroke(); } });
+    const b = c.b[i]; if (b) { x.beginPath(); x.arc(X(b[0]), Y(b[1]), 3, 0, 7); x.fillStyle = '#111'; x.fill(); }
+    const n = c.f.length, bx = 8, bw = W - 16; x.fillStyle = '#e3e7ea'; x.fillRect(bx, H - 10, bw, 4);
+    x.fillStyle = '#f5c27a'; x.fillRect(bx + bw * c.start / n, H - 10, bw * Math.max(c.stop - c.start, 1) / n, 4);
+    x.fillStyle = '#17202a'; x.fillRect(bx + bw * i / n - 1, H - 13, 2, 10);
+  }
+  frame();
+  timer = setInterval(() => { if (!document.getElementById('pitch')) return clearInterval(timer); if (playing) { i = (i + 1) % c.f.length; frame(); } }, 100);
 }
 function method() {
   const rel = Object.entries(M.groups).map(([g, v]) => `<tr><td><b>${g}</b></td><td>${v.n} (${v.n_ranked} ranked)</td><td>${
@@ -140,6 +182,10 @@ function method() {
   <p>Tested on held-out matches (200 random 10/10 splits, 32 event metrics): with Poisson noise, 80% intervals held only 72% of held-out counts, and top-5 calls at 0.84 came true half the time. Players vary more from match to match than Poisson
   counts, so the model now estimates that noise per metric (quasi-likelihood dispersion, 1.0 to 4.5). With it, 80% intervals hold 77%, the calibration error of P(top 5) falls from 0.047 to 0.015, and the observed rank falls inside the 80% rank range 83% of the time.
   The highest probabilities are still somewhat too high. Season and physical metrics have no per-match data and cannot be tested this way.</p>
+  <h3>Value added: xT and SkillCorner EPV</h3>
+  <p>xT added uses the expected-threat grid fitted in project 02 on StatsBomb open data (Singh, 2018), applied to every player possession: carry from start to end, plus successful passes from release to reception. It was not refitted on A-League data (about 500 shots in 20 matches is too few).
+  SkillCorner's EPV added is the net possession value in its own events. Both are per 30 minutes in possession and shrunk with a normal model whose match-to-match variance is estimated from the 20 matches. Agreement between the two (Spearman, players with 5+ matches and 60+ event minutes):
+  ${Object.entries(M.groups).map(([g, v]) => v.value_rho ? `${g} ${v.value_rho.rho.toFixed(2)} (n ${v.value_rho.n})` : '').filter(Boolean).join(' · ')}. Reliability is low at 2 matches per player, so treat both as context, not as a ranking.</p>
   <h3>Did the version-1 stand-ins track the real metrics?</h3><table><tr><th>Group</th><th>Stand-in (season data)</th><th>Real metric (20 matches)</th><th>Players</th><th>Spearman ρ</th><th>Corrected for noise</th></tr>${prox}</table>
   <p class="note">Corrected: ρ divided by the root of both reliabilities (Spearman's correction for attenuation), shown only when both are at least 0.3. Samples are small (8–20 players), so treat single values loosely.</p>
   <p class="note">Limits: one league and one season; no outcome data, so the model ranks profiles, it does not predict success. Off-screen positions are extrapolated by SkillCorner (about 97% of identities correct, per SkillCorner).
@@ -153,7 +199,8 @@ method(); render();
 
 def main():
     data = (OUT / "scouting.json").read_text(encoding="utf-8")
-    (OUT / "dashboard.html").write_text(TEMPLATE.replace("__DATA__", data), encoding="utf-8")
+    clips = (OUT / "clips.json").read_text(encoding="utf-8") if (OUT / "clips.json").exists() else "{}"
+    (OUT / "dashboard.html").write_text(TEMPLATE.replace("__DATA__", data).replace("__CLIPS__", clips), encoding="utf-8")
     print(f"saved {OUT / 'dashboard.html'}")
 
 

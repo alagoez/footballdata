@@ -31,3 +31,16 @@ def dispersion(rows, col, den, kind):
         df = df[ok]
     dof = len(df) - df.pid.nunique()
     return max(float(chi / dof), 1.0) if dof > 0 else 1.0
+
+
+def value_noise(rows, col):
+    """Within-player match-to-match variance of a summed value (xT, EPV) per unit exposure (30 TIP minutes):
+    sum over player-matches of (x - e * player rate)^2 / e, over its degrees of freedom. The sampling variance of a
+    player's rate over exposure E is then this value / E."""
+    e, x = rows["tip"].to_numpy(float) / 30, rows[col].to_numpy(float)
+    use = e > 0.1
+    df = pd.DataFrame(dict(pid=rows.player_id.to_numpy()[use], e=e[use], x=x[use]))
+    tot = df.groupby("pid")[["e", "x"]].transform("sum")
+    ss = ((df.x - df.e * tot.x / tot.e) ** 2 / df.e).sum()
+    dof = len(df) - df.pid.nunique()
+    return float(ss / dof) if dof > 0 else float("nan")

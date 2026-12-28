@@ -9,6 +9,8 @@ Kinds and noise models (model.py):
 - "ev_tip" / "ev_otip": event-data count per 30 min in / out of possession, Gamma-Poisson. A player with no event
   coverage keeps the prior: league average with the full between-player uncertainty.
 - "ev_share": share of on-ball engagements, Beta-binomial.
+- "ev_value": summed possession value per 30 min in possession (xT from project 02, SkillCorner's EPV), normal-normal
+  with the within-player match-to-match variance estimated from the 20 matches (noise.value_noise).
 - "phys" / "phys_otip": per-match physical average, normal-normal with a published match-to-match CV.
 - "peak": season peak (PSV-99, time to sprint), not shrunk; needs 5+ matches.
 """
@@ -62,6 +64,9 @@ METRICS = {
     "obe": ("obe", "ev_otip", "On-ball engagements (P30 OTIP)", 1, None),
     "obe_transition": ("obe_transition", "ev_otip", "On-ball engagements in transition (P30 OTIP)", 1, None),
     "recovery_press": ("recovery_press", "ev_otip", "Recovery press engagements (P30 OTIP)", 1, None),
+    # value models, not part of SkillCorner's role lists: shown as headline metrics (xt_events.py)
+    "xt_added": ("xt", "ev_value", "xT added (P30 TIP)", 1, None),
+    "epv_added": ("epv", "ev_value", "SkillCorner EPV added (P30 TIP)", 1, None),
     "direct_regain_pct": ("obe_direct", "ev_share", "Direct disruption or regain %", 1, "obe"),
     "stop_reduce_pct": ("obe_stop_reduce", "ev_share", "Stop or reduce possession danger %", 1, "obe"),
 }

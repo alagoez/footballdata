@@ -34,7 +34,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from roles import METRICS, PROXIES, ROLES  # noqa: E402
 import hybrid as H  # noqa: E402
-from noise import dispersion  # noqa: E402
+from noise import dispersion, value_noise  # noqa: E402
 
 AGG = Path("data/skillcorner/aggregates")
 OUT = HERE / "outputs"
@@ -83,6 +83,8 @@ def load():
     ev = ev.rename(columns={"tip": "tip_ev", "otip": "otip_ev"}).add_prefix("ev_").rename(
         columns={"ev_tip_ev": "tip_ev", "ev_otip_ev": "otip_ev", "ev_matches_ev": "matches_ev"})
     d = d.join(ev, on="player_id")
+    xt = pd.read_csv("data/skillcorner/xt_per_match.csv").groupby("player_id")[["xt", "epv"]].sum().add_prefix("ev_")
+    d = d.join(xt, on="player_id")
     for c in ("tip_ev", "otip_ev", "matches_ev"):
         d[c] = d[c].fillna(0)
     d["age"] = ((SEASON_END - pd.to_datetime(d.birth)).dt.days / 365.25).round(1)
@@ -98,8 +100,12 @@ def group_dispersion(g, grp, per_match, standin_pm, rebuildable):
     ev = per_match[per_match.player_id.isin(g.player_id)]
     sp = standin_pm[(standin_pm.position_group == grp) & standin_pm.player_id.isin(g.player_id)]
     D, season = {}, []
+    xt = pd.read_csv("data/skillcorner/xt_per_match.csv").merge(per_match[["player_id", "match_id", "tip"]])
+    xt = xt[xt.player_id.isin(g.player_id)]
     for m, (col, kind, _, _, den) in METRICS.items():
-        if kind.startswith("ev"):
+        if kind == "ev_value":
+            D[m] = value_noise(xt, col)                   # a variance, not a ratio: see shrink()
+        elif kind.startswith("ev"):
             D[m] = dispersion(ev, col, den, kind)
         elif kind == "count" and m in rebuildable:
             D[m] = dispersion(sp, m, None, "ev_tip")
@@ -155,6 +161,23 @@ def shrink(g, D=None):
             samp = np.where(good, Dm * mean * (1 - mean) / np.where(good, nn, 1), np.nan)
             draws = RNG.beta(pa, pb, size=(DRAWS, len(g)))
             tau, centre = np.sqrt(var), mean
+        elif kind == "ev_value":
+            expo = g.tip_ev.to_numpy() / 30
+            good = expo > 0
+            raw = np.where(good, np.nan_to_num(g[f"ev_{col}"].to_numpy(float)) / np.where(good, expo, 1), np.nan)
+            s2 = D.get(m)
+            if s2 is None or np.isnan(s2):                # no per-match data given: noise unknown, do not shrink
+                s2 = 1e-9
+            samp = np.where(good, s2 / np.where(good, expo, 1), np.nan)
+            mu = np.average(raw[good], weights=expo[good])
+            # exposure-weighted moments, as for counts: E[weighted variance] = tau^2 + s2 / mean exposure
+            tau2 = max(np.average((raw[good] - mu) ** 2, weights=expo[good]) - s2 / np.mean(expo[good]), 1e-9)
+            w = np.where(good, tau2 / (tau2 + np.nan_to_num(samp, nan=1.0)), 0.0)
+            pm = mu + w * (np.nan_to_num(raw) - mu)
+            psd = np.sqrt(np.where(good, w * np.nan_to_num(samp), tau2))
+            draws = RNG.normal(pm, psd, size=(DRAWS, len(g)))
+            tau, centre = np.sqrt(tau2), mu
+            rel = float(tau2 / (tau2 + s2 / np.median(expo[good])))   # reliability at the median event exposure
         elif kind in ("phys", "phys_otip"):
             raw = g[m].to_numpy()
             samp = (cv * raw) ** 2 / g.phys_matches.to_numpy()
@@ -172,6 +195,8 @@ def shrink(g, D=None):
             draws = np.repeat(raw[None], DRAWS, axis=0)
             tau, centre = np.nanstd(raw), np.nanmean(raw)
         res[m] = dict(raw=raw, post=pm, post_sd=psd, samp=samp, draws=draws, tau=float(tau), centre=float(centre), D=Dm)
+        if kind == "ev_value":
+            res[m]["rel"] = rel
     return res, ok.to_numpy()
 
 
@@ -241,9 +266,24 @@ def apply_hybrid(g, res, grp, per_match, standin_pm, rebuildable):
     return records
 
 
+VALUE = [m for m, v in METRICS.items() if v[1] == "ev_value"]
+
+
+def value_agreement(res, ok, g):
+    """Spearman rho between the shrunk xT and SkillCorner EPV rates, players with 5+ matches and 60+ event minutes."""
+    sel = ok & (g.tip_ev.to_numpy() >= 60)
+    if sel.sum() < 8:
+        return None
+    a, b = (pd.Series(res[m]["post"][sel]) for m in VALUE)
+    return dict(rho=round(float(a.corr(b, method="spearman")), 2), n=int(sel.sum()))
+
+
 def discrimination(res, ok):
     out = {}
     for m, r in res.items():
+        if "rel" in r:
+            out[m] = r["rel"]
+            continue
         raw, samp = r["raw"][ok], r["samp"][ok]
         good = ~np.isnan(raw)
         if METRICS[m][1] == "peak" or good.sum() < 10:
@@ -265,8 +305,10 @@ def main():
     disp_log = {}
     for grp, g in d.groupby("position_group"):
         g = g.reset_index(drop=True)
-        Dg = group_dispersion(g, grp, per_match, standin_pm, rebuildable) if USE_DISPERSION else {}
-        disp_log[grp] = {m: round(v, 2) for m, v in Dg.items()}
+        Dg = group_dispersion(g, grp, per_match, standin_pm, rebuildable)
+        if not USE_DISPERSION:                            # version 4: Poisson noise; value metrics still need theirs
+            Dg = {m: v for m, v in Dg.items() if METRICS[m][1] == "ev_value"}
+        disp_log[grp] = {m: (round(v, 6) if METRICS[m][1] == "ev_value" else round(v, 2)) for m, v in Dg.items()}
         res, ok = shrink(g, Dg)
         disc = discrimination(res, ok)
         pre = {m: r["post"].copy() for m, r in res.items()}       # version-2 posteriors, for the stand-in check
@@ -333,7 +375,9 @@ def main():
                            hybrid={m: res[m]["hybrid"]["standin"] for m in ms if "hybrid" in res[m]},
                            event_coverage=dict(players_with_events=int((g.matches_ev > 0).sum()),
                                                median_event_tip_minutes=float(np.median(g.tip_ev[g.matches_ev > 0])) if (g.matches_ev > 0).any() else 0.0),
-                           discrimination={m: disc[m] for m in ms}, redundant=redundant, roles=list(roles_here))
+                           discrimination={m: disc[m] for m in ms}, redundant=redundant, roles=list(roles_here),
+                           value_reliability={m: None if disc[m] is None else round(disc[m], 3) for m in VALUE},
+                           value_rho=value_agreement(res, ok, g))
         for i, r in g.iterrows():
             sim = [int(j) for j in np.argsort(-S[i]) if j != i and ok[j]][:5]
             players.append(dict(
@@ -348,7 +392,11 @@ def main():
                                p_top5=round(float(v["p_top5"][i]), 3) if ok[i] else None,
                                lo=float(v["lo"][i]) if ok[i] else None, hi=float(v["hi"][i]) if ok[i] else None)
                        for k, v in role_out.items()},
-                similar=[f"{g.player_id[j]}-{grp}" for j in sim]))
+                similar=[f"{g.player_id[j]}-{grp}" for j in sim],
+                value={m: dict(raw=None if np.isnan(res[m]["raw"][i]) else round(float(res[m]["raw"][i]), 4),
+                               post=round(float(res[m]["post"][i]), 4), sd=round(float(res[m]["post_sd"][i]), 4),
+                               pct=None if np.isnan(pct[m][i]) else round(float(pct[m][i]), 3))
+                       for m in VALUE}))
     meta = dict(metrics={m: dict(label=v[2], kind=v[1], lower_is_better=v[3] < 0, cv=v[4], column=v[0]) for m, v in METRICS.items()},
                 roles={k: dict(group=v[0], archetype=v[1], effective_metrics=round(eff[k], 2),
                                 metrics=[dict(metric=m, proxy_for=None, source="events" if METRICS[m][1].startswith("ev") else "season")
