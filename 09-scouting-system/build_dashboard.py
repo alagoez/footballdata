@@ -78,9 +78,9 @@ function rows() {
 function render() {
   const role = roleSel.value, R = M.roles[role];
   document.getElementById('rtitle').textContent = `${role} · ${R.group}`;
-  const prox = R.metrics.filter(m => m.proxy_for).length;
+  const evm = R.metrics.filter(m => m.source === 'events').length;
   document.getElementById('rinfo').innerHTML = `SkillCorner archetype: ${R.archetype} · ${R.metrics.length} metrics behave like <b>${R.effective_metrics}</b> independent ones` +
-    (prox ? ` · ${prox} proxy metric${prox > 1 ? 's' : ''}` : '') + (R.effective_metrics < 1.5 ? ` · <span class="warn">this role mostly measures one thing</span>` : '');
+    (evm ? ` · ${evm} from the 20-match event data` : '') + (R.effective_metrics < 1.5 ? ` · <span class="warn">this role mostly measures one thing</span>` : '');
   const r = rows(); document.getElementById('count').textContent = `${r.length} players`;
   const ranked = [...r].sort((a, b) => b.pr - a.pr || (b.fit ?? 0) - (a.fit ?? 0)); const rk = new Map(ranked.map((x, i) => [x.p.id, i + 1]));
   document.getElementById('tb').innerHTML = r.map(x => `<tr class="row ${x.p.id === selected ? 'sel' : ''}" data-id="${x.p.id}">
@@ -97,13 +97,14 @@ function show(id, rerender = true) {
      P(top 5) ${v.p_top5 === null ? '–' : (v.p_top5 * 100).toFixed(0) + '%'} · rank ${fmt(v.lo, 0)}–${fmt(v.hi, 0)}</div>`; }).join('');
   const mets = g.metrics.map(m => { const v = p.metrics[m], meta = M.metrics[m], disc = g.discrimination[m];
     const pc = v.pct === null ? null : v.pct * 100;
-    const rel = disc === null ? 'season peak' : `reliability ${disc.toFixed(2)}`;
+    const rel = (meta.kind.startsWith('ev') ? 'event data · ' : '') + (disc === null ? 'season peak' : `reliability ${disc.toFixed(2)}`);
     return `<div class="metric"><div>${meta.label}<div class="mute" style="font-size:11px">${rel}${disc !== null && disc < 0.5 ? ' · <span class="warn">mostly noise</span>' : ''}</div></div>
       <div class="track"><div class="fill" style="width:${pc ?? 0}%"></div><div class="mid"></div></div>
       <div class="num" title="raw ${fmt(v.raw)} · shrunk ${fmt(v.post)} ± ${fmt(v.sd)}">${pc === null ? '–' : pc.toFixed(0) + 'th'}<div class="mute" style="font-size:11px">${fmt(v.post)}${v.raw !== null && v.post !== null && Math.abs(v.raw - v.post) > 0.05 * Math.abs(v.raw || 1) ? ` <span title="raw value">(raw ${fmt(v.raw)})</span>` : ''}</div></div></div>`; }).join('');
   const sim = p.similar.map(s => byId[s]).filter(Boolean).map(s => `<a data-id="${s.id}">${s.name} <span class="mute">(${s.team})</span></a>`).join('');
   document.getElementById('detail').innerHTML = `<h2>${p.full_name}</h2>
-    <div class="mute">${p.team} · ${p.group} · age ${fmt(p.age, 1)} · ${p.matches} matches with physical data</div>
+    <div class="mute">${p.team} · ${p.group} · age ${fmt(p.age, 1)} · ${p.matches} matches with physical data ·
+      event data: ${p.event_matches ? `${p.event_matches} match${p.event_matches > 1 ? 'es' : ''}, ${p.event_tip.toFixed(0)} min in possession` : '<span class="warn">none, event metrics sit at the league prior</span>'}</div>
     <h3>Role fit</h3>${roles}<h3>Profile (percentile among ${p.group.toLowerCase()}s with ${M.min_matches}+ matches; value after shrinkage)</h3>${mets}
     <h3>Most similar players</h3><div class="sim">${sim || '–'}</div>
     <p class="note">Similarity: cosine of the shrunk profile within the position group, each metric weighted by its reliability. Hover a value to see raw and shrunk numbers.</p>`;
@@ -114,14 +115,18 @@ function method() {
   const rel = Object.entries(M.groups).map(([g, v]) => `<tr><td><b>${g}</b></td><td>${v.n} (${v.n_ranked} ranked)</td><td>${
     v.metrics.map(m => v.discrimination[m] === null ? '' : `${M.metrics[m].label}: <span class="${v.discrimination[m] < 0.5 ? 'warn' : ''}">${v.discrimination[m].toFixed(2)}</span>`).filter(Boolean).join(' · ')}</td><td>${
     v.redundant.map(r => `${M.metrics[r.a].label} ~ ${M.metrics[r.b].label} (${r.rho})`).join('<br>') || '–'}</td></tr>`).join('');
-  const prox = Object.entries(M.roles).flatMap(([k, v]) => v.metrics.filter(m => m.proxy_for).map(m => `<tr><td>${k}</td><td>${m.proxy_for}</td><td>${M.metrics[m.metric].label}</td></tr>`)).join('');
+  const prox = Object.entries(M.groups).flatMap(([g, v]) => v.proxy_validity.map(x => `<tr><td>${g}</td><td>${M.metrics[x.proxy].label}</td><td>${M.metrics[x.real].label}</td>
+    <td class="num">${x.n}</td><td class="num">${x.rho.toFixed(2)}</td><td class="num">${x.rho_corrected === null ? '<span class="mute">real metric too noisy</span>' : `<b class="${x.rho_corrected < 0.5 ? 'warn' : ''}">${x.rho_corrected.toFixed(2)}</b>`}</td></tr>`)).join('');
   document.getElementById('method').innerHTML = `
   <p><b>Shrinkage.</b> A player seen in few matches is pulled towards the average of his position (empirical Bayes, Efron &amp; Morris 1975): run and pass counts with a Gamma-Poisson model per 30 minutes of team possession,
   physical per-match averages with a normal model using published match-to-match variation (Gregson et al. 2010: 16.2% for high-speed running, 30.8% for sprint distance). Season peaks (PSV-99, time to sprint) are not shrunk.</p>
   <p><b>Fit and uncertainty.</b> Fit is the mean z-score of the role's metrics, in units of the estimated spread of true values between players. P(top 5) is the share of ${M.draws.toLocaleString()} draws, each with uncertain values and random weights, in which the player ranks in the top five of his position group.</p>
   <p><b>Reliability and redundancy</b> follow Franks et al. (2016): reliability is the share of the spread between players that is not sampling noise; pairs with Spearman ρ ≥ 0.7 carry nearly the same information.</p>
   <table><tr><th>Group</th><th>Players</th><th>Reliability per metric</th><th>Redundant pairs</th></tr>${rel}</table>
-  <h3>Proxies: SkillCorner metrics not in the open aggregates</h3><table><tr><th>Role</th><th>SkillCorner metric</th><th>Used instead</th></tr>${prox}</table>
+  <p><b>Event metrics.</b> SkillCorner metrics missing from the season aggregates (possession phases, on-ball engagements, carries at speed, forward momentum, tight receptions, line-breaking options and passes, passes to run types, runs in transition)
+  are built from the dynamic events of the 20 open matches: a median of about 2 matches per player. A player without event coverage keeps the league prior for those metrics, with its full uncertainty, so they neither help nor hurt him beyond widening his rank range.</p>
+  <h3>Did the version-1 stand-ins track the real metrics?</h3><table><tr><th>Group</th><th>Stand-in (season data)</th><th>Real metric (20 matches)</th><th>Players</th><th>Spearman ρ</th><th>Corrected for noise</th></tr>${prox}</table>
+  <p class="note">Corrected: ρ divided by the root of both reliabilities (Spearman's correction for attenuation), shown only when both are at least 0.3. Samples are small (8–20 players), so treat single values loosely.</p>
   <p class="note">Limits: one league and one season; no outcome data, so the model ranks profiles, it does not predict success. Off-screen positions are extrapolated by SkillCorner (about 97% of identities correct, per SkillCorner).
   Sources: SkillCorner open data and "Smarter Scouting" series (2025); Efron &amp; Morris (1975, JASA); Gregson et al. (2010, Int J Sports Med); Franks et al. (2016, JQAS); Pappalardo et al. (2019, ACM TIST).</p>`;
 }

@@ -1,5 +1,6 @@
 """Scouting model for every outfield position: shrunk metrics, metric reliability, role fit with uncertainty,
-and similar players. SkillCorner open data, A-League 2024/25 season aggregates.
+and similar players. SkillCorner open data, A-League 2024/25: season aggregates plus the dynamic events of the
+20 open matches for the metrics the aggregates lack (events.py).
 
 1. Exposure. Each count is turned back into a total with its exposure (team-possession minutes observed), so a
    player seen in one match and one seen in twenty are not treated alike.
@@ -9,6 +10,8 @@ and similar players. SkillCorner open data, A-League 2024/25 season aggregates.
    (PSV-99, time to sprint) are not shrunk but need 5+ matches.
 3. Reliability. Franks et al. (2016) ask whether a metric discriminates between players: the share of the spread
    between players that is not sampling noise. It is computed for every metric and position group.
+   Version-1 stand-ins are checked against the real metric (Spearman rho, corrected for attenuation where both
+   metrics are reliable enough).
 4. Role fit. Ten SkillCorner archetypes (roles.py). Fit = mean z-score of the role's metrics against the position
    group, in units of the estimated spread of true values between players, so a metric that is mostly noise
    (heavily shrunk) contributes little. 4,000 draws, each with posterior values and random (flat Dirichlet) weights, give P(top 5) and a rank range.
@@ -25,7 +28,7 @@ import pandas as pd
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-from roles import METRICS, ROLES  # noqa: E402
+from roles import METRICS, PROXIES, ROLES  # noqa: E402
 
 AGG = Path("data/skillcorner/aggregates")
 OUT = HERE / "outputs"
@@ -67,6 +70,12 @@ def load():
         if kind in ("phys", "phys_otip"):
             p[m] = p[m] / p.phys_matches
     d = p.join(rows["obr"], how="left").join(rows["pass"], how="left").reset_index()
+    ev = pd.read_csv("data/skillcorner/event_metrics.csv").set_index("player_id")
+    ev = ev.rename(columns={"tip": "tip_ev", "otip": "otip_ev"}).add_prefix("ev_").rename(
+        columns={"ev_tip_ev": "tip_ev", "ev_otip_ev": "otip_ev", "ev_matches_ev": "matches_ev"})
+    d = d.join(ev, on="player_id")
+    for c in ("tip_ev", "otip_ev", "matches_ev"):
+        d[c] = d[c].fillna(0)
     d["age"] = ((SEASON_END - pd.to_datetime(d.birth)).dt.days / 365.25).round(1)
     d["team"] = d.team.str.replace(" Football Club", "").str.replace(" FC", "")
     return d
@@ -83,9 +92,12 @@ def shrink(g):
     res = {}
     ok = g.phys_matches >= MIN_MATCHES
     for m, (col, kind, label, sign, cv) in METRICS.items():
-        if kind == "count":
-            expo = (exposure(g, m) / 30).to_numpy()
-            n = g[m].to_numpy()
+        if kind in ("count", "ev_tip", "ev_otip"):
+            if kind == "count":
+                expo, n = (exposure(g, m) / 30).to_numpy(), g[m].to_numpy()
+            else:
+                expo = (g.tip_ev if kind == "ev_tip" else g.otip_ev).to_numpy() / 30
+                n = np.where(expo > 0, g[f"ev_{col}"].to_numpy(), np.nan)
             good = (expo > 0) & ~np.isnan(n)
             raw = np.where(good, n / np.where(expo > 0, expo, 1), np.nan)
             mean = np.average(raw[good], weights=expo[good])
@@ -96,6 +108,20 @@ def shrink(g):
             pm, psd = post_a / post_b, np.sqrt(post_a) / post_b
             samp = np.where(good, raw / np.where(expo > 0, expo, 1), np.nan)    # Poisson variance of the raw rate
             draws = RNG.gamma(post_a, 1 / post_b, size=(DRAWS, len(g)))
+            tau, centre = np.sqrt(var), mean
+        elif kind == "ev_share":
+            k = g[f"ev_{col}"].to_numpy()
+            nn = g[f"ev_{cv}"].to_numpy()
+            good = ~np.isnan(k) & (np.nan_to_num(nn) > 0)
+            raw = np.where(good, k / np.where(good, nn, 1), np.nan)
+            mean = np.sum(k[good]) / np.sum(nn[good])
+            var = max(np.var(raw[good]) - np.mean(mean * (1 - mean) / nn[good]), 1e-6)
+            conc = max(mean * (1 - mean) / var - 1, 1.0)                        # Beta prior a + b
+            a, b = mean * conc, (1 - mean) * conc
+            pa, pb = a + np.where(good, k, 0), b + np.where(good, nn - k, 0)
+            pm, psd = pa / (pa + pb), np.sqrt(pa * pb / ((pa + pb) ** 2 * (pa + pb + 1)))
+            samp = np.where(good, mean * (1 - mean) / np.where(good, nn, 1), np.nan)
+            draws = RNG.beta(pa, pb, size=(DRAWS, len(g)))
             tau, centre = np.sqrt(var), mean
         elif kind in ("phys", "phys_otip"):
             raw = g[m].to_numpy()
@@ -145,7 +171,7 @@ def main():
         roles_here = {k: v for k, v in ROLES.items() if v[0] == grp}
         role_out = {}
         for role, (_, archetype, mets) in roles_here.items():
-            ms = [m for m, _ in mets]
+            ms = list(mets)
             fit = np.nanmean(np.stack([z[m] for m in ms]), axis=0)
             Z = np.stack([zd[m] for m in ms], axis=2)                          # (DRAWS, players, metrics)
             W = RNG.dirichlet(np.ones(len(ms)), size=DRAWS)
@@ -160,7 +186,7 @@ def main():
             role_out[role] = dict(fit=fit, p_top5=(ranks <= 5).mean(0), lo=np.percentile(ranks, 10, axis=0),
                                   hi=np.percentile(ranks, 90, axis=0))
         # similarity on all metrics used by this group's roles, weighted by reliability
-        ms = sorted({m for v in roles_here.values() for m, _ in v[2]})
+        ms = sorted({m for v in roles_here.values() for m in v[2]})
         w = np.array([disc[m] if disc[m] is not None else 0.5 for m in ms])
         V = np.nan_to_num(np.stack([z[m] for m in ms], axis=1)) * np.sqrt(w)
         Vn = V / np.linalg.norm(V, axis=1, keepdims=True).clip(1e-9)
@@ -169,13 +195,32 @@ def main():
         C = pd.DataFrame({m: res[m]["post"][ok] for m in ms}).corr(method="spearman")
         redundant = [dict(a=a, b=b, rho=round(float(C.loc[a, b]), 2)) for i, a in enumerate(ms) for b in ms[i + 1:]
                      if abs(C.loc[a, b]) >= 0.7]
-        groups[grp] = dict(n=int(len(g)), n_ranked=int(ok.sum()), metrics=ms,
+        # how well did each version-1 stand-in track the real metric? players with 5+ matches and 60+ event minutes
+        validity = []
+        for pg, proxy, real in PROXIES:
+            if pg != grp:
+                continue
+            expo_col = "otip_ev" if METRICS[real][1] == "ev_otip" else "tip_ev"
+            sel = ok & (g[expo_col].to_numpy() >= 60) & ~np.isnan(res[proxy]["post"]) & ~np.isnan(res[real]["raw"])
+            if sel.sum() >= 8:
+                rho = pd.Series(res[proxy]["post"][sel]).corr(pd.Series(res[real]["post"][sel]), method="spearman")
+                # Spearman's (1904) correction for attenuation: divide by the root of both reliabilities. Only where
+                # both are at least 0.3; below that the real metric is too noisy to judge the stand-in.
+                rp, rr = disc.get(proxy), disc.get(real)
+                corr = (float(np.clip(rho / np.sqrt(rp * rr), -1, 1)) if rp and rr and rp >= 0.3 and rr >= 0.3 else None)
+                validity.append(dict(proxy=proxy, real=real, rho=round(float(rho), 2), n=int(sel.sum()),
+                                     rel_proxy=None if rp is None else round(rp, 2), rel_real=None if rr is None else round(rr, 2),
+                                     rho_corrected=None if corr is None else round(corr, 2)))
+        groups[grp] = dict(n=int(len(g)), n_ranked=int(ok.sum()), metrics=ms, proxy_validity=validity,
+                           event_coverage=dict(players_with_events=int((g.matches_ev > 0).sum()),
+                                               median_event_tip_minutes=float(np.median(g.tip_ev[g.matches_ev > 0])) if (g.matches_ev > 0).any() else 0.0),
                            discrimination={m: disc[m] for m in ms}, redundant=redundant, roles=list(roles_here))
         for i, r in g.iterrows():
             sim = [int(j) for j in np.argsort(-S[i]) if j != i and ok[j]][:5]
             players.append(dict(
                 id=f"{r.player_id}-{grp}", name=r["name"], full_name=r.full_name, team=r.team, age=r.age, group=grp,
-                matches=int(r.phys_matches), ranked=bool(ok[i]),
+                matches=int(r.phys_matches), ranked=bool(ok[i]), event_matches=int(r.matches_ev),
+                event_tip=round(float(r.tip_ev), 1),
                 metrics={m: dict(raw=None if np.isnan(res[m]["raw"][i]) else round(float(res[m]["raw"][i]), 3),
                                  post=None if np.isnan(res[m]["post"][i]) else round(float(res[m]["post"][i]), 3),
                                  sd=round(float(np.nan_to_num(res[m]["post_sd"][i])), 3),
@@ -187,13 +232,15 @@ def main():
                 similar=[f"{g.player_id[j]}-{grp}" for j in sim]))
     meta = dict(metrics={m: dict(label=v[2], kind=v[1], lower_is_better=v[3] < 0, cv=v[4], column=v[0]) for m, v in METRICS.items()},
                 roles={k: dict(group=v[0], archetype=v[1], effective_metrics=round(eff[k], 2),
-                                metrics=[dict(metric=m, proxy_for=p) for m, p in v[2]]) for k, v in ROLES.items()},
+                                metrics=[dict(metric=m, proxy_for=None, source="events" if METRICS[m][1].startswith("ev") else "season")
+                                         for m in v[2]]) for k, v in ROLES.items()},
                 groups=groups, min_matches=MIN_MATCHES, draws=DRAWS, season="A-League 2024/25")
     (OUT / "scouting.json").write_text(json.dumps(dict(meta=meta, players=players), separators=(",", ":")), encoding="utf-8")
     print(len(players), "player-position rows")
     for grp, v in groups.items():
         print(f"{grp:17} n={v['n']:3} ranked={v['n_ranked']:3}", {m: (None if x is None else round(x, 2)) for m, x in v["discrimination"].items()})
         print("   redundant:", v["redundant"])
+        print("   proxy validity:", v["proxy_validity"], v["event_coverage"])
     for role in ROLES:
         top = sorted([p for p in players if role in p["roles"] and p["roles"][role]["p_top5"] is not None],
                      key=lambda p: -p["roles"][role]["p_top5"])[:3]

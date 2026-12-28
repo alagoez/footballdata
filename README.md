@@ -11,7 +11,7 @@ Mechatronics engineer moving into football data analysis. Each folder answers on
 - **Broadcast tracking (SkillCorner):** the line-follows-the-ball result replicates in 4 A-League matches (Spearman 0.90). But with the ball 75 m or more from goal, the four deepest defenders are all on screen in only 5% of seconds; in 58% all four are extrapolated.
 - **Opposition report:** a 4-page report on Spain written before the Euro 2024 final. On the held-out final, its six-match profile beat the no-scouting forecast on 11 of 17 metrics; style measures held, small counts did not.
 - **Scouting:** a shortlist of young direct centre-forwards in the A-League. Sorted raw, three of the season's top five strikers were seen in one match; after shrinkage, one pick is in the top five in all 4,000 draws.
-- **Scouting system:** ten roles across all outfield positions in a dashboard. The model checks its own metrics: one run type is mostly noise for full-backs (reliability 0.13), and the Number 6 role's four metrics behave like one.
+- **Scouting system:** ten roles across all outfield positions in a dashboard, each with SkillCorner's own metric list; the missing half is built from 20 matches of event data. Checked against those real metrics, only 5 of my 26 first stand-ins held up, and roles built mostly on event data cannot yet rank players with confidence.
 
 ![Euro 2024 final: cumulative xG](01-xg-model/outputs/final_xg_race.png)
 
@@ -28,7 +28,7 @@ Mechatronics engineer moving into football data analysis. Each folder answers on
 | [`06-skillcorner-broadcast`](06-skillcorner-broadcast/) | How much of the back line does a broadcast camera see, and does the line-to-ball finding of 03 hold in another league? | SkillCorner open data (MIT) |
 | [`07-opposition-report`](07-opposition-report/) | A 4-page opposition report on Spain for England before the Euro 2024 final, checked against the held-out final. | Hudl StatsBomb open data, events and 360 |
 | [`08-scouting-shortlist`](08-scouting-shortlist/) | A shortlist of young direct centre-forwards in the A-League, with shrinkage for small samples and the probability of each pick. | SkillCorner open data, season aggregates |
-| [`09-scouting-system`](09-scouting-system/) | Ten role archetypes for every outfield position, with shrinkage, metric reliability checks, P(top 5) and similar players, in a single-file dashboard. | SkillCorner open data, season aggregates |
+| [`09-scouting-system`](09-scouting-system/) | Ten role archetypes for every outfield position, with shrinkage, metric reliability checks, P(top 5) and similar players, in a single-file dashboard. | SkillCorner open data, season aggregates and 20 matches of events |
 
 | | |
 |---|---|

@@ -1,83 +1,127 @@
 # 09 · A scouting system for every outfield position
 
-**Question:** project 08 built one shortlist for one role. Can the same care (small samples, uncertainty, weights) run for every position, and which of the metrics are worth trusting in the first place?
+**Question:** project 08 built one shortlist for one role. Can the same care (small samples, uncertainty, weights) run for every position, using the metrics that SkillCorner itself recommends? And which of those metrics are worth trusting?
 
-**Answer:** [`model.py`](model.py) scores all 403 player-position rows of SkillCorner's open A-League 2024/25 data against **ten role archetypes**. [`outputs/dashboard.html`](outputs/dashboard.html) is a single-file dashboard: download it and open it in a browser, with no server and no internet needed. It lets you pick a role, filter by age and matches, see P(top 5) with a rank range, open a player's profile and find similar players.
+**Answer:** [`model.py`](model.py) scores all 403 player-position rows of SkillCorner's open A-League 2024/25 data against **ten role archetypes**. [`outputs/dashboard.html`](outputs/dashboard.html) is a single-file dashboard: download it and open it in a browser, with no server and no internet needed. Pick a role, filter by age and matches, see P(top 5) with a rank range, open a player's profile and find similar players.
 
-The model also checks its own inputs, and two findings matter as much as the rankings:
+Every role uses **SkillCorner's own metric list**. The open season aggregates lack about half of those metrics, such as possession phases, on-ball engagements, carries at speed and line-breaking options. Those are built from the **dynamic events of the 20 open matches** in [`events.py`](events.py). Four findings come out of that:
 
-- **Some metrics are mostly noise.** For full-backs, runs into the half-space have a reliability of **0.13**. Most of the spread between players is sampling luck. For wingers, three run types sit between 0.54 and 0.59.
-- **Some roles measure less than their names promise.** The Number 6's four metrics behave like **1.1** independent metrics: they all measure how involved a player is in possession. The direct striker's five behave like 2.0, because runs in behind and dangerous runs in behind correlate at ρ 0.97, and PSV-99 and sprint distance at 0.90.
+1. **The stand-ins I used first were mostly wrong.** Version 1 filled the gaps with the closest season column. Measured against the real metric, only five of the 26 stand-ins held up, with a noise-corrected ρ ≥ 0.7. Several pointed the wrong way: for full-backs, "options offered through a line" against SkillCorner's "passing options through the first line" gives **ρ = −0.47**.
+2. **Twenty matches is not enough for some metrics.** A player has a median of 2 matches of event data. Forward momentum for full-backs (reliability **0.01**) and direct disruption or regain % for centre-backs (**0.05**) are almost pure noise at that sample size. The model shrinks them to the league average, so they barely move a ranking.
+3. **Roles built mostly on event data cannot rank with confidence.** For inverted full-backs, no player has more than a **37%** chance of being in the top five. The model says so instead of pretending.
+4. **Roles built on season data still separate players.** In the Direct striker role, L. Rose (90%) and A. Goodwin (87%) stand out, as they did in [08](../08-scouting-shortlist/).
 
 ![Dashboard](outputs/dashboard.png)
 
-## Roles
+## Roles (version 2)
 
-Each archetype comes from SkillCorner's "Smarter Scouting" series (Nov–Dec 2025), two per position group. The metric lists are in [`roles.py`](roles.py).
+The metric lists come from SkillCorner's "Smarter Scouting" series (Nov–Dec 2025); see [`roles.py`](roles.py). Metrics marked * come from the 20-match event data.
 
-| Role | SkillCorner archetype | Metrics | Behave like | Proxies | Top three, P(top 5) |
+| Role | Metrics | Behave like | Top three, P(top 5) |
+|---|---|---|---|
+| Ball-playing centre-back | Possessions in build-up*, pass attempts through the first line*, through the second-last line*, dropping-off runs, support runs | 3.9 | B. Vriends (89%), D. Leonard (69%), B. Warland (52%) |
+| Physical centre-back | PSV-99, time to sprint, recovery press engagements*, direct disruption or regain %*, stop or reduce possession danger %* | 3.9 | D. Hall (77%), I. Hughes (46%), A. Lebib (34%) |
+| Intense full-back | High-intensity distance, overlap runs, runs ahead of the ball, pass attempts to cross-receiver runs*, recovery press engagements* | 3.3 | D. Pierias (71%), Z. de Jesus (70%), W. Scott (69%) |
+| Inverted full-back | Passing options through the first line*, pass attempts through the second-last line*, possessions in create*, forward momentum*, on-ball engagements in transition* | 4.1 | Dane Ingham (37%), S. Roux (33%), T. Aquilina (32%) |
+| Number 6 | Passing options in build-up*, possessions in build-up*, passing options through the first line*, pass attempts through the second-last line*, stop or reduce danger %* | 3.3 | Léo Sena (76%), C. Timmins (67%), J. Brillante (50%) |
+| Box-to-box midfielder | High-intensity distance, possessions in build-up*, possessions in finish*, carries at speed*, on-ball engagements* | 3.8 | F. Gallegos (54%), A. Ouahim (51%), Léo Sena (47%) |
+| Wide winger | PSV-99, carries at speed*, runs ahead of the ball, runs in behind, pass attempts to cross-receiver runs* | 4.1 | N. Mileusnić (67%), J. Drew (63%), L. Gillion (57%) |
+| Inverted winger | Passing options through the second-last line*, receptions in tight spaces*, forward momentum*, possessions in finish*, pass attempts to runs in behind* | 4.3 | D. Arzani (53%), R. Piscopo (53%), N. Mileusnić (50%) |
+| Direct striker | Runs in behind, cross-receiver runs, off-ball runs in transition*, PSV-99, sprint distance | 2.8 | L. Rose (90%), A. Goodwin (87%), M. Ruhs (66%) |
+| Link-up striker | Passing options through the second-last line*, coming-short runs, quick passes, pass attempts to runs in behind*, pass attempts to cross-receiver runs* | 3.8 | H. Ishige (77%), G. May (74%), A. Kuen (61%) |
+
+**Behave like** is the effective number of independent metrics. Version 1's Number 6 behaved like 1.1, because all four of its stand-ins measured involvement in possession; with SkillCorner's own metrics it is 3.3. Part of that rise is noise: noisy metrics also look independent.
+
+## Did the version-1 stand-ins track the real metrics?
+
+Each row compares a season-data stand-in with SkillCorner's metric from the 20 matches, among players with 5+ matches and at least 60 event minutes. *Corrected* is Spearman's (1904) correction for attenuation, ρ / √(reliability × reliability). It is shown only when both reliabilities are at least 0.3. With 8–20 players per row, treat single values loosely.
+
+| Group | Stand-in | Real metric | n | ρ | Corrected |
 |---|---|---|---|---|---|
-| Ball-playing centre-back | Ball-Playing Centre-Back | 5 | 3.4 | 2 | K. Trewin (87%), A. Šušnjar (71%), D. Leonard (60%) |
-| Physical centre-back | Physical and Aggressive Centre-Back | 4 | 2.4 | 2 | R. Grant (100%), B. Hamill (97%), H. Matthews (88%) |
-| Intense full-back | Intense Full-Back | 5 | 3.0 | 2 | W. Scott (66%), Z. de Jesus (66%), J. Inserra (55%) |
-| Inverted full-back | Inverted Full-Back | 4 | 2.9 | 4 | R. Kitto (82%), A. Hamzaoui (62%), A. Behich (54%) |
-| Number 6 | Number 6 | 4 | **1.1** | 4 | Léo Sena, J. O'Shea, J. Brimmer (all 100%) |
-| Box-to-box midfielder | Box-to-Box | 4 | 2.0 | 3 | A. Kuen (96%), A. Lopane (84%), S. Mauk (71%) |
-| Wide winger | Wide Winger | 5 | 3.1 | 2 | J. Drew (85%), N. Mileusnić (68%), D. Arzani (62%) |
-| Inverted winger | Inverted Winger | 4 | 2.8 | 4 | D. Arzani (99%), B. Folami (53%), J. Lolley (49%) |
-| Direct striker | Direct Striker | 5 | 2.0 | 0 | L. Rose (100%), A. Goodwin (98%), P. Klimala (84%) |
-| Link-up striker | Link-Up Striker | 4 | 1.8 | 2 | G. May (93%), A. Kuen (74%), Mikael Doka (74%) |
+| Centre-backs | Line-breaking passes | Pass attempts through the second-last line | 20 | +0.83 | **+1.00** |
+| Centre-backs | Line-breaking passes | Pass attempts through the first line | 20 | +0.58 | **+0.76** |
+| Centre-backs | Passes attempted | Possessions in build-up | 20 | +0.42 | +0.52 |
+| Centre-backs | High-intensity actions out of possession | Recovery press engagements | 16 | +0.33 | +0.41 |
+| Centre-backs | High decelerations | Direct disruption or regain % | 20 | +0.15 | real metric too noisy |
+| Full-backs | Passes to runs | Pass attempts to cross-receiver runs | 16 | +0.51 | **+0.86** |
+| Full-backs | Options offered through a line | Passing options through the first line | 16 | −0.41 | **−0.47** |
+| Full-backs | Line-breaking passes | Pass attempts through the second-last line | 16 | +0.27 | +0.46 |
+| Full-backs | Underlap runs | Possessions in create | 16 | +0.25 | +0.38 |
+| Full-backs | High-intensity actions out of possession | Recovery press engagements | 12 | +0.63 | real metric too noisy |
+| Full-backs | Runs into the half-space | Forward momentum | 16 | +0.02 | both too noisy |
+| Midfielders | Line-breaking passes | Pass attempts through the second-last line | 16 | +0.69 | **+0.81** |
+| Midfielders | High-intensity actions out of possession | On-ball engagements | 17 | +0.46 | +0.54 |
+| Midfielders | Passes attempted | Possessions in build-up | 16 | +0.19 | +0.23 |
+| Midfielders | Passing options offered | Passing options in build-up | 16 | −0.19 | −0.21 |
+| Midfielders | Options offered through a line | Passing options through the first line | 16 | −0.08 | −0.10 |
+| Midfielders | Runs ahead of the ball / runs into the box | Possessions in finish | 16 | +0.04 / −0.02 | +0.05 / −0.02 |
+| Wide attackers | Dangerous passes | Possessions in finish | 11 | +0.74 | **+1.00** |
+| Wide attackers | Runs into the half-space | Passing options through the second-last line | 11 | +0.28 | +0.64 |
+| Wide attackers | Runs pulling wide | Pass attempts to cross-receiver runs | 11 | +0.23 | +0.46 |
+| Wide attackers | Sprint distance | Carries at speed | 11 | +0.15 | +0.26 |
+| Wide attackers | Dangerous runs found / passes to runs | Tight receptions / passes to runs in behind | 11 | +0.58 / +0.26 | real metric too noisy |
+| Centre-forwards | Dropping-off runs | Passing options through the second-last line | 8 | −0.14 | −0.28 |
+| Centre-forwards | Passes to runs | Pass attempts to runs in behind | 8 | +0.55 | real metric too noisy |
 
-- **Behave like:** the effective number of independent metrics, (Σλ)² / Σλ² over the eigenvalues of the metrics' rank correlations.
-- **Proxies:** SkillCorner metrics that the open aggregates do not contain (possession phases, on-ball engagements, carries at speed, forward momentum, receptions in tight spaces), with the closest available column in their place. The dashboard lists every substitution.
-
-These rankings are over all ages. Project 08's under-24 shortlist is the Direct striker role filtered by age.
+The pattern is clear. Where the stand-in counts the same kind of action, it works: line-breaking passes, passes to runs, dangerous passes. Where it counts a related but different action, for example a run instead of a possession, or any line instead of the first line, it does not.
 
 ## Method
 
-1. **Exposure.** Every count per 30 minutes of team possession is turned back into a total with its exposure, so a player seen in one match and one seen in twenty are not treated alike.
-2. **Shrinkage, per position group and metric** (empirical Bayes, Efron & Morris 1975):
-   - Counts use a Gamma-Poisson model, with the prior fitted by the method of moments.
-   - Physical per-match averages use a normal-normal model. The match-to-match noise comes from Gregson et al. (2010): a coefficient of variation of 16.2% for high-speed running and 30.8% for sprint distance. 16.2% is also used, as an approximation, for high-intensity counts and decelerations, for which I have no published figure.
+1. **Exposure.** Every count is turned back into a total with its exposure: minutes of team possession for P30 TIP, minutes out of possession for P30 OTIP. Event-data exposures come from each match file.
+2. **Shrinkage, per position group and metric** (empirical Bayes; Efron & Morris, 1975):
+   - Counts use a Gamma-Poisson model.
+   - Shares of on-ball engagements use a Beta-binomial model.
+   - Physical per-match averages use a normal-normal model. The match-to-match noise is 16.2% for high-speed running and 30.8% for sprint distance (Gregson et al., 2010). 16.2% is also used, as an approximation, for high-intensity distance and counts.
    - Season peaks (PSV-99, time to sprint) are not shrunk, but need 5+ matches.
-3. **Reliability and redundancy**, following Franks et al. (2016):
-   - **Discrimination:** 1 − mean sampling variance / variance between players. It shows how much of the spread is real.
-   - **Independence:** metric pairs with Spearman ρ ≥ 0.7, and the effective number of metrics per role.
-   - For physical metrics, reliability depends on the assumed coefficient of variation, so treat those values as model-based.
-4. **Role fit:** the mean z-score of the role's metrics. A z-score here is in units of the **estimated spread of true values between players** (the prior's standard deviation), not the spread of the shrunk values. Dividing by the shrunk spread would blow a noisy, heavily shrunk metric back up; my first version did exactly that, and I fixed it.
+   - A player with no event coverage keeps the prior for event metrics: the league average with its full uncertainty.
+3. **Reliability and redundancy** (Franks et al., 2016):
+   - **Discrimination:** 1 − mean sampling variance / variance between players.
+   - **Independence:** metric pairs with Spearman ρ ≥ 0.7, and the effective number of metrics per role, (Σλ)² / Σλ².
+4. **Role fit:** the mean z-score of the role's metrics, in units of the estimated spread of true values between players (the prior's standard deviation). Dividing by the spread of the shrunk values instead would blow a noisy, heavily shrunk metric back up. My first version did that, and I fixed it.
 5. **Uncertainty:** 4,000 draws, each with posterior values and random (flat Dirichlet) weights, give P(top 5) and an 80% rank range within the position group.
 6. **Similar players:** the cosine similarity of the shrunk profile within the position group. Each metric is weighted by its reliability.
 
-## Reliability by position group
+## Event metric definitions
 
-| Group | Lowest reliability | Strongly redundant pairs |
-|---|---|---|
-| Centre-forwards | dropping-off runs 0.47 | runs in behind ~ dangerous runs in behind (0.97); PSV-99 ~ sprint distance (0.90) |
-| Centre-backs | support runs 0.74 | none |
-| Full-backs | **runs into the half-space 0.13** | line-breaking passes ~ options through a line (0.83) |
-| Midfielders | all ≥ 0.91 | passes, options offered, options through a line and line-breaking passes all correlate at 0.88–0.94 |
-| Wide attackers | runs into the half-space 0.54, pulling wide 0.56, ahead of the ball 0.59 | PSV-99 ~ sprint distance (0.79) |
+SkillCorner names its metrics but does not publish the exact rules, so these are mine:
+
+| Metric | Rule on the dynamic events |
+|---|---|
+| Possessions in build-up / create / finish | player possessions in that team phase |
+| Carries at speed | player possessions with a carry and an average speed above 15 km/h |
+| Forward momentum | player possessions flagged `forward_momentum` |
+| Receptions in tight spaces | player possessions starting with a space constraint of "hard" or "very hard" |
+| Passing options in build-up / through the first / second-last line | passing-option events with that phase or line-break flag |
+| Pass attempts through the first / second-last line | player possessions ending in a pass with that line-break flag |
+| Pass attempts to cross-receiver runs / runs in behind | targeted passing options on runs of that type, credited to the passer |
+| Off-ball runs in transition | off-ball runs during a transition or quick-break phase |
+| On-ball engagements, in transition, recovery presses | on-ball engagement events, in total, while defending a transition or quick break, and of subtype `recovery_press` |
+| Direct disruption or regain %, stop or reduce danger % | share of on-ball engagements ending in a direct regain or disruption, or flagged as stopping or reducing danger |
 
 ## What would make it better
 
-- **Two seasons**, for Franks et al.'s third meta-metric, stability: does a player's value carry over to the next season?
-- **An outcome**, such as moves to bigger clubs or minutes the next season, to test whether the role fit predicts anything. Today it ranks profiles and does not predict success.
-- **The missing metrics.** Possession phases and on-ball engagements are in SkillCorner's match-level dynamic events. Building them for all 20 open matches would replace some proxies, but 20 matches cover only a fraction of each player's season.
-- **Drop or merge redundant metrics** in the Number 6 and Direct striker roles, so the remaining weights say something new.
+- **More matches of event data.** Twenty matches give a median of 2 per player. A full season of dynamic events, which SkillCorner sells, would make the event-heavy roles usable.
+- **Two seasons**, for Franks et al.'s third meta-metric, stability.
+- **An outcome**, such as next season's minutes or a move to a bigger club, to test whether role fit predicts anything. Today it ranks profiles and does not predict success.
+- **A hybrid** for event-heavy roles: where a season stand-in is validated (corrected ρ ≥ 0.7), it could be combined with the event metric instead of replacing it.
 
 ## Run it
 
 ```bash
-python 09-scouting-system/model.py            # -> outputs/scouting.json (a few seconds)
+python 09-scouting-system/events.py           # -> data/skillcorner/event_metrics.csv (20 matches)
+python 09-scouting-system/model.py            # -> outputs/scouting.json
 python 09-scouting-system/build_dashboard.py  # -> outputs/dashboard.html
 ```
 
-Data: the three season-aggregate CSVs of [SkillCorner open data](https://github.com/SkillCorner/opendata) in `data/skillcorner/aggregates/` (see [08](../08-scouting-shortlist/)).
+Data, from [SkillCorner open data](https://github.com/SkillCorner/opendata):
+- the three season-aggregate CSVs, in `data/skillcorner/aggregates/` (see [08](../08-scouting-shortlist/));
+- `{id}_dynamic_events.csv` and `{id}_match.json` for all 20 matches, in `data/skillcorner/{id}/` (about 90 MB).
 
 ## Sources
 
-- SkillCorner open data, A-League 2024/25 season aggregates (MIT licence), and the "Smarter Scouting: Profiling Players Beyond the Position Group" series (centre-backs, full-backs, midfielders, wingers, strikers; SkillCorner, 2025).
+- SkillCorner open data, A-League 2024/25 (MIT licence), and the "Smarter Scouting: Profiling Players Beyond the Position Group" series (centre-backs, full-backs, midfielders, wingers, strikers; SkillCorner, 2025).
 - Efron, B. & Morris, C. (1975). Data analysis using Stein's estimator and its generalizations. *Journal of the American Statistical Association* 70, 311–319.
 - Franks, A., D'Amour, A., Cervone, D. & Bornn, L. (2016). Meta-analytics: tools for understanding the statistical properties of sports metrics. *Journal of Quantitative Analysis in Sports* 12(4), 151–165.
 - Gregson, W., Drust, B., Atkinson, G. & Di Salvo, V. (2010). Match-to-match variability of high-speed activities in Premier League soccer. *International Journal of Sports Medicine* 31(4), 237–242.
 - Pappalardo, L. et al. (2019). PlayeRank. *ACM Transactions on Intelligent Systems and Technology* 10(5), 59.
+- Spearman, C. (1904). The proof and measurement of association between two things. *American Journal of Psychology* 15(1), 72–101.
