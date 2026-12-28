@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><style>
+@page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; font-size: 9.6pt; line-height: 1.38; }
+h1 { font-size: 20pt; margin: 0 0 2mm 0; } h2 { font-size: 12.5pt; margin: 5mm 0 2mm 0; color: #C8102E; }
+.sub { color: #555; font-size: 8.8pt; margin-bottom: 5mm; }
+.page { page-break-after: always; } .page:last-child { page-break-after: auto; }
+.keys { display: grid; grid-template-columns: 1fr; gap: 2.2mm; }
+.key { border-left: 3px solid #C8102E; padding: 1mm 0 1mm 3mm; }
+.key b { display: block; font-size: 10pt; }
+.plan { background: #f3f4f6; padding: 3mm 4mm; margin-top: 3mm; }
+.plan li { margin-bottom: 1.4mm; }
+.note { font-size: 8pt; color: #555; border-top: 1px solid #ddd; padding-top: 2mm; margin-top: 4mm; }
+img { width: 100%; margin: 1mm 0 2mm 0; }
+table { border-collapse: collapse; font-size: 8.2pt; width: 100%; }
+td, th { border-bottom: 1px solid #e3e3e3; padding: 1mm 1.5mm; text-align: left; }
+.ref li { font-size: 8pt; margin-bottom: 1mm; }
+</style></head><body><div class="page">
+<h1>Shortlist · direct centre-forward, 24 or younger</h1>
+<div class="sub">A-League 2024/25 · SkillCorner open data (broadcast tracking, season aggregates) · 69 centre-forwards,
+32 with 5+ matches, 14 of them 24 or younger on 30 June 2025</div>
+<h2>The brief</h2>
+<p>A team that plays on the break wants a striker who attacks the space behind the last line, and who is young enough to improve and be sold on:
+forwards peak around 25 (Dendir, 2016). The profile follows SkillCorner's "Direct Striker" archetype (Passarotti, 2025): runs in behind,
+cross-receiver runs, peak speed and sprint distance, plus one quality term, runs in behind rated as dangerous.</p>
+<h2>Shortlist</h2>
+<table><tr><th>Player</th><th>Team</th><th>Age</th><th>Matches (runs / physical)</th><th>Runs in behind</th><th>of which dangerous</th>
+<th>Cross-receiver runs</th><th>PSV-99 km/h</th><th>Sprint m per 90</th><th>P(top 5)</th></tr><tr><td><b>A. Goodwin</b></td><td>Adelaide United</td><td>20.6</td><td>14 / 16</td><td>10.4</td><td>8.1</td><td>16.8</td><td>30.4</td><td>227</td><td><b>100%</b></td></tr><tr><td><b>A. Piol</b></td><td>Macarthur</td><td>20.7</td><td>4 / 5</td><td>11.3</td><td>6.8</td><td>9.1</td><td>30.2</td><td>244</td><td><b>90%</b></td></tr><tr><td><b>M. Ruhs</b></td><td>Western United</td><td>22.8</td><td>5 / 5</td><td>11.4</td><td>7.9</td><td>7.2</td><td>30.5</td><td>266</td><td><b>89%</b></td></tr><tr><td><b>N. Botić</b></td><td>Western United</td><td>23.5</td><td>18 / 24</td><td>9.1</td><td>7.6</td><td>9.1</td><td>29.0</td><td>218</td><td><b>68%</b></td></tr><tr><td><b>B. Gibson</b></td><td>Newcastle United Jets</td><td>22.5</td><td>7 / 8</td><td>8.4</td><td>6.1</td><td>10.6</td><td>29.1</td><td>241</td><td><b>67%</b></td></tr></table>
+<p style="font-size:8pt;color:#555">Run counts per 30 minutes of team possession (P30 TIP), after shrinkage. P(top 5): share of 4,000 draws, each with
+the players' uncertain values and random weights over the five metrics, in which the player ranks in the top five.</p>
+<img src="shortlist.png">
+<div class="plan"><b>Reading it</b><ul>
+<li><b>A. Goodwin</b> is in the top five in every draw: the most matches of the group, and at the 88th percentile or higher on all five metrics.</li>
+<li><b>A. Piol</b> and <b>M. Ruhs</b> have strong numbers from only 4 and 5 matches;
+their rank range is wide. Watch more of them before deciding.</li>
+<li>The next step is video: the numbers say who runs in behind, not whether the timing and the finishing are good enough.</li>
+</ul></div>
+</div><div class="page">
+<h2>Why not just sort the season table?</h2>
+<img src="shrinkage.png" style="width:78%">
+<p>Sorted raw, the top five centre-forwards of the season would be L. Rogerson (1 match), J. Randall (1 match), L. Rose (5 matches), A. Goodwin (14 matches), J. Kucharski (1 match). Three of them were seen in one match. A season rate from one
+match is mostly luck, so counts are shrunk towards the league average with an empirical-Bayes Gamma-Poisson model, in the spirit of Efron and
+Morris (1975): the fewer matches, the stronger the pull. Sprint distance is shrunk the same way with a normal model, using the match-to-match
+variation of sprint distance measured in the Premier League, a coefficient of variation of 30.8% (Gregson et al., 2010).</p>
+<h2>What was checked, and what was not</h2>
+<ul>
+<li><b>Weights.</b> SkillCorner lists the metrics of the archetype but no weights. Every draw uses random weights, so the shortlist does not depend on one choice.</li>
+<li><b>Comparison group.</b> Players are compared only with centre-forwards, as role-aware rankings do (Pappalardo et al., 2019), and per 30 minutes of their team's
+possession, so a striker in a dominant team is not favoured.</li>
+<li><b>Poisson assumption.</b> Checked on the four matches with event data: 5 players appear in more than one of them, which is too few to test it
+(dispersion 0.92). With more matches, extra match-to-match variation would widen the rank ranges.</li>
+<li><b>Data quality.</b> SkillCorner states that about 97% of player identities in its broadcast tracking are correct, and positions off screen are extrapolated
+(06-skillcorner-broadcast measures how often that happens to defenders).</li>
+<li><b>Not covered:</b> finishing, aerial ability, injuries, contract and cost. Those come from video, medical and the market.</li>
+</ul>
+<h2>Sources</h2><ul class="ref">
+<li>SkillCorner open data, A-League 2024/25 season aggregates (MIT licence). Passarotti, L. (2025). Smarter Scouting: Profiling Players Beyond the Position Group: Strikers. SkillCorner.</li>
+<li>Dendir, S. (2016). When do soccer players peak? A note. <i>Journal of Sports Analytics</i> 2(2), 89–105.</li>
+<li>Efron, B. & Morris, C. (1975). Data analysis using Stein's estimator and its generalizations. <i>Journal of the American Statistical Association</i> 70, 311–319.</li>
+<li>Gregson, W., Drust, B., Atkinson, G. & Di Salvo, V. (2010). Match-to-match variability of high-speed activities in Premier League soccer. <i>International Journal of Sports Medicine</i> 31(4), 237–242.</li>
+<li>Pappalardo, L. et al. (2019). PlayeRank: data-driven performance evaluation and player ranking in soccer via a machine learning approach. <i>ACM TIST</i> 10(5), 59.</li>
+</ul></div></body></html>

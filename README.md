@@ -10,6 +10,7 @@ Mechatronics engineer moving into football data analysis. Each folder answers on
 - **Video to tracking data:** on a real 4K panorama, tiled detection finds **93.5%** of players against 56.7% in one pass. Keeping identities is the hard part. Shirt colour and track stitching cut identity switches from 78 to 66 a minute. Most of those left are between teammates.
 - **Broadcast tracking (SkillCorner):** the line-follows-the-ball result replicates in 4 A-League matches (Spearman 0.90). But with the ball 75 m or more from goal, the four deepest defenders are all on screen in only 5% of seconds; in 58% all four are extrapolated.
 - **Opposition report:** a 4-page report on Spain written before the Euro 2024 final. On the held-out final, its six-match profile beat the no-scouting forecast on 11 of 17 metrics; style measures held, small counts did not.
+- **Scouting:** a shortlist of young direct centre-forwards in the A-League. Sorted raw, three of the season's top five strikers were seen in one match; after shrinkage, one pick is in the top five in all 4,000 draws.
 
 ![Euro 2024 final: cumulative xG](01-xg-model/outputs/final_xg_race.png)
 
@@ -25,6 +26,7 @@ Mechatronics engineer moving into football data analysis. Each folder answers on
 | [`05-real-video`](05-real-video/) | Does the pipeline hold up on real footage? RF-DETR with tiling, a pitch mask, a tuned tracker, shirt colour and track stitching. | SoccerTrack v2 (CC BY 4.0) |
 | [`06-skillcorner-broadcast`](06-skillcorner-broadcast/) | How much of the back line does a broadcast camera see, and does the line-to-ball finding of 03 hold in another league? | SkillCorner open data (MIT) |
 | [`07-opposition-report`](07-opposition-report/) | A 4-page opposition report on Spain for England before the Euro 2024 final, checked against the held-out final. | Hudl StatsBomb open data, events and 360 |
+| [`08-scouting-shortlist`](08-scouting-shortlist/) | A shortlist of young direct centre-forwards in the A-League, with shrinkage for small samples and the probability of each pick. | SkillCorner open data, season aggregates |
 
 | | |
 |---|---|
