@@ -10,67 +10,80 @@ Every role uses **SkillCorner's own metric list**. The open season aggregates la
 2. **Twenty matches is not enough for some metrics.** A player has a median of 2 matches of event data. Forward momentum for full-backs (reliability **0.01**) and direct disruption or regain % for centre-backs (**0.05**) are almost pure noise at that sample size. The model shrinks them to the league average, so they barely move a ranking.
 3. **Roles built mostly on event data cannot rank with confidence.** For inverted full-backs, no player has more than a **37%** chance of being in the top five. The model says so instead of pretending.
 4. **Roles built on season data still separate players.** In the Direct striker role, L. Rose (90%) and A. Goodwin (86%) stand out, as they did in [08](../08-scouting-shortlist/).
-5. **A season stand-in can still help as a prior.** In version 3, a season metric may set the prior of an event metric, but only if it predicts held-out matches better. Nine of the 25 tests pass. That narrows rank ranges in some roles (ball-playing centre-back: mean 80% range 20.5 → 17.9 places; link-up striker 17.0 → 14.1), but does almost nothing for the inverted full-back (32.6 → 31.8): no good stand-in exists for its event metrics.
+5. **My version-3 result was mostly leakage.** Version 3 let a season metric set the prior of an event metric and kept 9 of 25 stand-ins because they "predicted held-out matches". But the season totals already contain those matches: by group, a median 17–23% of a player's season possession minutes come from the 20 open matches. Version 4 rebuilds each stand-in match by match, takes the held-out matches out of the season total, and repeats the test over 200 random splits with a team-level bootstrap. **One stand-in survives**: passes attempted as the prior for midfielders' possessions in build-up. The rank ranges are back to version 2's (ball-playing centre-back 20.5 places, link-up striker 17.0), so the version-3 narrowing (to 17.9 and 14.1) was not real.
 
 ![Dashboard](outputs/dashboard.png)
 
-## Roles (version 3: SkillCorner's metrics with hybrid priors)
+## Roles (version 4: SkillCorner's metrics, one tested hybrid prior)
 
 The metric lists come from SkillCorner's "Smarter Scouting" series (Nov–Dec 2025); see [`roles.py`](roles.py). Metrics marked * come from the 20-match event data.
 
 | Role | Metrics | Behave like | Top three, P(top 5) |
 |---|---|---|---|
-| Ball-playing centre-back | Possessions in build-up*, pass attempts through the first line*, through the second-last line*, dropping-off runs, support runs | 3.6 | B. Vriends (88%), D. Leonard (76%), B. Warland (53%) |
-| Physical centre-back | PSV-99, time to sprint, recovery press engagements*, direct disruption or regain %*, stop or reduce possession danger %* | 3.9 | D. Hall (78%), I. Hughes (46%), A. Lebib (34%) |
-| Intense full-back | High-intensity distance, overlap runs, runs ahead of the ball, pass attempts to cross-receiver runs*, recovery press engagements* | 3.3 | D. Pierias (70%), W. Scott (70%), Z. de Jesus (70%) |
-| Inverted full-back | Passing options through the first line*, pass attempts through the second-last line*, possessions in create*, forward momentum*, on-ball engagements in transition* | 4.2 | T. Aquilina (38%), S. Roux (37%), Dane Ingham (28%) |
-| Number 6 | Passing options in build-up*, possessions in build-up*, passing options through the first line*, pass attempts through the second-last line*, stop or reduce danger %* | 3.2 | Léo Sena (82%), C. Timmins (62%), J. Brillante (53%) |
-| Box-to-box midfielder | High-intensity distance, possessions in build-up*, possessions in finish*, carries at speed*, on-ball engagements* | 3.7 | F. Gallegos (55%), A. Ouahim (52%), Léo Sena (49%) |
-| Wide winger | PSV-99, carries at speed*, runs ahead of the ball, runs in behind, pass attempts to cross-receiver runs* | 3.8 | J. Drew (70%), N. Mileusnić (70%), Clarismario Rodrigues (58%) |
-| Inverted winger | Passing options through the second-last line*, receptions in tight spaces*, forward momentum*, possessions in finish*, pass attempts to runs in behind* | 4.4 | D. Arzani (68%), R. Piscopo (48%), Z. Clough (38%) |
-| Direct striker | Runs in behind, cross-receiver runs, off-ball runs in transition*, PSV-99, sprint distance | 2.8 | L. Rose (90%), A. Goodwin (86%), M. Ruhs (67%) |
-| Link-up striker | Passing options through the second-last line*, coming-short runs, quick passes, pass attempts to runs in behind*, pass attempts to cross-receiver runs* | 2.9 | G. May (80%), H. Ishige (77%), A. Kuen (69%) |
+| Ball-playing centre-back | Possessions in build-up*, pass attempts through the first line*, through the second-last line*, dropping-off runs, support runs | 3.9 | B. Vriends (89%), D. Leonard (69%), B. Warland (52%) |
+| Physical centre-back | PSV-99, time to sprint, recovery press engagements*, direct disruption or regain %*, stop or reduce possession danger %* | 3.9 | D. Hall (77%), I. Hughes (46%), A. Lebib (34%) |
+| Intense full-back | High-intensity distance, overlap runs, runs ahead of the ball, pass attempts to cross-receiver runs*, recovery press engagements* | 3.3 | D. Pierias (71%), Z. de Jesus (70%), W. Scott (69%) |
+| Inverted full-back | Passing options through the first line*, pass attempts through the second-last line*, possessions in create*, forward momentum*, on-ball engagements in transition* | 4.1 | Dane Ingham (37%), S. Roux (33%), T. Aquilina (32%) |
+| Number 6 | Passing options in build-up*, possessions in build-up*, passing options through the first line*, pass attempts through the second-last line*, stop or reduce danger %* | 3.4 | Léo Sena (78%), C. Timmins (67%), K. Grozos (52%) |
+| Box-to-box midfielder | High-intensity distance, possessions in build-up*, possessions in finish*, carries at speed*, on-ball engagements* | 3.7 | F. Gallegos (57%), A. Ouahim (54%), Léo Sena (48%) |
+| Wide winger | PSV-99, carries at speed*, runs ahead of the ball, runs in behind, pass attempts to cross-receiver runs* | 4.1 | N. Mileusnić (67%), J. Drew (61%), L. Gillion (59%) |
+| Inverted winger | Passing options through the second-last line*, receptions in tight spaces*, forward momentum*, possessions in finish*, pass attempts to runs in behind* | 4.3 | R. Piscopo (52%), N. Mileusnić (52%), D. Arzani (51%) |
+| Direct striker | Runs in behind, cross-receiver runs, off-ball runs in transition*, PSV-99, sprint distance | 2.8 | L. Rose (90%), A. Goodwin (87%), M. Ruhs (66%) |
+| Link-up striker | Passing options through the second-last line*, coming-short runs, quick passes, pass attempts to runs in behind*, pass attempts to cross-receiver runs* | 3.8 | H. Ishige (77%), G. May (74%), A. Kuen (61%) |
 
 **Behave like** is the effective number of independent metrics. Version 1's Number 6 behaved like 1.1, because all four of its stand-ins measured involvement in possession; with SkillCorner's own metrics it is 3.3. Part of that rise is noise: noisy metrics also look independent.
 
-## Version 3: hybrid priors, tested on held-out matches
+## Version 4: the hybrid test, repaired
 
 Version 2 shrinks every event metric towards the league average. With 2 matches per player, that prior does most of the work. [`hybrid.py`](hybrid.py) lets a season stand-in set the prior instead:
 
 - λ_i ~ Gamma(shape k, mean μ_i), log μ_i = a + b·z(log S_i), where S_i is the player's season value of the stand-in. Counts are Poisson given λ, so the marginal is negative binomial; a, b and k are fitted by maximum likelihood within the position group. This is empirical Bayes with a covariate, the Fay–Herriot idea applied to counts. With b = 0 it reduces to version 2.
-- **Test:** each player's event matches are split in two halves, alternating by date. The prior and the player's posterior are fitted on one half, and the other half is scored by its posterior-predictive log-likelihood; then the halves swap. A stand-in is used only if it adds at least **2** log-likelihood units over the league prior, a likelihood ratio of about 7. Smaller gains are treated as noise.
 
-| Group | Event metric | Stand-in | Held-out gain | Used |
-|---|---|---|---|---|
-| Centre-backs | Pass attempts through the second-last line | Line-breaking passes | +10.9 | yes |
-| Midfielders | Possessions in build-up | Passes attempted | +3.9 | yes |
-| Centre-backs | Pass attempts through the first line | Line-breaking passes | +3.6 | yes |
-| Wide attackers | Possessions in finish | Dangerous passes | +3.5 | yes |
-| Centre-forwards | Pass attempts to runs in behind | Passes to runs | +3.3 | yes |
-| Midfielders | Pass attempts through the second-last line | Line-breaking passes | +3.1 | yes |
-| Wide attackers | Carries at speed | Sprint distance | +2.8 | yes |
-| Full-backs | Pass attempts through the second-last line | Line-breaking passes | +2.6 | yes |
-| Wide attackers | Pass attempts to runs in behind | Passes to runs | +2.4 | yes |
-| Wide attackers | Pass attempts to cross-receiver runs | Runs pulling wide | −2.4 | no |
-| 15 other pairs | | | −0.7 to +1.4 | no |
+**What was wrong with version 3.** Its test split each player's event matches into two halves, fitted on one and scored the other. But the covariate S_i came from the season aggregates, and those already include the held-out matches. The aggregates count only performances of 60+ minutes in one position group, and by that rule the 20 open matches make up a median 17–23% of a player's season possession minutes (by group). A stand-in that counts the same passes as the event metric was therefore partly predicting the matches it had already seen. One split and a fixed threshold of 2 log-likelihood units added more room for luck.
 
-Two results are worth noting. Sprint distance helps predict carries at speed (+2.8) even though its rank correlation with them was weak (ρ = 0.15). A noisy signal can still sharpen a prior. Several full-back stand-ins (underlap runs for possessions in create, half-space runs for forward momentum) add nothing, which is why the inverted full-back stays uncertain.
+**Version 4:**
 
-| Role | Top P(top 5), v2 → v3 | Mean 80% rank range, v2 → v3 |
+1. **Remove the leak.** [`standins.py`](standins.py) rebuilds 20 season stand-ins match by match from the dynamic events. Against the season rates over the same minutes, 17 of them come back within 15% with the same ranking (pooled ratio 0.91–1.11, Spearman 0.77–0.97). The three that do not are overlap runs (ratio 1.17), options offered (ρ 0.08) and options offered through a line (ratio 0.58, ρ −0.75); the last probably explains version 1's negative result for that stand-in. For each split, the held-out matches are subtracted from the season total before the covariate is formed. Physical stand-ins (sprint distance, high-intensity actions) need tracking data for every match, so they cannot be cleaned and are not eligible.
+2. **Repeat the split.** 200 random splits of the 20 matches into 10 training and 10 held-out matches. Priors are fitted on the training matches only. Every player with held-out minutes is scored, including those with no training minutes, who are scored on the prior alone, which is where a prior matters most.
+3. **Resample by team.** Players of one team share matches, so they are not independent. Each player's gain is averaged over the splits and the total is bootstrapped over the 13 teams, giving a 90% interval.
+4. **Rule, fixed before the run:** a stand-in is used only if it can be cleaned and the lower end of its cleaned 90% interval is above zero.
+
+| Group | Event metric | Stand-in | v3 gain | v4, leak left in | v4, leak removed | Used |
+|---|---|---|---|---|---|---|
+| Midfielders | Possessions in build-up | Passes attempted | +3.9 | +4.2 [+1.8, +6.7] | **+4.2 [+1.4, +6.9]** | **yes** |
+| Midfielders | Pass attempts through the second-last line | Line-breaking passes | +3.1 | +6.6 [+3.0, +10.2] | +4.2 [−0.3, +8.7] | no |
+| Centre-backs | Pass attempts through the second-last line | Line-breaking passes | +10.9 | +7.0 [+3.3, +10.4] | +3.4 [−1.5, +7.5] | no |
+| Centre-forwards | Pass attempts to runs in behind | Passes to runs | +3.3 | +2.5 [+0.7, +4.3] | +1.5 [−0.3, +3.3] | no |
+| Centre-backs | Pass attempts through the first line | Line-breaking passes | +3.6 | +2.2 [+1.0, +3.4] | +0.3 [−1.1, +1.6] | no |
+| Wide attackers | Possessions in finish | Dangerous passes | +3.5 | +1.6 [+0.1, +3.0] | +0.6 [−0.5, +1.8] | no |
+| Wide attackers | Pass attempts to runs in behind | Passes to runs | +2.4 | +1.0 [−0.8, +2.7] | −0.1 [−1.4, +1.2] | no |
+| Full-backs | Pass attempts through the second-last line | Line-breaking passes | +2.6 | +1.2 [−1.0, +3.3] | −1.3 [−4.2, +1.4] | no |
+| Wide attackers | Carries at speed | Sprint distance | +2.8 | +1.3 [+0.4, +2.4] | cannot be cleaned | no |
+| 16 other pairs | | | −2.4 to +1.4 | −1.5 to +0.4 | −1.2 to +0.4 | no |
+
+Gains are held-out log-likelihood over the league prior, averaged over the splits; brackets are 90% team-bootstrap intervals.
+
+- **The leak was most of the effect.** With the leak left in, 7 stand-ins pass the same interval rule; with it removed, 1 does. The leak is largest where the stand-in and the event metric count the same passes: line-breaking passes for midfielders (+6.6 → +4.2) and centre-backs (+7.0 → +3.4). Where they count different things, such as runs against possessions, it is near zero.
+- **The one survivor is modest.** Passes attempted and possessions in build-up both count how often a midfielder is on the ball, and the gain barely moves when the leak is removed (+4.2 → +4.2). But among the 16 midfielders with 5+ matches its rank correlation with the real metric is only +0.19 [−0.28, +0.58], so it sharpens the prior more than it ranks players.
+- **Two near-misses stay near-misses.** Line-breaking passes for midfielders and centre-backs have positive means but intervals that cross zero. A covariate with all 20 open matches removed (what the deployed model uses, so the same events are not counted in both prior and likelihood) puts both above zero, but that rule was not the one fixed before the run, so I do not adopt them on it.
+
+| Role | Top P(top 5), v2 → v3 → v4 | Mean 80% rank range, v2 → v3 → v4 |
 |---|---|---|
-| Ball-playing centre-back | 0.89 → 0.88 | 20.5 → 17.9 |
-| Link-up striker | 0.77 → 0.80 | 17.0 → 14.1 |
-| Inverted winger | 0.53 → 0.68 | 23.4 → 23.5 |
-| Number 6 | 0.76 → 0.82 | 22.6 → 22.1 |
-| Wide winger | 0.67 → 0.70 | 19.2 → 18.0 |
-| Inverted full-back | 0.37 → 0.38 | 32.6 → 31.8 |
-| Direct striker | 0.90 → 0.90 | 11.1 → 11.1 |
+| Ball-playing centre-back | 0.89 → 0.88 → 0.89 | 20.5 → 17.9 → 20.5 |
+| Link-up striker | 0.77 → 0.80 → 0.77 | 17.0 → 14.1 → 17.0 |
+| Inverted winger | 0.53 → 0.68 → 0.52 | 23.4 → 23.5 → 23.3 |
+| Number 6 | 0.76 → 0.82 → 0.78 | 22.6 → 22.1 → 22.8 |
+| Box-to-box midfielder | 0.54 → 0.55 → 0.57 | 27.9 → 27.4 → 27.2 |
+| Inverted full-back | 0.37 → 0.38 → 0.37 | 32.6 → 31.8 → 32.6 |
+| Direct striker | 0.90 → 0.90 → 0.90 | 11.1 → 11.1 → 11.1 |
 
-Run with `NO_HYBRID=1` to get version 2.
+The version-3 narrowing of the ball-playing centre-back and link-up striker ranges was produced by the leak. Every number in this table comes from one run with fixed seeds; the first two columns are the committed version-2 and version-3 outputs.
+
+Run with `NO_HYBRID=1` to get version 2, and `SPLITS=20` for a quick run.
 
 ## Did the version-1 stand-ins track the real metrics?
 
-Each row compares a season-data stand-in with SkillCorner's metric from the 20 matches, among players with 5+ matches and at least 60 event minutes. *Corrected* is Spearman's (1904) correction for attenuation, ρ / √(reliability × reliability). It is shown only when both reliabilities are at least 0.3. With 8–20 players per row, treat single values loosely.
+Each row compares a season-data stand-in with SkillCorner's metric from the 20 matches, among players with 5+ matches and at least 60 event minutes. **Caveat found in version 4:** the season stand-in also contains those 20 matches, so these correlations share the overlap that inflated the version-3 test and are probably too high; a cleaned table is still to do. *Corrected* is Spearman's (1904) correction for attenuation, ρ / √(reliability × reliability). It is shown only when both reliabilities are at least 0.3. With 8–20 players per row, treat single values loosely: the 90% intervals (Fisher z, with the Spearman variance of Fieller, Hartley & Pearson, 1957) are in `outputs/scouting.json` and are wide, for example +0.58 [+0.25, +0.79] for centre-backs' line-breaking passes against passes through the first line.
 
 | Group | Stand-in | Real metric | n | ρ | Corrected |
 |---|---|---|---|---|---|
@@ -139,13 +152,15 @@ SkillCorner names its metrics but does not publish the exact rules, so these are
 - **More matches of event data.** Twenty matches give a median of 2 per player. A full season of dynamic events, which SkillCorner sells, would make the event-heavy roles usable.
 - **Two seasons**, for Franks et al.'s third meta-metric, stability.
 - **An outcome**, such as next season's minutes or a move to a bigger club, to test whether role fit predicts anything. Today it ranks profiles and does not predict success.
-- **Better stand-ins for the inverted full-back**, or more event matches: the hybrid step cannot help a role whose event metrics have no season counterpart.
+- **More event matches, not better stand-ins.** With the leak removed, season stand-ins add almost nothing to 2 matches of event data. Only more event data will make the event-heavy roles (inverted full-back, inverted winger) usable.
+- **A leak-free proxy-validity table**, built the same way as the version-4 test.
 
 ## Run it
 
 ```bash
 python 09-scouting-system/events.py           # -> data/skillcorner/event_metrics.csv (20 matches)
-python 09-scouting-system/model.py            # -> outputs/scouting.json (NO_HYBRID=1 for version 2)
+python 09-scouting-system/standins.py         # -> season stand-ins rebuilt per match, with their calibration
+python 09-scouting-system/model.py            # -> outputs/scouting.json (NO_HYBRID=1 for version 2; about 2 minutes)
 python 09-scouting-system/build_dashboard.py  # -> outputs/dashboard.html
 ```
 
@@ -161,4 +176,5 @@ Data, from [SkillCorner open data](https://github.com/SkillCorner/opendata):
 - Gregson, W., Drust, B., Atkinson, G. & Di Salvo, V. (2010). Match-to-match variability of high-speed activities in Premier League soccer. *International Journal of Sports Medicine* 31(4), 237–242.
 - Pappalardo, L. et al. (2019). PlayeRank. *ACM Transactions on Intelligent Systems and Technology* 10(5), 59.
 - Fay, R. E. & Herriot, R. A. (1979). Estimates of income for small places: an application of James-Stein procedures to census data. *Journal of the American Statistical Association* 74, 269–277.
+- Fieller, E. C., Hartley, H. O. & Pearson, E. S. (1957). Tests for rank correlation coefficients. I. *Biometrika* 44(3/4), 470–481.
 - Spearman, C. (1904). The proof and measurement of association between two things. *American Journal of Psychology* 15(1), 72–101.

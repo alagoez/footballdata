@@ -12,8 +12,9 @@ and similar players. SkillCorner open data, A-League 2024/25: season aggregates 
    between players that is not sampling noise. It is computed for every metric and position group.
    Version-1 stand-ins are checked against the real metric (Spearman rho, corrected for attenuation where both
    metrics are reliable enough).
-   Hybrid priors (hybrid.py): for an event metric, a season stand-in may set the prior mean; it is used only if it
-   adds at least MIN_GAIN of held-out log-likelihood on split-half matches. Set NO_HYBRID=1 to switch it off.
+   Hybrid priors (hybrid.py): for an event metric, a season stand-in may set the prior mean. Version 4 removes the
+   held-out matches from the season covariate, repeats the test over SPLITS random match splits and resamples by
+   team; the stand-in is used only if the lower end of its 90% interval is above zero. Set NO_HYBRID=1 to switch it off.
 4. Role fit. Ten SkillCorner archetypes (roles.py). Fit = mean z-score of the role's metrics against the position
    group, in units of the estimated spread of true values between players, so a metric that is mostly noise
    (heavily shrunk) contributes little. 4,000 draws, each with posterior values and random (flat Dirichlet) weights, give P(top 5) and a rank range.
@@ -40,7 +41,7 @@ OUT.mkdir(exist_ok=True)
 RNG = np.random.default_rng(11)
 DRAWS = 4000
 MIN_MATCHES = 5
-MIN_GAIN = 2.0          # held-out log-likelihood a stand-in must add before it is used (a likelihood ratio of e^2, about 7)
+SPLITS = int(os.environ.get("SPLITS", 200))   # random 10/10 splits of the open matches in the hybrid test
 USE_HYBRID = os.environ.get("NO_HYBRID") is None
 SEASON_END = pd.Timestamp("2025-06-30")
 
@@ -149,31 +150,55 @@ def shrink(g):
     return res, ok.to_numpy()
 
 
-def apply_hybrid(g, res, grp, per_match):
-    """For each event count metric with a candidate stand-in in this group, test the stand-in prior on held-out
-    matches (hybrid.py) and, if it wins, replace the league prior with it. Returns one record per test."""
+def apply_hybrid(g, res, grp, per_match, standin_pm, rebuildable):
+    """For each event count metric with a candidate stand-in in this group, run the version-4 held-out test
+    (hybrid.repeated_test) and, if the stand-in wins with the leak removed, replace the league prior with it.
+    Adoption rule: the stand-in can be rebuilt match by match (no leak left) and the lower end of the 90%
+    team-bootstrap interval of its held-out gain is above zero. Returns one record per test."""
     records = []
     pm = per_match[per_match.player_id.isin(g.player_id)]
+    team = pd.Series(g.team.to_numpy(), index=g.player_id)
+    # only the open matches the season aggregates contain: 60+ minutes in this position group (standins.py)
+    standin_pm = standin_pm[(standin_pm.position_group == grp) & (standin_pm.minutes >= 60)]
+    open_tot = standin_pm[standin_pm.player_id.isin(g.player_id)].groupby("player_id").sum(numeric_only=True)
     for m, (col, kind, *_ ) in METRICS.items():
         if kind not in ("ev_tip", "ev_otip"):
             continue
         cands = [proxy for pg, proxy, real in PROXIES if pg == grp and real == m]
         expo_col = "tip" if kind == "ev_tip" else "otip"
         best = None
-        for proxy in cands:
-            s = pd.Series(np.log(np.clip(res[proxy]["post"], 1e-6, None)), index=g.player_id)
-            x = (s - s.mean()) / s.std()
-            x = x[~x.index.duplicated()]
-            gain, n_scored = H.heldout_gain(pm, col, expo_col, x)
-            records.append(dict(group=grp, metric=m, standin=proxy, heldout_gain=round(gain, 2), players_scored=n_scored))
-            if gain >= MIN_GAIN and (best is None or gain > best[1]):
-                best = (proxy, gain, x)
+        for i, proxy in enumerate(cands):
+            pkind = METRICS[proxy][1]
+            if pkind == "count":
+                c, t = res[proxy]["centre"], res[proxy]["tau"]
+                a0, b0 = c ** 2 / t ** 2, c / t ** 2
+                sn = pd.Series(g[proxy].to_numpy(float), index=g.player_id)
+                se = pd.Series(exposure(g, proxy).to_numpy(float) / 30, index=g.player_id)
+            else:                                   # physical: the shrunk per-match average, no exposure to remove
+                a0 = b0 = 0.0
+                sn = pd.Series(np.clip(res[proxy]["post"], 1e-6, None), index=g.player_id)
+                se = pd.Series(1.0, index=g.player_id)
+            sp = None
+            if proxy in rebuildable:
+                sp = standin_pm[["player_id", "match_id", "tip", proxy]].rename(columns={proxy: "count"})
+            r = H.repeated_test(pm, col, expo_col, sn, se, a0, b0, sp, team, splits=SPLITS, seed=len(records))
+            rec = dict(group=grp, metric=m, standin=proxy, rebuildable=sp is not None, players=r["players"],
+                       teams=r["teams"], leaky=r["leaky"], minus_test=r.get("minus_test"), minus_open=r.get("minus_open"))
+            rec["leak"] = None if sp is None else round(r["leaky"]["gain"] - r["minus_test"]["gain"], 2)
+            records.append(rec)
+            if sp is not None and r["minus_test"]["lo"] > 0 and (best is None or r["minus_test"]["gain"] > best[1]):
+                best = (proxy, r["minus_test"]["gain"], a0, b0)
         if best is None:
             continue
-        proxy, gain, x = best
+        proxy, gain, a0, b0 = best
+        # Deployment covariate: the season count with all open matches taken out, so the open-match events are
+        # not counted twice (once in the prior, once in the likelihood).
+        ot = open_tot.reindex(g.player_id)
+        cnt = g[proxy].to_numpy(float) - np.nan_to_num(ot[proxy].to_numpy(float))
+        exp_ = exposure(g, proxy).to_numpy(float) / 30 - np.nan_to_num(ot["tip"].to_numpy(float)) / 30
+        xv = H.covariate(cnt, exp_, a0, b0)
         n = np.nan_to_num(g[f"ev_{col}"].to_numpy(float))
         e = (g.tip_ev if kind == "ev_tip" else g.otip_ev).to_numpy(float) / 30
-        xv = x.reindex(g.player_id).to_numpy()
         a, b, k = H.fit(n, e, np.nan_to_num(xv))
         sh, rt = H.prior(a, b, k, xv)
         ps, pr = sh + n, rt + e
@@ -206,12 +231,18 @@ def main():
     d = load()
     players, groups, eff, hybrid_log = [], {}, {}, []
     per_match = pd.read_csv("data/skillcorner/event_metrics_per_match.csv")
+    standin_pm = pd.read_csv("data/skillcorner/standin_per_match.csv")
+    cal = json.loads((OUT / "standin_calibration.json").read_text())
+    # a stand-in counts as rebuilt only if the event rule reproduces the season rate (pooled ratio within 15%) and
+    # ranks players the same way (Spearman 0.7+)
+    rebuildable = {m for m, c in cal.items() if abs(c["ratio"] - 1) <= 0.15 and c["rho"] >= 0.7}
     for grp, g in d.groupby("position_group"):
         g = g.reset_index(drop=True)
         res, ok = shrink(g)
         disc = discrimination(res, ok)
+        pre = {m: r["post"].copy() for m, r in res.items()}       # version-2 posteriors, for the stand-in check
         if USE_HYBRID:
-            hybrid_log += apply_hybrid(g, res, grp, per_match)
+            hybrid_log += apply_hybrid(g, res, grp, per_match, standin_pm, rebuildable)
         # Standardise by the estimated spread of true values between players (the prior sd), not by the spread of the
         # shrunk values: dividing by the latter would blow a noisy, heavily shrunk metric back up.
         ref = {m: (r["centre"], r["tau"]) for m, r in res.items()}
@@ -253,12 +284,20 @@ def main():
             expo_col = "otip_ev" if METRICS[real][1] == "ev_otip" else "tip_ev"
             sel = ok & (g[expo_col].to_numpy() >= 60) & ~np.isnan(res[proxy]["post"]) & ~np.isnan(res[real]["raw"])
             if sel.sum() >= 8:
-                rho = pd.Series(res[proxy]["post"][sel]).corr(pd.Series(res[real]["post"][sel]), method="spearman")
+                # version-2 posteriors: a hybrid prior built from the stand-in would make this check circular
+                rho = pd.Series(pre[proxy][sel]).corr(pd.Series(pre[real][sel]), method="spearman")
                 # Spearman's (1904) correction for attenuation: divide by the root of both reliabilities. Only where
                 # both are at least 0.3; below that the real metric is too noisy to judge the stand-in.
                 rp, rr = disc.get(proxy), disc.get(real)
                 corr = (float(np.clip(rho / np.sqrt(rp * rr), -1, 1)) if rp and rr and rp >= 0.3 and rr >= 0.3 else None)
+                # 90% interval on Fisher's z scale, with the Spearman variance 1.06 / (n - 3) of Fieller, Hartley and
+                # Pearson (1957); the corrected interval divides both ends by the same reliability factor.
+                nn = int(sel.sum())
+                half = 1.645 * np.sqrt(1.06 / (nn - 3))
+                ci = [float(np.tanh(np.arctanh(np.clip(rho, -0.999, 0.999)) + s_ * half)) for s_ in (-1, 1)]
+                cci = None if corr is None else [round(float(np.clip(c_ / np.sqrt(rp * rr), -1, 1)), 2) for c_ in ci]
                 validity.append(dict(proxy=proxy, real=real, rho=round(float(rho), 2), n=int(sel.sum()),
+                                     rho_ci=[round(c_, 2) for c_ in ci], rho_corrected_ci=cci,
                                      rel_proxy=None if rp is None else round(rp, 2), rel_real=None if rr is None else round(rr, 2),
                                      rho_corrected=None if corr is None else round(corr, 2)))
         groups[grp] = dict(n=int(len(g)), n_ranked=int(ok.sum()), metrics=ms, proxy_validity=validity,

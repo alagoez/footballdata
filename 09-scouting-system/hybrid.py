@@ -10,10 +10,16 @@ with counts n_i ~ Poisson(e_i * lambda_i), so n_i is negative binomial. a, b and
 within the position group: empirical Bayes with a covariate (the Fay-Herriot idea, with counts). b = 0 gives back
 the league prior of version 2.
 
-Validation: each player's event matches are split into two halves (alternating by date). The prior is fitted, and
-each player's posterior formed, on one half; the other half is scored by its posterior predictive (negative
-binomial) log-likelihood; then the halves swap. A stand-in is adopted for a metric only if it improves the held-out
-log-likelihood over the league prior.
+Version 4 test (repeated_test), replacing the single alternating split of version 3:
+- Leakage. The season aggregates contain the 20 open matches, so a season covariate has already seen the held-out
+  matches. Where the stand-in can be rebuilt match by match (standins.py), the held-out matches are subtracted from
+  the season total before the covariate is formed ("minus_test"). The version-3 covariate ("leaky") is run on the
+  same splits, so the difference measures the leak.
+- Splits. S random splits of the 20 matches into 10 training and 10 held-out matches. Priors (a, b, k) are fitted
+  on the training matches only; every player with held-out minutes is scored, including players with no training
+  minutes, who are scored on the prior alone.
+- Uncertainty. Each player's gain is averaged over the splits; the sum is resampled by team (players of one team
+  share matches, so they are not independent), giving a 90% interval.
 """
 import numpy as np
 import pandas as pd
@@ -49,31 +55,71 @@ def prior(a, b, k, x):
     return k, k / mu                      # Gamma(shape, rate)
 
 
-def heldout_gain(per_match, metric, expo_col, x_by_player):
-    """Held-out log-likelihood of the stand-in prior minus the league prior, summed over both halves.
-    per_match: rows of one position group (player_id, match_id, tip, otip, counts); x_by_player: covariate."""
-    pm = per_match.sort_values(["player_id", "match_id"]).copy()
-    pm["half"] = pm.groupby("player_id").cumcount() % 2
-    total = {"league": 0.0, "standin": 0.0}
-    n_scored = 0
-    for train, test in ((0, 1), (1, 0)):
-        tr = pm[pm.half == train].groupby("player_id")[[metric, expo_col]].sum()
-        te = pm[pm.half == test].groupby("player_id")[[metric, expo_col]].sum()
-        ids = tr.index
-        x = x_by_player.reindex(ids).to_numpy()
-        ok = ~np.isnan(x)
-        ids, x = ids[ok], x[ok]
-        n_tr, e_tr = tr.loc[ids, metric].to_numpy(float), tr.loc[ids, expo_col].to_numpy(float) / 30
-        both = te.index.intersection(ids)
-        if len(both) < 5:
-            continue
-        for name, cov in (("league", None), ("standin", x)):
-            a, b, k = fit(n_tr, e_tr, cov)
-            sh, rt = prior(a, b, k, np.zeros(len(ids)) if cov is None else cov)
-            post_sh, post_rt = sh + n_tr, rt + e_tr
-            pos = pd.Index(ids).get_indexer(both)
-            n_te, e_te = te.loc[both, metric].to_numpy(float), te.loc[both, expo_col].to_numpy(float) / 30
-            mu_te = post_sh[pos] / post_rt[pos]
-            total[name] += float(nb_loglik(n_te, e_te, mu_te, post_sh[pos]).sum())
-        n_scored += len(both)
-    return total["standin"] - total["league"], n_scored
+def covariate(count, expo, a0, b0):
+    """Standardised log of the Gamma-Poisson-shrunk season rate; expo in 30-minute units."""
+    rate = (a0 + np.clip(count, 0, None)) / (b0 + np.clip(expo, 0, None))
+    lx = np.log(rate)
+    return (lx - np.nanmean(lx)) / np.nanstd(lx)
+
+
+def score(n_tr, e_tr, n_te, e_te, x):
+    """Held-out log-likelihood per player: prior fitted on the training counts, posterior scored on held-out."""
+    a, b, k = fit(n_tr, e_tr, x)
+    sh, rt = prior(a, b, k, np.zeros(len(n_tr)) if x is None else x)
+    ps, pr = sh + n_tr, rt + e_tr
+    return nb_loglik(n_te, e_te, ps / pr, ps)
+
+
+def repeated_test(pm, metric, expo_col, season_n, season_e, a0, b0, open_sp, team, splits=100, seed=0, boot=2000):
+    """pm: per-match event rows of the group (player_id, match_id, metric, expo_col).
+    season_n, season_e: season stand-in count and exposure (30-min units), indexed by player_id.
+    open_sp: per-match stand-in counts rebuilt from events (columns player_id, match_id, count, tip) or None when the
+    stand-in cannot be rebuilt (then only the leaky covariate exists). team: player_id -> team.
+    Returns a dict with mean gain, team-bootstrap interval and share of splits won, per covariate variant."""
+    rng = np.random.default_rng(seed)
+    ids = season_n.index[season_n.notna() & (season_e > 0)]
+    ids = ids[ids.isin(pm.player_id.unique())]
+    matches = np.sort(pm.match_id.unique())
+    P = pm[pm.player_id.isin(ids)]
+    N = P.pivot_table(index="player_id", columns="match_id", values=metric, aggfunc="sum").reindex(ids).fillna(0)
+    E = P.pivot_table(index="player_id", columns="match_id", values=expo_col, aggfunc="sum").reindex(ids).fillna(0) / 30
+    N, E = N.reindex(columns=matches, fill_value=0).to_numpy(), E.reindex(columns=matches, fill_value=0).to_numpy()
+    sn, se = season_n.reindex(ids).to_numpy(float), season_e.reindex(ids).to_numpy(float)
+    variants = ["leaky"]
+    if open_sp is not None:
+        SN = open_sp.pivot_table(index="player_id", columns="match_id", values="count", aggfunc="sum")
+        SE = open_sp.pivot_table(index="player_id", columns="match_id", values="tip", aggfunc="sum") / 30
+        SN = SN.reindex(index=ids, columns=matches).fillna(0).to_numpy()
+        SE = SE.reindex(index=ids, columns=matches).fillna(0).to_numpy()
+        variants += ["minus_test", "minus_open"]
+        x_open = covariate(sn - SN.sum(1), se - SE.sum(1), a0, b0)
+    x_leaky = covariate(sn, se, a0, b0)
+    contrib = {v: np.zeros(len(ids)) for v in variants}
+    split_tot = {v: [] for v in variants}
+    for _ in range(splits):
+        te = np.zeros(len(matches), bool)
+        te[rng.choice(len(matches), len(matches) // 2, replace=False)] = True
+        n_tr, e_tr, n_te, e_te = N[:, ~te].sum(1), E[:, ~te].sum(1), N[:, te].sum(1), E[:, te].sum(1)
+        scored = e_te > 0
+        base = score(n_tr, e_tr, n_te, e_te, None)
+        for v in variants:
+            if v == "leaky":
+                x = x_leaky
+            elif v == "minus_open":
+                x = x_open
+            else:
+                x = covariate(sn - SN[:, te].sum(1), se - SE[:, te].sum(1), a0, b0)
+            d = np.where(scored, score(n_tr, e_tr, n_te, e_te, np.nan_to_num(x)) - base, 0.0)
+            contrib[v] += d / splits
+            split_tot[v].append(d.sum())
+    teams = pd.Series(team.reindex(ids).fillna("?").to_numpy())
+    codes, uniq = pd.factorize(teams)
+    out = dict(players=int(len(ids)), teams=int(len(uniq)))
+    for v in variants:
+        per_team = np.bincount(codes, weights=contrib[v], minlength=len(uniq))
+        draws = per_team[rng.integers(0, len(uniq), size=(boot, len(uniq)))].sum(1)
+        out[v] = dict(gain=round(float(contrib[v].sum()), 2),
+                      lo=round(float(np.percentile(draws, 5)), 2), hi=round(float(np.percentile(draws, 95)), 2),
+                      won=round(float(np.mean(np.array(split_tot[v]) > 0)), 2))
+    out["x_minus_open"] = None if open_sp is None else pd.Series(x_open, index=ids)
+    return out

@@ -1,0 +1,122 @@
+{
+ "behind_runs": {
+  "ratio": 0.93,
+  "rho": 0.78,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "cross_receiver_runs": {
+  "ratio": 1.07,
+  "rho": 0.81,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "ahead_runs": {
+  "ratio": 1.02,
+  "rho": 0.96,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "overlap_runs": {
+  "ratio": 1.17,
+  "rho": 0.89,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "underlap_runs": {
+  "ratio": 1.05,
+  "rho": 0.78,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "halfspace_runs": {
+  "ratio": 0.99,
+  "rho": 0.85,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "wide_runs": {
+  "ratio": 0.98,
+  "rho": 0.82,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "dropping_runs": {
+  "ratio": 1.11,
+  "rho": 0.93,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "coming_short_runs": {
+  "ratio": 1.04,
+  "rho": 0.9,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "support_runs": {
+  "ratio": 0.91,
+  "rho": 0.97,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "box_runs": {
+  "ratio": 1.0,
+  "rho": 0.91,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "dangerous_runs_received": {
+  "ratio": 1.01,
+  "rho": 0.89,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "passes": {
+  "ratio": 1.02,
+  "rho": 0.94,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "line_breaking_passes": {
+  "ratio": 1.01,
+  "rho": 0.91,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "quick_passes": {
+  "ratio": 1.03,
+  "rho": 0.9,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "long_passes": {
+  "ratio": 1.07,
+  "rho": 0.91,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "options_offered": {
+  "ratio": 0.88,
+  "rho": 0.08,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "options_through_lines": {
+  "ratio": 0.58,
+  "rho": -0.75,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "passes_to_runs": {
+  "ratio": 1.05,
+  "rho": 0.77,
+  "n": 46,
+  "open_share": 0.2
+ },
+ "dangerous_passes": {
+  "ratio": 1.1,
+  "rho": 0.94,
+  "n": 46,
+  "open_share": 0.2
+ }
+}

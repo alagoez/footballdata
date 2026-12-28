@@ -127,11 +127,15 @@ function method() {
   <table><tr><th>Group</th><th>Players</th><th>Reliability per metric</th><th>Redundant pairs</th></tr>${rel}</table>
   <p><b>Event metrics.</b> SkillCorner metrics missing from the season aggregates (possession phases, on-ball engagements, carries at speed, forward momentum, tight receptions, line-breaking options and passes, passes to run types, runs in transition)
   are built from the dynamic events of the 20 open matches: a median of about 2 matches per player. A player without event coverage keeps the league prior for those metrics, with its full uncertainty, so they neither help nor hurt him beyond widening his rank range.</p>
-  <h3>Hybrid priors: tested on held-out matches</h3>
-  <p>Each player's event matches are split in two halves. A season stand-in may set the prior of an event metric (empirical Bayes with a covariate, negative-binomial likelihood); it is used only if it improves the
-  held-out log-likelihood by at least 2 over the league prior. Gains below that are treated as noise.</p>
-  <table><tr><th>Group</th><th>Event metric</th><th>Stand-in</th><th>Held-out gain</th><th>Used</th></tr>${(M.hybrid || []).map(h => `<tr><td>${h.group}</td><td>${M.metrics[h.metric].label}</td>
-  <td>${M.metrics[h.standin].label}</td><td class="num">${h.heldout_gain.toFixed(2)}</td><td>${h.adopted ? '<b>yes</b>' : '<span class="mute">no</span>'}</td></tr>`).join('')}</table>
+  <h3>Hybrid priors: tested on held-out matches, with the leak removed</h3>
+  <p>A season stand-in may set the prior of an event metric (empirical Bayes with a covariate, negative-binomial likelihood). The season totals already contain the 20 open matches, so the stand-in is rebuilt match by match and the held-out
+  matches are taken out of it. The test is repeated over 200 random 10/10 splits of the matches, and the gain is resampled by team for a 90% interval. A stand-in is used only if it can be cleaned this way and the lower end of its interval is above zero.
+  Physical stand-ins cannot be rebuilt from event data and are not eligible.</p>
+  <table><tr><th>Group</th><th>Event metric</th><th>Stand-in</th><th>Gain, leak left in</th><th>Gain, leak removed</th><th>Used</th></tr>${(M.hybrid || []).map(h => {
+    const f = r => r ? `${r.gain.toFixed(2)} <span class="mute">[${r.lo.toFixed(1)}, ${r.hi.toFixed(1)}]</span>` : '<span class="mute">cannot be cleaned</span>';
+    return `<tr><td>${h.group}</td><td>${M.metrics[h.metric].label}</td><td>${M.metrics[h.standin].label}</td><td class="num">${f(h.leaky)}</td><td class="num">${f(h.minus_test)}</td>
+    <td>${h.adopted ? '<b>yes</b>' : '<span class="mute">no</span>'}</td></tr>`; }).join('')}</table>
+  <p class="note">Version 3 used one split with the leak left in and kept 9 of these 25 stand-ins; version 4 keeps one.</p>
   <h3>Did the version-1 stand-ins track the real metrics?</h3><table><tr><th>Group</th><th>Stand-in (season data)</th><th>Real metric (20 matches)</th><th>Players</th><th>Spearman ρ</th><th>Corrected for noise</th></tr>${prox}</table>
   <p class="note">Corrected: ρ divided by the root of both reliabilities (Spearman's correction for attenuation), shown only when both are at least 0.3. Samples are small (8–20 players), so treat single values loosely.</p>
   <p class="note">Limits: one league and one season; no outcome data, so the model ranks profiles, it does not predict success. Off-screen positions are extrapolated by SkillCorner (about 97% of identities correct, per SkillCorner).
