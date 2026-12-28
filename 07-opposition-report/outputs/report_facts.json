@@ -1,0 +1,295 @@
+{
+  "ppda_rank_most_intense": 5,
+  "high_turnovers_rank": 2,
+  "line_gap_rank_smallest": 2,
+  "setpiece_share_of_xga": 0.5164837390142157,
+  "setpiece_share_of_xga_final": 0.7783590308370044,
+  "strong_opponents_np_xg_for": 1.2641749999999998,
+  "strong_opponents_np_xg_against": 1.0804749999999999,
+  "strong_opponents_pass_share": 0.5242,
+  "line_gap_by_zone": {
+    "(0, 30]": {
+      "spain": 5.399999999999999,
+      "others": 7.64,
+      "spain_line_m": 11.719999999999999,
+      "others_line_m": 12.79,
+      "spain_frames": 112
+    },
+    "(30, 45]": {
+      "spain": 14.575,
+      "others": 15.91,
+      "spain_line_m": 22.84,
+      "others_line_m": 21.14,
+      "spain_frames": 80
+    },
+    "(45, 60]": {
+      "spain": 18.22,
+      "others": 20.68,
+      "spain_line_m": 33.62,
+      "others_line_m": 31.09,
+      "spain_frames": 89
+    },
+    "(60, 75]": {
+      "spain": 12.889999999999993,
+      "others": 20.12,
+      "spain_line_m": 53.75,
+      "others_line_m": 45.980000000000004,
+      "spain_frames": 53
+    },
+    "(75, 105]": {
+      "spain": 13.380000000000003,
+      "others": 17.540000000000006,
+      "spain_line_m": 71.965,
+      "others_line_m": 69.96,
+      "spain_frames": 84
+    }
+  },
+  "top_progressors": [
+    {
+      "name": "Lamine Yamal",
+      "minutes_played": 436,
+      "xt90": 0.40288521124240867,
+      "left": 0.032671486136482936,
+      "right": 0.24007085693234756
+    },
+    {
+      "name": "Nico Williams",
+      "minutes_played": 418,
+      "xt90": 0.2887326681887261,
+      "left": 0.3270439522046356,
+      "right": 0.031916035685817294
+    },
+    {
+      "name": "Pedri",
+      "minutes_played": 192,
+      "xt90": 0.2255231537437284,
+      "left": 0.14771181973062675,
+      "right": 0.14466199367783425
+    },
+    {
+      "name": "Daniel Olmo",
+      "minutes_played": 365,
+      "xt90": 0.22289933578832993,
+      "left": 0.22736042397117318,
+      "right": 0.08555917670065456
+    },
+    {
+      "name": "Aymeric Laporte",
+      "minutes_played": 468,
+      "xt90": 0.18336614145780106,
+      "left": 0.6323455433675454,
+      "right": 0.041827205440366805
+    }
+  ],
+  "validation_inside": 16,
+  "validation_total": 17,
+  "validation_scouting_better": 11,
+  "median_error_scouting_sd": 0.7567518204545224,
+  "median_error_no_scouting_sd": 1.0002085618372372,
+  "validation": [
+    {
+      "metric": "pass_share",
+      "pre_mean": 0.57315,
+      "pre_min": 0.468,
+      "pre_max": 0.7489,
+      "final": 0.647,
+      "inside": true,
+      "tournament_median": 0.50905,
+      "err_scouting": 0.8258152939573371,
+      "err_no_scouting": 1.54260284091286,
+      "scouting_better": true
+    },
+    {
+      "metric": "field_tilt",
+      "pre_mean": 0.6435166666666667,
+      "pre_min": 0.462,
+      "pre_max": 0.9569,
+      "final": 0.6844,
+      "inside": true,
+      "tournament_median": 0.48532333333333333,
+      "err_scouting": 0.2809466788458185,
+      "err_no_scouting": 1.3680373828543697,
+      "scouting_better": true
+    },
+    {
+      "metric": "ppda",
+      "pre_mean": 8.568733333333334,
+      "pre_min": 4.7111,
+      "pre_max": 11.2647,
+      "final": 5.9355,
+      "inside": true,
+      "tournament_median": 11.024249999999999,
+      "err_scouting": 0.7637444608837144,
+      "err_no_scouting": 1.4759438809025658,
+      "scouting_better": true
+    },
+    {
+      "metric": "high_turnovers",
+      "pre_mean": 4.333333333333333,
+      "pre_min": 2.0,
+      "pre_max": 7.0,
+      "final": 3.0,
+      "inside": true,
+      "tournament_median": 2.1,
+      "err_scouting": 1.2186771981155182,
+      "err_no_scouting": 0.8226071087279749,
+      "scouting_better": false
+    },
+    {
+      "metric": "counterpressures",
+      "pre_mean": 30.833333333333332,
+      "pre_min": 25.0,
+      "pre_max": 42.0,
+      "final": 32.0,
+      "inside": true,
+      "tournament_median": 25.75,
+      "err_scouting": 0.31208328868151225,
+      "err_no_scouting": 1.671874760793814,
+      "scouting_better": true
+    },
+    {
+      "metric": "np_xg_for",
+      "pre_mean": 1.4621833333333332,
+      "pre_min": 0.4215,
+      "pre_max": 2.7647,
+      "final": 1.7917,
+      "inside": true,
+      "tournament_median": 1.03239,
+      "err_scouting": 1.0081191958091678,
+      "err_no_scouting": 2.323023579697108,
+      "scouting_better": true
+    },
+    {
+      "metric": "np_xg_against",
+      "pre_mean": 0.8230333333333334,
+      "pre_min": 0.1131,
+      "pre_max": 1.6986,
+      "final": 0.7264,
+      "inside": true,
+      "tournament_median": 0.9997541666666666,
+      "err_scouting": 0.2347908884604101,
+      "err_no_scouting": 0.6641711037187477,
+      "scouting_better": true
+    },
+    {
+      "metric": "setpiece_xg_against",
+      "pre_mean": 0.4250833333333333,
+      "pre_min": 0.0,
+      "pre_max": 1.3087,
+      "final": 0.5654,
+      "inside": true,
+      "tournament_median": 0.3799416666666666,
+      "err_scouting": 0.7567518204545224,
+      "err_no_scouting": 1.0002085618372372,
+      "scouting_better": true
+    },
+    {
+      "metric": "goal_kicks_short_pct",
+      "pre_mean": 50.420883333333336,
+      "pre_min": 20.0,
+      "pre_max": 100.0,
+      "final": 83.3333,
+      "inside": true,
+      "tournament_median": 57.042480000000005,
+      "err_scouting": 1.6118013058813454,
+      "err_no_scouting": 1.287525569388191,
+      "scouting_better": false
+    },
+    {
+      "metric": "line_gap_m",
+      "pre_mean": 12.505499999999998,
+      "pre_min": 8.1265,
+      "pre_max": 16.8608,
+      "final": 13.5384,
+      "inside": true,
+      "tournament_median": 14.822051666666665,
+      "err_scouting": 0.8102861300357311,
+      "err_no_scouting": 1.0069950056125931,
+      "scouting_better": true
+    },
+    {
+      "metric": "high_turnover_shots",
+      "pre_mean": 1.1666666666666667,
+      "pre_min": 0.0,
+      "pre_max": 3.0,
+      "final": 0.0,
+      "inside": true,
+      "tournament_median": 0.41666666666666663,
+      "err_scouting": 2.6816390664570515,
+      "err_no_scouting": 0.9577282380203753,
+      "scouting_better": false
+    },
+    {
+      "metric": "setpiece_xg_for",
+      "pre_mean": 0.46931666666666677,
+      "pre_min": 0.0489,
+      "pre_max": 0.6621,
+      "final": 0.3678,
+      "inside": true,
+      "tournament_median": 0.37173333333333336,
+      "err_scouting": 0.7460699847297644,
+      "err_no_scouting": 0.028906996617341113,
+      "scouting_better": false
+    },
+    {
+      "metric": "xt_share_left",
+      "pre_mean": 0.26885,
+      "pre_min": 0.2199,
+      "pre_max": 0.3216,
+      "final": 0.2461,
+      "inside": true,
+      "tournament_median": 0.25153749999999997,
+      "err_scouting": 0.40991332778550316,
+      "err_no_scouting": 0.09797378988279819,
+      "scouting_better": false
+    },
+    {
+      "metric": "xt_share_right",
+      "pre_mean": 0.15978333333333333,
+      "pre_min": 0.1375,
+      "pre_max": 0.1733,
+      "final": 0.1958,
+      "inside": false,
+      "tournament_median": 0.20142083333333333,
+      "err_scouting": 1.4260229531742608,
+      "err_no_scouting": 0.22254800599630664,
+      "scouting_better": false
+    },
+    {
+      "metric": "shots_for",
+      "pre_mean": 17.833333333333332,
+      "pre_min": 6.0,
+      "pre_max": 35.0,
+      "final": 16.0,
+      "inside": true,
+      "tournament_median": 12.375,
+      "err_scouting": 0.5685339229658245,
+      "err_no_scouting": 1.124146620409699,
+      "scouting_better": true
+    },
+    {
+      "metric": "shots_against",
+      "pre_mean": 10.833333333333334,
+      "pre_min": 4.0,
+      "pre_max": 23.0,
+      "final": 9.0,
+      "inside": true,
+      "tournament_median": 12.458333333333332,
+      "err_scouting": 0.4664827620678731,
+      "err_no_scouting": 0.8799561193553055,
+      "scouting_better": true
+    },
+    {
+      "metric": "crosses",
+      "pre_mean": 12.833333333333334,
+      "pre_min": 6.0,
+      "pre_max": 19.0,
+      "final": 12.0,
+      "inside": true,
+      "tournament_median": 11.0,
+      "err_scouting": 0.2459328398336251,
+      "err_no_scouting": 0.2951194078003499,
+      "scouting_better": true
+    }
+  ]
+}

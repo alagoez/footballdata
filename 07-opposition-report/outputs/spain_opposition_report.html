@@ -1,0 +1,88 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><style>
+@page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; font-size: 9.6pt; line-height: 1.38; }
+h1 { font-size: 20pt; margin: 0 0 2mm 0; } h2 { font-size: 12.5pt; margin: 5mm 0 2mm 0; color: #C8102E; }
+.sub { color: #555; font-size: 8.8pt; margin-bottom: 5mm; }
+.page { page-break-after: always; } .page:last-child { page-break-after: auto; }
+.keys { display: grid; grid-template-columns: 1fr; gap: 2.2mm; }
+.key { border-left: 3px solid #C8102E; padding: 1mm 0 1mm 3mm; }
+.key b { display: block; font-size: 10pt; }
+.plan { background: #f3f4f6; padding: 3mm 4mm; margin-top: 3mm; }
+.plan li { margin-bottom: 1.4mm; }
+.note { font-size: 8pt; color: #555; border-top: 1px solid #ddd; padding-top: 2mm; margin-top: 4mm; }
+img { width: 100%; margin: 1mm 0 2mm 0; }
+table { border-collapse: collapse; font-size: 8.2pt; width: 100%; }
+td, th { border-bottom: 1px solid #e3e3e3; padding: 1mm 1.5mm; text-align: left; }
+.ref li { font-size: 8pt; margin-bottom: 1mm; }
+</style></head><body>
+<div class="page">
+<h1>Spain · opposition report</h1>
+<div class="sub">For England's staff, before the Euro 2024 final (14 July 2024) · built from Spain's six matches before the final ·
+Hudl StatsBomb open data, events and 360 frames · tournament context: all 24 teams, matches before the final</div>
+<h2>Five things to know</h2>
+<div class="keys">
+<div class="key"><b>1. They keep the ball and the territory.</b>57% of the passes and 64% of the final-third passes
+in their matches (4th and 3rd of 24). Against the four strongest opponents (Croatia, Italy, Germany, France)
+their pass share falls to 52%.</div>
+<div class="key"><b>2. They press high and straight after losing the ball.</b>PPDA 8.6, the 5th most intense
+press of 24 (England 13.8); 31 counterpressures a match (4th); 4.3
+high turnovers a match, 2nd of 24.</div>
+<div class="key"><b>3. Their back line stays close to the ball.</b>When the opponent passes with the ball 60–75 m from Spain's goal, the gap from
+the ball to Spain's deepest defender is 13 m, against 20 m for the other teams; their line then sits about
+54 m from goal (53 frames, so treat it as a tendency).</div>
+<div class="key"><b>4. The danger comes from the two wingers.</b>Lamine Yamal adds 0.40 xT per 90 and Nico Williams 0.29,
+well ahead of anyone else. Lamine Yamal starts right and finishes most moves centrally; Nico Williams works the left channel.</div>
+<div class="key"><b>5. Their weak spot is dead balls.</b>52% of the non-penalty xG Spain conceded came from corners and
+free kicks (0.43 of 0.82 a match).</div>
+</div>
+<div class="plan"><b>What it means for England</b><ul>
+<li><b>Do not build short into their press.</b> Spain win the ball high often. England played 33% of goal kicks short
+before the final; going longer avoids giving Spain the turnovers they live on.</li>
+<li><b>Run in behind on the release.</b> A line 54 m from goal leaves room behind it. The time to run is when the passer is free,
+before the line can drop.</li>
+<li><b>Give the full-backs help against Lamine Yamal and Nico Williams.</b> Most of Spain's threat starts with them; stop the isolations.</li>
+<li><b>Earn corners and free kicks, and load them.</b> This is where Spain have given up the most.</li>
+</ul></div>
+<div class="note">Six matches is a small sample, and two opponents (Georgia, Albania) were far weaker. Team numbers vary a lot from one match to the next
+(Liu et al., 2016), so counts such as high turnovers are less reliable than style measures such as press intensity. Page 4 checks every number
+against the final, which was not used to write this page.</div>
+</div>
+<div class="page">
+<h2>Style: Spain and England against the tournament</h2>
+<img src="profile.png">
+<h2>In possession: who moves the ball into danger</h2>
+<img src="progressors.png" style="width:82%">
+<div class="note">xT: Expected Threat (Singh, 2018), fitted on five earlier tournaments in 02-value-models; credit for successful passes, crosses and
+carries. Field tilt: the team's share of all final-third passes in the match. PPDA: StatsBomb definition, opponent passes in their own 60% per
+defensive action outside the team's own 40%.</div>
+</div>
+<div class="page">
+<h2>Out of possession: the back line (360 frames)</h2>
+<img src="line_gap.png" style="width:86%">
+<p>At every opponent open-play pass with a 360 frame, the deepest visible outfield defender gives the line. A frame is used only when the camera
+shows at least 5 m behind that defender; otherwise a deeper, unseen defender could be missed. Broadcast cameras miss the back line most when
+the ball is far from it, which is why the 60–75 m zone has only 53 Spain frames (see 06-skillcorner-broadcast for the same issue in
+tracking data). In Metrica tracking data (03-tracking), a line close to the ball went with less attacker-controlled space behind it, so this
+line is aggressive rather than careless: beating it needs timing, not volume.</p>
+<h2>What Spain concede</h2>
+<img src="xg_against.png" style="width:86%">
+<div class="note">Corners and free kicks: shots in possessions that started from a corner or a free kick, and direct free kicks. Penalties excluded.</div>
+</div>
+<div class="page">
+<h2>Did the report hold? The held-out final</h2>
+<img src="validation.png" style="width:88%">
+<p>The final was kept out of everything above. For each of the 17 metrics, the forecast from scouting is Spain's six-match mean;
+the forecast without scouting is the median team in the tournament. In units of the spread between teams, the scouting forecast missed by
+0.76 (median) against 1.00 without scouting, and was closer on
+11 of 17 metrics.</p>
+<p><b>Held:</b> pass_share, field_tilt, ppda, counterpressures, np_xg_for, np_xg_against, setpiece_xg_against, line_gap_m, shots_for, shots_against, crosses. These are style measures built from many events per match.<br>
+<b>Did not beat the no-scouting forecast:</b> high_turnovers, goal_kicks_short_pct, high_turnover_shots, setpiece_xg_for, xt_share_left, xt_share_right. Most are small counts or shares that swing from match to match, so they should
+be read as hints, not plans. Dead balls held up: 78% of the xG Spain conceded in the final came from corners and free kicks.</p>
+<h2>Sources</h2><ul class="ref">
+<li>Hudl StatsBomb open data, Euro 2024 events and 360 frames; StatsBomb definitions of PPDA, high turnovers and counterpressure (Hudl glossary).</li>
+<li>Bauer, P. & Anzer, G. (2021). Data-driven detection of counterpressing in professional football. <i>Data Mining and Knowledge Discovery</i> 35, 2009–2049.</li>
+<li>Liu, H., Gómez, M.-Á., Gonçalves, B. & Sampaio, J. (2016). Technical performance and match-to-match variation in elite football teams. <i>Journal of Sports Sciences</i>.</li>
+<li>Singh, K. (2018). Introducing Expected Threat (xT). karun.in.</li>
+<li>Wright, C., Atkins, S. & Jones, B. (2012). An analysis of elite coaches' engagement with performance analysis services. <i>International Journal of Performance Analysis in Sport</i> 12(2), 436–451.</li>
+</ul>
+</div></body></html>
