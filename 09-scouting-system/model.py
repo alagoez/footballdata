@@ -12,6 +12,8 @@ and similar players. SkillCorner open data, A-League 2024/25: season aggregates 
    between players that is not sampling noise. It is computed for every metric and position group.
    Version-1 stand-ins are checked against the real metric (Spearman rho, corrected for attenuation where both
    metrics are reliable enough).
+   Hybrid priors (hybrid.py): for an event metric, a season stand-in may set the prior mean; it is used only if it
+   adds at least MIN_GAIN of held-out log-likelihood on split-half matches. Set NO_HYBRID=1 to switch it off.
 4. Role fit. Ten SkillCorner archetypes (roles.py). Fit = mean z-score of the role's metrics against the position
    group, in units of the estimated spread of true values between players, so a metric that is mostly noise
    (heavily shrunk) contributes little. 4,000 draws, each with posterior values and random (flat Dirichlet) weights, give P(top 5) and a rank range.
@@ -21,6 +23,7 @@ Run from the repository root:  python 09-scouting-system/model.py   ->  outputs/
 """
 from pathlib import Path
 import json
+import os
 import sys
 
 import numpy as np
@@ -29,6 +32,7 @@ import pandas as pd
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from roles import METRICS, PROXIES, ROLES  # noqa: E402
+import hybrid as H  # noqa: E402
 
 AGG = Path("data/skillcorner/aggregates")
 OUT = HERE / "outputs"
@@ -36,6 +40,8 @@ OUT.mkdir(exist_ok=True)
 RNG = np.random.default_rng(11)
 DRAWS = 4000
 MIN_MATCHES = 5
+MIN_GAIN = 2.0          # held-out log-likelihood a stand-in must add before it is used (a likelihood ratio of e^2, about 7)
+USE_HYBRID = os.environ.get("NO_HYBRID") is None
 SEASON_END = pd.Timestamp("2025-06-30")
 
 
@@ -143,6 +149,47 @@ def shrink(g):
     return res, ok.to_numpy()
 
 
+def apply_hybrid(g, res, grp, per_match):
+    """For each event count metric with a candidate stand-in in this group, test the stand-in prior on held-out
+    matches (hybrid.py) and, if it wins, replace the league prior with it. Returns one record per test."""
+    records = []
+    pm = per_match[per_match.player_id.isin(g.player_id)]
+    for m, (col, kind, *_ ) in METRICS.items():
+        if kind not in ("ev_tip", "ev_otip"):
+            continue
+        cands = [proxy for pg, proxy, real in PROXIES if pg == grp and real == m]
+        expo_col = "tip" if kind == "ev_tip" else "otip"
+        best = None
+        for proxy in cands:
+            s = pd.Series(np.log(np.clip(res[proxy]["post"], 1e-6, None)), index=g.player_id)
+            x = (s - s.mean()) / s.std()
+            x = x[~x.index.duplicated()]
+            gain, n_scored = H.heldout_gain(pm, col, expo_col, x)
+            records.append(dict(group=grp, metric=m, standin=proxy, heldout_gain=round(gain, 2), players_scored=n_scored))
+            if gain >= MIN_GAIN and (best is None or gain > best[1]):
+                best = (proxy, gain, x)
+        if best is None:
+            continue
+        proxy, gain, x = best
+        n = np.nan_to_num(g[f"ev_{col}"].to_numpy(float))
+        e = (g.tip_ev if kind == "ev_tip" else g.otip_ev).to_numpy(float) / 30
+        xv = x.reindex(g.player_id).to_numpy()
+        a, b, k = H.fit(n, e, np.nan_to_num(xv))
+        sh, rt = H.prior(a, b, k, xv)
+        ps, pr = sh + n, rt + e
+        mu = sh / rt
+        r = res[m]
+        r["post"], r["post_sd"] = ps / pr, np.sqrt(ps) / pr
+        r["draws"] = RNG.gamma(ps, 1 / pr, size=(DRAWS, len(g)))
+        r["centre"] = float(np.mean(mu))
+        r["tau"] = float(np.sqrt(np.var(mu) + np.mean(mu ** 2 / k)))
+        r["hybrid"] = dict(standin=proxy, b=round(float(b), 3), shape=round(k, 2))
+        for rec in records:
+            if rec["metric"] == m and rec["standin"] == proxy:
+                rec["adopted"] = True
+    return records
+
+
 def discrimination(res, ok):
     out = {}
     for m, r in res.items():
@@ -157,11 +204,14 @@ def discrimination(res, ok):
 
 def main():
     d = load()
-    players, groups, eff = [], {}, {}
+    players, groups, eff, hybrid_log = [], {}, {}, []
+    per_match = pd.read_csv("data/skillcorner/event_metrics_per_match.csv")
     for grp, g in d.groupby("position_group"):
         g = g.reset_index(drop=True)
         res, ok = shrink(g)
         disc = discrimination(res, ok)
+        if USE_HYBRID:
+            hybrid_log += apply_hybrid(g, res, grp, per_match)
         # Standardise by the estimated spread of true values between players (the prior sd), not by the spread of the
         # shrunk values: dividing by the latter would blow a noisy, heavily shrunk metric back up.
         ref = {m: (r["centre"], r["tau"]) for m, r in res.items()}
@@ -212,6 +262,7 @@ def main():
                                      rel_proxy=None if rp is None else round(rp, 2), rel_real=None if rr is None else round(rr, 2),
                                      rho_corrected=None if corr is None else round(corr, 2)))
         groups[grp] = dict(n=int(len(g)), n_ranked=int(ok.sum()), metrics=ms, proxy_validity=validity,
+                           hybrid={m: res[m]["hybrid"]["standin"] for m in ms if "hybrid" in res[m]},
                            event_coverage=dict(players_with_events=int((g.matches_ev > 0).sum()),
                                                median_event_tip_minutes=float(np.median(g.tip_ev[g.matches_ev > 0])) if (g.matches_ev > 0).any() else 0.0),
                            discrimination={m: disc[m] for m in ms}, redundant=redundant, roles=list(roles_here))
@@ -234,13 +285,21 @@ def main():
                 roles={k: dict(group=v[0], archetype=v[1], effective_metrics=round(eff[k], 2),
                                 metrics=[dict(metric=m, proxy_for=None, source="events" if METRICS[m][1].startswith("ev") else "season")
                                          for m in v[2]]) for k, v in ROLES.items()},
-                groups=groups, min_matches=MIN_MATCHES, draws=DRAWS, season="A-League 2024/25")
+                groups=groups, min_matches=MIN_MATCHES, draws=DRAWS, season="A-League 2024/25", hybrid=hybrid_log)
     (OUT / "scouting.json").write_text(json.dumps(dict(meta=meta, players=players), separators=(",", ":")), encoding="utf-8")
     print(len(players), "player-position rows")
     for grp, v in groups.items():
         print(f"{grp:17} n={v['n']:3} ranked={v['n_ranked']:3}", {m: (None if x is None else round(x, 2)) for m, x in v["discrimination"].items()})
         print("   redundant:", v["redundant"])
         print("   proxy validity:", v["proxy_validity"], v["event_coverage"])
+    for h in hybrid_log:
+        if h.get("adopted"):
+            print("hybrid adopted:", h)
+    spread = {}
+    for role in ROLES:
+        P = [p["roles"][role] for p in players if role in p["roles"] and p["roles"][role]["p_top5"] is not None]
+        spread[role] = dict(top_p=max(x["p_top5"] for x in P), mean_range=float(np.mean([x["hi"] - x["lo"] for x in P])))
+    (OUT / f"role_certainty_{'hybrid' if USE_HYBRID else 'v2'}.json").write_text(json.dumps(spread, indent=1))
     for role in ROLES:
         top = sorted([p for p in players if role in p["roles"] and p["roles"][role]["p_top5"] is not None],
                      key=lambda p: -p["roles"][role]["p_top5"])[:3]

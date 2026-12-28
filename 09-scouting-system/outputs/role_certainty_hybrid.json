@@ -1,0 +1,42 @@
+{
+ "Ball-playing centre-back": {
+  "top_p": 0.881,
+  "mean_range": 17.90909090909091
+ },
+ "Physical centre-back": {
+  "top_p": 0.776,
+  "mean_range": 22.870454545454542
+ },
+ "Intense full-back": {
+  "top_p": 0.704,
+  "mean_range": 19.10851063829787
+ },
+ "Inverted full-back": {
+  "top_p": 0.38,
+  "mean_range": 31.80851063829787
+ },
+ "Number 6": {
+  "top_p": 0.819,
+  "mean_range": 22.127659574468087
+ },
+ "Box-to-box midfielder": {
+  "top_p": 0.553,
+  "mean_range": 27.404255319148938
+ },
+ "Wide winger": {
+  "top_p": 0.703,
+  "mean_range": 18.030769230769227
+ },
+ "Inverted winger": {
+  "top_p": 0.684,
+  "mean_range": 23.517948717948713
+ },
+ "Direct striker": {
+  "top_p": 0.903,
+  "mean_range": 11.090909090909092
+ },
+ "Link-up striker": {
+  "top_p": 0.801,
+  "mean_range": 14.06060606060606
+ }
+}

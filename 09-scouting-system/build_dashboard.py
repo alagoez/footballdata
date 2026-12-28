@@ -62,6 +62,7 @@ const roleSel = document.getElementById('role');
 Object.entries(M.roles).forEach(([k, v]) => { const o = document.createElement('option'); o.value = k; o.textContent = `${k} (${v.group})`; roleSel.appendChild(o); });
 roleSel.value = 'Direct striker';
 let sortK = 'p', sortDir = -1, selected = null;
+const ord = n => { n = Math.round(n); const t = n % 100, u = n % 10; return n + ((t >= 11 && t <= 13) ? 'th' : u === 1 ? 'st' : u === 2 ? 'nd' : u === 3 ? 'rd' : 'th'); };
 const fmt = (x, d=2) => x === null || x === undefined ? '–' : Number(x).toFixed(d);
 function rows() {
   const role = roleSel.value, g = M.roles[role].group, maxAge = +document.getElementById('age').value,
@@ -97,10 +98,11 @@ function show(id, rerender = true) {
      P(top 5) ${v.p_top5 === null ? '–' : (v.p_top5 * 100).toFixed(0) + '%'} · rank ${fmt(v.lo, 0)}–${fmt(v.hi, 0)}</div>`; }).join('');
   const mets = g.metrics.map(m => { const v = p.metrics[m], meta = M.metrics[m], disc = g.discrimination[m];
     const pc = v.pct === null ? null : v.pct * 100;
-    const rel = (meta.kind.startsWith('ev') ? 'event data · ' : '') + (disc === null ? 'season peak' : `reliability ${disc.toFixed(2)}`);
+    const hyb = g.hybrid && g.hybrid[m] ? `prior from ${M.metrics[g.hybrid[m]].label.toLowerCase()} · ` : '';
+    const rel = (meta.kind.startsWith('ev') ? 'event data · ' : '') + hyb + (disc === null ? 'season peak' : `reliability ${disc.toFixed(2)}`);
     return `<div class="metric"><div>${meta.label}<div class="mute" style="font-size:11px">${rel}${disc !== null && disc < 0.5 ? ' · <span class="warn">mostly noise</span>' : ''}</div></div>
       <div class="track"><div class="fill" style="width:${pc ?? 0}%"></div><div class="mid"></div></div>
-      <div class="num" title="raw ${fmt(v.raw)} · shrunk ${fmt(v.post)} ± ${fmt(v.sd)}">${pc === null ? '–' : pc.toFixed(0) + 'th'}<div class="mute" style="font-size:11px">${fmt(v.post)}${v.raw !== null && v.post !== null && Math.abs(v.raw - v.post) > 0.05 * Math.abs(v.raw || 1) ? ` <span title="raw value">(raw ${fmt(v.raw)})</span>` : ''}</div></div></div>`; }).join('');
+      <div class="num" title="raw ${fmt(v.raw)} · shrunk ${fmt(v.post)} ± ${fmt(v.sd)}">${pc === null ? '–' : ord(pc)}<div class="mute" style="font-size:11px">${fmt(v.post)}${v.raw !== null && v.post !== null && Math.abs(v.raw - v.post) > 0.05 * Math.abs(v.raw || 1) ? ` <span title="raw value">(raw ${fmt(v.raw)})</span>` : ''}</div></div></div>`; }).join('');
   const sim = p.similar.map(s => byId[s]).filter(Boolean).map(s => `<a data-id="${s.id}">${s.name} <span class="mute">(${s.team})</span></a>`).join('');
   document.getElementById('detail').innerHTML = `<h2>${p.full_name}</h2>
     <div class="mute">${p.team} · ${p.group} · age ${fmt(p.age, 1)} · ${p.matches} matches with physical data ·
@@ -125,6 +127,11 @@ function method() {
   <table><tr><th>Group</th><th>Players</th><th>Reliability per metric</th><th>Redundant pairs</th></tr>${rel}</table>
   <p><b>Event metrics.</b> SkillCorner metrics missing from the season aggregates (possession phases, on-ball engagements, carries at speed, forward momentum, tight receptions, line-breaking options and passes, passes to run types, runs in transition)
   are built from the dynamic events of the 20 open matches: a median of about 2 matches per player. A player without event coverage keeps the league prior for those metrics, with its full uncertainty, so they neither help nor hurt him beyond widening his rank range.</p>
+  <h3>Hybrid priors: tested on held-out matches</h3>
+  <p>Each player's event matches are split in two halves. A season stand-in may set the prior of an event metric (empirical Bayes with a covariate, negative-binomial likelihood); it is used only if it improves the
+  held-out log-likelihood by at least 2 over the league prior. Gains below that are treated as noise.</p>
+  <table><tr><th>Group</th><th>Event metric</th><th>Stand-in</th><th>Held-out gain</th><th>Used</th></tr>${(M.hybrid || []).map(h => `<tr><td>${h.group}</td><td>${M.metrics[h.metric].label}</td>
+  <td>${M.metrics[h.standin].label}</td><td class="num">${h.heldout_gain.toFixed(2)}</td><td>${h.adopted ? '<b>yes</b>' : '<span class="mute">no</span>'}</td></tr>`).join('')}</table>
   <h3>Did the version-1 stand-ins track the real metrics?</h3><table><tr><th>Group</th><th>Stand-in (season data)</th><th>Real metric (20 matches)</th><th>Players</th><th>Spearman ρ</th><th>Corrected for noise</th></tr>${prox}</table>
   <p class="note">Corrected: ρ divided by the root of both reliabilities (Spearman's correction for attenuation), shown only when both are at least 0.3. Samples are small (8–20 players), so treat single values loosely.</p>
   <p class="note">Limits: one league and one season; no outcome data, so the model ranks profiles, it does not predict success. Off-screen positions are extrapolated by SkillCorner (about 97% of identities correct, per SkillCorner).
