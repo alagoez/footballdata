@@ -34,6 +34,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from roles import METRICS, PROXIES, ROLES  # noqa: E402
 import hybrid as H  # noqa: E402
+from noise import dispersion  # noqa: E402
 
 AGG = Path("data/skillcorner/aggregates")
 OUT = HERE / "outputs"
@@ -43,6 +44,7 @@ DRAWS = 4000
 MIN_MATCHES = 5
 SPLITS = int(os.environ.get("SPLITS", 200))   # random 10/10 splits of the open matches in the hybrid test
 USE_HYBRID = os.environ.get("NO_HYBRID") is None
+USE_DISPERSION = os.environ.get("NO_DISPERSION") is None   # version 5: quasi-likelihood noise (noise.py)
 SEASON_END = pd.Timestamp("2025-06-30")
 
 
@@ -88,17 +90,40 @@ def load():
     return d
 
 
+def group_dispersion(g, grp, per_match, standin_pm, rebuildable):
+    """Dispersion D per metric for one position group, from per-match counts of all 20 open matches: event metrics
+    from the dynamic events, season counts from their match-by-match rebuild (standins.py). A season count that
+    cannot be rebuilt gets the median D of the group's season counts. Physical metrics already use published
+    match-to-match CVs and peaks are not shrunk."""
+    ev = per_match[per_match.player_id.isin(g.player_id)]
+    sp = standin_pm[(standin_pm.position_group == grp) & standin_pm.player_id.isin(g.player_id)]
+    D, season = {}, []
+    for m, (col, kind, _, _, den) in METRICS.items():
+        if kind.startswith("ev"):
+            D[m] = dispersion(ev, col, den, kind)
+        elif kind == "count" and m in rebuildable:
+            D[m] = dispersion(sp, m, None, "ev_tip")
+            season.append(D[m])
+    for m, (col, kind, *_ ) in METRICS.items():
+        if kind == "count" and m not in D:
+            D[m] = float(np.median(season)) if season else 1.0
+    return D
+
+
 def exposure(d, m):
     col = METRICS[m][0]
     return d.tip_obr if col.startswith(("behind", "cross", "ahead", "overlap", "underlap", "pulling", "dropping",
                                         "comingshort", "support", "offball")) else d.tip_pass
 
 
-def shrink(g):
-    """Posterior mean, posterior sd, sampling variance of the raw value, and draws, per metric, for one group."""
+def shrink(g, D=None):
+    """Posterior mean, posterior sd, sampling variance of the raw value, and draws, per metric, for one group.
+    D: dispersion per metric (noise.py); counts and shares are treated as D times Poisson or binomial noise."""
+    D = D or {}
     res = {}
     ok = g.phys_matches >= MIN_MATCHES
     for m, (col, kind, label, sign, cv) in METRICS.items():
+        Dm = D.get(m, 1.0)
         if kind in ("count", "ev_tip", "ev_otip"):
             if kind == "count":
                 expo, n = (exposure(g, m) / 30).to_numpy(), g[m].to_numpy()
@@ -108,12 +133,12 @@ def shrink(g):
             good = (expo > 0) & ~np.isnan(n)
             raw = np.where(good, n / np.where(expo > 0, expo, 1), np.nan)
             mean = np.average(raw[good], weights=expo[good])
-            var = np.average((raw[good] - mean) ** 2, weights=expo[good]) - mean / np.mean(expo[good])
+            var = np.average((raw[good] - mean) ** 2, weights=expo[good]) - Dm * mean / np.mean(expo[good])
             var = max(var, 1e-6 * mean ** 2 + 1e-9)
             a, b = mean ** 2 / var, mean / var
-            post_a, post_b = a + np.nan_to_num(n), b + np.where(good, expo, 0)
+            post_a, post_b = a + np.nan_to_num(n) / Dm, b + np.where(good, expo, 0) / Dm
             pm, psd = post_a / post_b, np.sqrt(post_a) / post_b
-            samp = np.where(good, raw / np.where(expo > 0, expo, 1), np.nan)    # Poisson variance of the raw rate
+            samp = np.where(good, Dm * raw / np.where(expo > 0, expo, 1), np.nan)    # noise variance of the raw rate
             draws = RNG.gamma(post_a, 1 / post_b, size=(DRAWS, len(g)))
             tau, centre = np.sqrt(var), mean
         elif kind == "ev_share":
@@ -122,12 +147,12 @@ def shrink(g):
             good = ~np.isnan(k) & (np.nan_to_num(nn) > 0)
             raw = np.where(good, k / np.where(good, nn, 1), np.nan)
             mean = np.sum(k[good]) / np.sum(nn[good])
-            var = max(np.var(raw[good]) - np.mean(mean * (1 - mean) / nn[good]), 1e-6)
+            var = max(np.var(raw[good]) - Dm * np.mean(mean * (1 - mean) / nn[good]), 1e-6)
             conc = max(mean * (1 - mean) / var - 1, 1.0)                        # Beta prior a + b
             a, b = mean * conc, (1 - mean) * conc
-            pa, pb = a + np.where(good, k, 0), b + np.where(good, nn - k, 0)
+            pa, pb = a + np.where(good, k, 0) / Dm, b + np.where(good, nn - k, 0) / Dm
             pm, psd = pa / (pa + pb), np.sqrt(pa * pb / ((pa + pb) ** 2 * (pa + pb + 1)))
-            samp = np.where(good, mean * (1 - mean) / np.where(good, nn, 1), np.nan)
+            samp = np.where(good, Dm * mean * (1 - mean) / np.where(good, nn, 1), np.nan)
             draws = RNG.beta(pa, pb, size=(DRAWS, len(g)))
             tau, centre = np.sqrt(var), mean
         elif kind in ("phys", "phys_otip"):
@@ -146,7 +171,7 @@ def shrink(g):
             pm, psd, samp = raw, np.zeros(len(g)), np.full(len(g), np.nan)
             draws = np.repeat(raw[None], DRAWS, axis=0)
             tau, centre = np.nanstd(raw), np.nanmean(raw)
-        res[m] = dict(raw=raw, post=pm, post_sd=psd, samp=samp, draws=draws, tau=float(tau), centre=float(centre))
+        res[m] = dict(raw=raw, post=pm, post_sd=psd, samp=samp, draws=draws, tau=float(tau), centre=float(centre), D=Dm)
     return res, ok.to_numpy()
 
 
@@ -197,8 +222,9 @@ def apply_hybrid(g, res, grp, per_match, standin_pm, rebuildable):
         cnt = g[proxy].to_numpy(float) - np.nan_to_num(ot[proxy].to_numpy(float))
         exp_ = exposure(g, proxy).to_numpy(float) / 30 - np.nan_to_num(ot["tip"].to_numpy(float)) / 30
         xv = H.covariate(cnt, exp_, a0, b0)
-        n = np.nan_to_num(g[f"ev_{col}"].to_numpy(float))
-        e = (g.tip_ev if kind == "ev_tip" else g.otip_ev).to_numpy(float) / 30
+        Dm = res[m].get("D", 1.0)
+        n = np.nan_to_num(g[f"ev_{col}"].to_numpy(float)) / Dm
+        e = (g.tip_ev if kind == "ev_tip" else g.otip_ev).to_numpy(float) / 30 / Dm
         a, b, k = H.fit(n, e, np.nan_to_num(xv))
         sh, rt = H.prior(a, b, k, xv)
         ps, pr = sh + n, rt + e
@@ -236,9 +262,12 @@ def main():
     # a stand-in counts as rebuilt only if the event rule reproduces the season rate (pooled ratio within 15%) and
     # ranks players the same way (Spearman 0.7+)
     rebuildable = {m for m, c in cal.items() if abs(c["ratio"] - 1) <= 0.15 and c["rho"] >= 0.7}
+    disp_log = {}
     for grp, g in d.groupby("position_group"):
         g = g.reset_index(drop=True)
-        res, ok = shrink(g)
+        Dg = group_dispersion(g, grp, per_match, standin_pm, rebuildable) if USE_DISPERSION else {}
+        disp_log[grp] = {m: round(v, 2) for m, v in Dg.items()}
+        res, ok = shrink(g, Dg)
         disc = discrimination(res, ok)
         pre = {m: r["post"].copy() for m, r in res.items()}       # version-2 posteriors, for the stand-in check
         if USE_HYBRID:
@@ -324,7 +353,7 @@ def main():
                 roles={k: dict(group=v[0], archetype=v[1], effective_metrics=round(eff[k], 2),
                                 metrics=[dict(metric=m, proxy_for=None, source="events" if METRICS[m][1].startswith("ev") else "season")
                                          for m in v[2]]) for k, v in ROLES.items()},
-                groups=groups, min_matches=MIN_MATCHES, draws=DRAWS, season="A-League 2024/25", hybrid=hybrid_log)
+                groups=groups, dispersion=disp_log, min_matches=MIN_MATCHES, draws=DRAWS, season="A-League 2024/25", hybrid=hybrid_log)
     (OUT / "scouting.json").write_text(json.dumps(dict(meta=meta, players=players), separators=(",", ":")), encoding="utf-8")
     print(len(players), "player-position rows")
     for grp, v in groups.items():
@@ -338,7 +367,8 @@ def main():
     for role in ROLES:
         P = [p["roles"][role] for p in players if role in p["roles"] and p["roles"][role]["p_top5"] is not None]
         spread[role] = dict(top_p=max(x["p_top5"] for x in P), mean_range=float(np.mean([x["hi"] - x["lo"] for x in P])))
-    (OUT / f"role_certainty_{'hybrid' if USE_HYBRID else 'v2'}.json").write_text(json.dumps(spread, indent=1))
+    tag = ("hybrid" if USE_HYBRID else "v2") + ("" if USE_DISPERSION else "_poisson")
+    (OUT / f"role_certainty_{tag}.json").write_text(json.dumps(spread, indent=1))
     for role in ROLES:
         top = sorted([p for p in players if role in p["roles"] and p["roles"][role]["p_top5"] is not None],
                      key=lambda p: -p["roles"][role]["p_top5"])[:3]

@@ -1,0 +1,6139 @@
+{
+ "splits": 200,
+ "sims": 1000,
+ "dispersion": {
+  "Center Forward|options_second_last": 2.98,
+  "Center Forward|passes_to_behind_runs": 1.19,
+  "Center Forward|passes_to_cross_runs": 1.44,
+  "Center Forward|runs_transition": 1.47,
+  "Central Defender|direct_regain_pct": 1.0,
+  "Central Defender|passes_first_line": 1.79,
+  "Central Defender|passes_second_last": 1.6,
+  "Central Defender|poss_buildup": 2.37,
+  "Central Defender|recovery_press": 1.64,
+  "Central Defender|stop_reduce_pct": 1.69,
+  "Full Back|forward_momentum": 1.0,
+  "Full Back|obe_transition": 1.38,
+  "Full Back|options_first_line": 3.17,
+  "Full Back|passes_second_last": 1.19,
+  "Full Back|passes_to_cross_runs": 1.03,
+  "Full Back|poss_create": 1.62,
+  "Full Back|recovery_press": 1.43,
+  "Midfield|carries_at_speed": 1.06,
+  "Midfield|obe": 2.75,
+  "Midfield|options_buildup": 2.88,
+  "Midfield|options_first_line": 2.55,
+  "Midfield|passes_second_last": 1.52,
+  "Midfield|poss_buildup": 1.92,
+  "Midfield|poss_finish": 2.3,
+  "Midfield|stop_reduce_pct": 1.35,
+  "Wide Attacker|carries_at_speed": 1.01,
+  "Wide Attacker|forward_momentum": 1.0,
+  "Wide Attacker|options_second_last": 2.66,
+  "Wide Attacker|passes_to_behind_runs": 1.2,
+  "Wide Attacker|passes_to_cross_runs": 1.27,
+  "Wide Attacker|poss_finish": 2.12,
+  "Wide Attacker|tight_receptions": 1.4
+ },
+ "poisson": {
+  "metrics": [
+   {
+    "group": "Center Forward",
+    "name": "options_second_last",
+    "pit_n": 9494,
+    "cover80": 0.66,
+    "cover50": 0.384,
+    "pit_hist": [
+     1484,
+     563,
+     760,
+     683,
+     844,
+     632,
+     565,
+     1097,
+     1125,
+     1741
+    ],
+    "n": 3398,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 440,
+      "predicted": 0.014,
+      "observed": 0.148
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 445,
+      "predicted": 0.097,
+      "observed": 0.265
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1026,
+      "predicted": 0.237,
+      "observed": 0.327
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 972,
+      "predicted": 0.374,
+      "observed": 0.357
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 327,
+      "predicted": 0.587,
+      "observed": 0.312
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 188,
+      "predicted": 0.808,
+      "observed": 0.176
+     }
+    ],
+    "brier": 0.2415,
+    "brier_base": 0.206,
+    "brier_naive": 0.402,
+    "skill_vs_base": -0.172,
+    "skill_split_10_90": [
+     -0.43,
+     0.096
+    ],
+    "ece": 0.1328,
+    "rank80_coverage": 0.741,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Center Forward",
+    "name": "passes_to_behind_runs",
+    "pit_n": 9494,
+    "cover80": 0.779,
+    "cover50": 0.492,
+    "pit_hist": [
+     943,
+     920,
+     892,
+     943,
+     963,
+     893,
+     954,
+     878,
+     957,
+     1151
+    ],
+    "n": 3398,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 5,
+      "predicted": 0.035,
+      "observed": 0.0
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 257,
+      "predicted": 0.118,
+      "observed": 0.136
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1693,
+      "predicted": 0.239,
+      "observed": 0.288
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 1262,
+      "predicted": 0.36,
+      "observed": 0.337
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 146,
+      "predicted": 0.574,
+      "observed": 0.295
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 35,
+      "predicted": 0.776,
+      "observed": 0.257
+     }
+    ],
+    "brier": 0.2123,
+    "brier_base": 0.206,
+    "brier_naive": 0.4338,
+    "skill_vs_base": -0.031,
+    "skill_split_10_90": [
+     -0.176,
+     0.076
+    ],
+    "ece": 0.0517,
+    "rank80_coverage": 0.842,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Center Forward",
+    "name": "passes_to_cross_runs",
+    "pit_n": 9494,
+    "cover80": 0.775,
+    "cover50": 0.487,
+    "pit_hist": [
+     1050,
+     988,
+     936,
+     929,
+     946,
+     887,
+     933,
+     882,
+     856,
+     1087
+    ],
+    "n": 3398,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 26,
+      "predicted": 0.041,
+      "observed": 0.462
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 482,
+      "predicted": 0.11,
+      "observed": 0.158
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1670,
+      "predicted": 0.23,
+      "observed": 0.237
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 863,
+      "predicted": 0.366,
+      "observed": 0.324
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 197,
+      "predicted": 0.589,
+      "observed": 0.609
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 160,
+      "predicted": 0.81,
+      "observed": 0.731
+     }
+    ],
+    "brier": 0.188,
+    "brier_base": 0.206,
+    "brier_naive": 0.3172,
+    "skill_vs_base": 0.087,
+    "skill_split_10_90": [
+     -0.07,
+     0.244
+    ],
+    "ece": 0.029,
+    "rank80_coverage": 0.835,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Center Forward",
+    "name": "runs_transition",
+    "pit_n": 9494,
+    "cover80": 0.688,
+    "cover50": 0.411,
+    "pit_hist": [
+     1497,
+     887,
+     747,
+     704,
+     824,
+     817,
+     849,
+     793,
+     914,
+     1462
+    ],
+    "n": 3398,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 200,
+      "predicted": 0.028,
+      "observed": 0.04
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 614,
+      "predicted": 0.1,
+      "observed": 0.171
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1286,
+      "predicted": 0.233,
+      "observed": 0.285
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 785,
+      "predicted": 0.368,
+      "observed": 0.38
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 318,
+      "predicted": 0.59,
+      "observed": 0.358
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 195,
+      "predicted": 0.81,
+      "observed": 0.554
+     }
+    ],
+    "brier": 0.2057,
+    "brier_base": 0.206,
+    "brier_naive": 0.3449,
+    "skill_vs_base": 0.001,
+    "skill_split_10_90": [
+     -0.217,
+     0.177
+    ],
+    "ece": 0.0724,
+    "rank80_coverage": 0.813,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "direct_regain_pct",
+    "pit_n": 8389,
+    "cover80": 0.79,
+    "cover50": 0.485,
+    "pit_hist": [
+     891,
+     758,
+     680,
+     778,
+     817,
+     844,
+     853,
+     903,
+     997,
+     868
+    ],
+    "n": 8194,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 886,
+      "predicted": 0.033,
+      "observed": 0.02
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 4890,
+      "predicted": 0.1,
+      "observed": 0.089
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2246,
+      "predicted": 0.188,
+      "observed": 0.223
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 172,
+      "predicted": 0.333,
+      "observed": 0.285
+     }
+    ],
+    "brier": 0.102,
+    "brier_base": 0.107,
+    "brier_naive": 0.2019,
+    "skill_vs_base": 0.047,
+    "skill_split_10_90": [
+     -0.037,
+     0.122
+    ],
+    "ece": 0.0186,
+    "rank80_coverage": 0.822,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "passes_first_line",
+    "pit_n": 8390,
+    "cover80": 0.638,
+    "cover50": 0.375,
+    "pit_hist": [
+     1632,
+     842,
+     596,
+     626,
+     728,
+     669,
+     508,
+     645,
+     736,
+     1408
+    ],
+    "n": 4351,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1117,
+      "predicted": 0.016,
+      "observed": 0.038
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 752,
+      "predicted": 0.099,
+      "observed": 0.173
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1410,
+      "predicted": 0.213,
+      "observed": 0.211
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 518,
+      "predicted": 0.38,
+      "observed": 0.373
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 236,
+      "predicted": 0.588,
+      "observed": 0.606
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 318,
+      "predicted": 0.853,
+      "observed": 0.61
+     }
+    ],
+    "brier": 0.1536,
+    "brier_base": 0.1756,
+    "brier_naive": 0.2289,
+    "skill_vs_base": 0.125,
+    "skill_split_10_90": [
+     -0.193,
+     0.419
+    ],
+    "ece": 0.0387,
+    "rank80_coverage": 0.769,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "passes_second_last",
+    "pit_n": 8390,
+    "cover80": 0.718,
+    "cover50": 0.426,
+    "pit_hist": [
+     1294,
+     950,
+     783,
+     721,
+     671,
+     629,
+     780,
+     786,
+     704,
+     1072
+    ],
+    "n": 4351,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 348,
+      "predicted": 0.028,
+      "observed": 0.158
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 1032,
+      "predicted": 0.1,
+      "observed": 0.228
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2076,
+      "predicted": 0.214,
+      "observed": 0.209
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 538,
+      "predicted": 0.374,
+      "observed": 0.229
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 231,
+      "predicted": 0.588,
+      "observed": 0.325
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 126,
+      "predicted": 0.833,
+      "observed": 0.627
+     }
+    ],
+    "brier": 0.185,
+    "brier_base": 0.1756,
+    "brier_naive": 0.3176,
+    "skill_vs_base": -0.053,
+    "skill_split_10_90": [
+     -0.296,
+     0.182
+    ],
+    "ece": 0.081,
+    "rank80_coverage": 0.775,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "poss_buildup",
+    "pit_n": 8390,
+    "cover80": 0.627,
+    "cover50": 0.34,
+    "pit_hist": [
+     1459,
+     736,
+     634,
+     600,
+     526,
+     549,
+     622,
+     645,
+     948,
+     1671
+    ],
+    "n": 4351,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1304,
+      "predicted": 0.01,
+      "observed": 0.041
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 576,
+      "predicted": 0.099,
+      "observed": 0.276
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1351,
+      "predicted": 0.217,
+      "observed": 0.272
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 515,
+      "predicted": 0.373,
+      "observed": 0.365
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 260,
+      "predicted": 0.595,
+      "observed": 0.273
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 345,
+      "predicted": 0.838,
+      "observed": 0.467
+     }
+    ],
+    "brier": 0.1809,
+    "brier_base": 0.1756,
+    "brier_naive": 0.2914,
+    "skill_vs_base": -0.031,
+    "skill_split_10_90": [
+     -0.323,
+     0.254
+    ],
+    "ece": 0.0994,
+    "rank80_coverage": 0.737,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "recovery_press",
+    "pit_n": 8390,
+    "cover80": 0.693,
+    "cover50": 0.431,
+    "pit_hist": [
+     1170,
+     759,
+     647,
+     746,
+     848,
+     731,
+     585,
+     790,
+     711,
+     1403
+    ],
+    "n": 4744,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 878,
+      "predicted": 0.023,
+      "observed": 0.075
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 945,
+      "predicted": 0.095,
+      "observed": 0.165
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1993,
+      "predicted": 0.216,
+      "observed": 0.248
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 552,
+      "predicted": 0.375,
+      "observed": 0.234
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 239,
+      "predicted": 0.595,
+      "observed": 0.31
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 137,
+      "predicted": 0.804,
+      "observed": 0.591
+     }
+    ],
+    "brier": 0.1664,
+    "brier_base": 0.165,
+    "brier_naive": 0.3124,
+    "skill_vs_base": -0.008,
+    "skill_split_10_90": [
+     -0.242,
+     0.195
+    ],
+    "ece": 0.0739,
+    "rank80_coverage": 0.742,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "stop_reduce_pct",
+    "pit_n": 8389,
+    "cover80": 0.726,
+    "cover50": 0.43,
+    "pit_hist": [
+     1014,
+     663,
+     692,
+     653,
+     712,
+     711,
+     755,
+     978,
+     925,
+     1286
+    ],
+    "n": 8194,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1758,
+      "predicted": 0.019,
+      "observed": 0.109
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 4208,
+      "predicted": 0.101,
+      "observed": 0.11
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1765,
+      "predicted": 0.207,
+      "observed": 0.159
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 408,
+      "predicted": 0.352,
+      "observed": 0.162
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 50,
+      "predicted": 0.59,
+      "observed": 0.0
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 5,
+      "predicted": 0.722,
+      "observed": 0.0
+     }
+    ],
+    "brier": 0.1132,
+    "brier_base": 0.107,
+    "brier_naive": 0.2019,
+    "skill_vs_base": -0.058,
+    "skill_split_10_90": [
+     -0.177,
+     0.048
+    ],
+    "ece": 0.0478,
+    "rank80_coverage": 0.758,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "forward_momentum",
+    "pit_n": 9539,
+    "cover80": 0.798,
+    "cover50": 0.509,
+    "pit_hist": [
+     953,
+     1038,
+     965,
+     1044,
+     959,
+     987,
+     927,
+     889,
+     805,
+     972
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 216,
+      "predicted": 0.13,
+      "observed": 0.134
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2608,
+      "predicted": 0.228,
+      "observed": 0.219
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 752,
+      "predicted": 0.36,
+      "observed": 0.388
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 89,
+      "predicted": 0.577,
+      "observed": 0.461
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 70,
+      "predicted": 0.808,
+      "observed": 0.957
+     }
+    ],
+    "brier": 0.181,
+    "brier_base": 0.1939,
+    "brier_naive": 0.3122,
+    "skill_vs_base": 0.066,
+    "skill_split_10_90": [
+     -0.036,
+     0.195
+    ],
+    "ece": 0.0177,
+    "rank80_coverage": 0.862,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "obe_transition",
+    "pit_n": 9539,
+    "cover80": 0.795,
+    "cover50": 0.507,
+    "pit_hist": [
+     794,
+     769,
+     1002,
+     1102,
+     1015,
+     960,
+     895,
+     782,
+     1060,
+     1160
+    ],
+    "n": 3910,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 47,
+      "predicted": 0.037,
+      "observed": 0.34
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 472,
+      "predicted": 0.105,
+      "observed": 0.184
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2395,
+      "predicted": 0.234,
+      "observed": 0.228
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 885,
+      "predicted": 0.365,
+      "observed": 0.312
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 97,
+      "predicted": 0.567,
+      "observed": 0.629
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 14,
+      "predicted": 0.762,
+      "observed": 0.929
+     }
+    ],
+    "brier": 0.1858,
+    "brier_base": 0.1881,
+    "brier_naive": 0.3335,
+    "skill_vs_base": 0.012,
+    "skill_split_10_90": [
+     -0.094,
+     0.104
+    ],
+    "ece": 0.031,
+    "rank80_coverage": 0.836,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "options_first_line",
+    "pit_n": 9539,
+    "cover80": 0.573,
+    "cover50": 0.347,
+    "pit_hist": [
+     2056,
+     639,
+     632,
+     570,
+     693,
+     732,
+     576,
+     795,
+     831,
+     2015
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1124,
+      "predicted": 0.01,
+      "observed": 0.052
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 418,
+      "predicted": 0.099,
+      "observed": 0.189
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 963,
+      "predicted": 0.226,
+      "observed": 0.249
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 544,
+      "predicted": 0.375,
+      "observed": 0.355
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 276,
+      "predicted": 0.592,
+      "observed": 0.496
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 410,
+      "predicted": 0.884,
+      "observed": 0.712
+     }
+    ],
+    "brier": 0.158,
+    "brier_base": 0.1939,
+    "brier_naive": 0.2672,
+    "skill_vs_base": 0.185,
+    "skill_split_10_90": [
+     -0.085,
+     0.438
+    ],
+    "ece": 0.0575,
+    "rank80_coverage": 0.693,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "passes_second_last",
+    "pit_n": 9539,
+    "cover80": 0.756,
+    "cover50": 0.449,
+    "pit_hist": [
+     1308,
+     956,
+     934,
+     926,
+     774,
+     699,
+     883,
+     1027,
+     1013,
+     1019
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 87,
+      "predicted": 0.034,
+      "observed": 0.126
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 470,
+      "predicted": 0.103,
+      "observed": 0.179
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1975,
+      "predicted": 0.23,
+      "observed": 0.28
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 977,
+      "predicted": 0.373,
+      "observed": 0.298
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 210,
+      "predicted": 0.565,
+      "observed": 0.271
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 16,
+      "predicted": 0.742,
+      "observed": 0.25
+     }
+    ],
+    "brier": 0.2051,
+    "brier_base": 0.1939,
+    "brier_naive": 0.3898,
+    "skill_vs_base": -0.058,
+    "skill_split_10_90": [
+     -0.19,
+     0.083
+    ],
+    "ece": 0.0764,
+    "rank80_coverage": 0.846,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "passes_to_cross_runs",
+    "pit_n": 9539,
+    "cover80": 0.785,
+    "cover50": 0.469,
+    "pit_hist": [
+     1186,
+     1064,
+     1020,
+     939,
+     798,
+     788,
+     940,
+     972,
+     968,
+     864
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 88,
+      "predicted": 0.036,
+      "observed": 0.034
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 596,
+      "predicted": 0.103,
+      "observed": 0.072
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1932,
+      "predicted": 0.226,
+      "observed": 0.246
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 814,
+      "predicted": 0.374,
+      "observed": 0.377
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 242,
+      "predicted": 0.583,
+      "observed": 0.496
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 63,
+      "predicted": 0.837,
+      "observed": 0.81
+     }
+    ],
+    "brier": 0.1754,
+    "brier_base": 0.1939,
+    "brier_naive": 0.3015,
+    "skill_vs_base": 0.095,
+    "skill_split_10_90": [
+     -0.099,
+     0.291
+    ],
+    "ece": 0.0221,
+    "rank80_coverage": 0.869,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "poss_create",
+    "pit_n": 9539,
+    "cover80": 0.743,
+    "cover50": 0.445,
+    "pit_hist": [
+     1270,
+     1159,
+     880,
+     877,
+     1003,
+     993,
+     640,
+     709,
+     824,
+     1184
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 490,
+      "predicted": 0.025,
+      "observed": 0.163
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 714,
+      "predicted": 0.096,
+      "observed": 0.127
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1314,
+      "predicted": 0.233,
+      "observed": 0.221
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 741,
+      "predicted": 0.369,
+      "observed": 0.341
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 249,
+      "predicted": 0.591,
+      "observed": 0.534
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 227,
+      "predicted": 0.846,
+      "observed": 0.674
+     }
+    ],
+    "brier": 0.1774,
+    "brier_base": 0.1939,
+    "brier_naive": 0.2806,
+    "skill_vs_base": 0.085,
+    "skill_split_10_90": [
+     -0.164,
+     0.309
+    ],
+    "ece": 0.0481,
+    "rank80_coverage": 0.79,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "recovery_press",
+    "pit_n": 9539,
+    "cover80": 0.731,
+    "cover50": 0.475,
+    "pit_hist": [
+     1173,
+     649,
+     768,
+     870,
+     794,
+     1087,
+     915,
+     953,
+     940,
+     1390
+    ],
+    "n": 3910,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 633,
+      "predicted": 0.021,
+      "observed": 0.055
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 662,
+      "predicted": 0.094,
+      "observed": 0.106
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1469,
+      "predicted": 0.23,
+      "observed": 0.234
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 683,
+      "predicted": 0.372,
+      "observed": 0.35
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 228,
+      "predicted": 0.591,
+      "observed": 0.513
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 235,
+      "predicted": 0.843,
+      "observed": 0.83
+     }
+    ],
+    "brier": 0.1528,
+    "brier_base": 0.1881,
+    "brier_naive": 0.2757,
+    "skill_vs_base": 0.188,
+    "skill_split_10_90": [
+     -0.062,
+     0.417
+    ],
+    "ece": 0.0182,
+    "rank80_coverage": 0.829,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "carries_at_speed",
+    "pit_n": 12256,
+    "cover80": 0.8,
+    "cover50": 0.438,
+    "pit_hist": [
+     1345,
+     1521,
+     1154,
+     958,
+     968,
+     1030,
+     1190,
+     1397,
+     1582,
+     1111
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 100,
+      "predicted": 0.038,
+      "observed": 0.23
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 1097,
+      "predicted": 0.109,
+      "observed": 0.125
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2853,
+      "predicted": 0.21,
+      "observed": 0.19
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 598,
+      "predicted": 0.366,
+      "observed": 0.428
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 92,
+      "predicted": 0.574,
+      "observed": 0.424
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 8,
+      "predicted": 0.728,
+      "observed": 0.25
+     }
+    ],
+    "brier": 0.1592,
+    "brier_base": 0.1649,
+    "brier_naive": 0.2515,
+    "skill_vs_base": 0.034,
+    "skill_split_10_90": [
+     -0.067,
+     0.146
+    ],
+    "ece": 0.0313,
+    "rank80_coverage": 0.848,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "obe",
+    "pit_n": 12256,
+    "cover80": 0.664,
+    "cover50": 0.395,
+    "pit_hist": [
+     2042,
+     784,
+     953,
+     924,
+     875,
+     974,
+     905,
+     1490,
+     1239,
+     2070
+    ],
+    "n": 4803,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1227,
+      "predicted": 0.012,
+      "observed": 0.082
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 926,
+      "predicted": 0.109,
+      "observed": 0.186
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1567,
+      "predicted": 0.202,
+      "observed": 0.186
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 532,
+      "predicted": 0.389,
+      "observed": 0.404
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 375,
+      "predicted": 0.594,
+      "observed": 0.403
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 176,
+      "predicted": 0.782,
+      "observed": 0.392
+     }
+    ],
+    "brier": 0.1632,
+    "brier_base": 0.1635,
+    "brier_naive": 0.2482,
+    "skill_vs_base": 0.002,
+    "skill_split_10_90": [
+     -0.247,
+     0.266
+    ],
+    "ece": 0.0688,
+    "rank80_coverage": 0.69,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "options_buildup",
+    "pit_n": 12256,
+    "cover80": 0.613,
+    "cover50": 0.351,
+    "pit_hist": [
+     2103,
+     1101,
+     850,
+     858,
+     930,
+     960,
+     745,
+     880,
+     1194,
+     2635
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1287,
+      "predicted": 0.013,
+      "observed": 0.082
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 858,
+      "predicted": 0.101,
+      "observed": 0.244
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1473,
+      "predicted": 0.223,
+      "observed": 0.267
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 643,
+      "predicted": 0.366,
+      "observed": 0.288
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 293,
+      "predicted": 0.597,
+      "observed": 0.229
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 194,
+      "predicted": 0.814,
+      "observed": 0.201
+     }
+    ],
+    "brier": 0.1903,
+    "brier_base": 0.1649,
+    "brier_naive": 0.3151,
+    "skill_vs_base": -0.154,
+    "skill_split_10_90": [
+     -0.427,
+     0.117
+    ],
+    "ece": 0.1165,
+    "rank80_coverage": 0.656,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "options_first_line",
+    "pit_n": 12256,
+    "cover80": 0.66,
+    "cover50": 0.344,
+    "pit_hist": [
+     1991,
+     1342,
+     835,
+     877,
+     893,
+     612,
+     848,
+     1160,
+     1524,
+     2174
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1344,
+      "predicted": 0.014,
+      "observed": 0.076
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 715,
+      "predicted": 0.1,
+      "observed": 0.227
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1590,
+      "predicted": 0.218,
+      "observed": 0.23
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 601,
+      "predicted": 0.383,
+      "observed": 0.296
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 340,
+      "predicted": 0.585,
+      "observed": 0.385
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 158,
+      "predicted": 0.851,
+      "observed": 0.392
+     }
+    ],
+    "brier": 0.1715,
+    "brier_base": 0.1649,
+    "brier_naive": 0.2923,
+    "skill_vs_base": -0.04,
+    "skill_split_10_90": [
+     -0.284,
+     0.226
+    ],
+    "ece": 0.0813,
+    "rank80_coverage": 0.7,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "passes_second_last",
+    "pit_n": 12256,
+    "cover80": 0.769,
+    "cover50": 0.478,
+    "pit_hist": [
+     1500,
+     1321,
+     1222,
+     1181,
+     1186,
+     1165,
+     1090,
+     1269,
+     995,
+     1327
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 800,
+      "predicted": 0.022,
+      "observed": 0.091
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 1131,
+      "predicted": 0.102,
+      "observed": 0.195
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2001,
+      "predicted": 0.206,
+      "observed": 0.211
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 430,
+      "predicted": 0.374,
+      "observed": 0.342
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 163,
+      "predicted": 0.592,
+      "observed": 0.288
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 223,
+      "predicted": 0.884,
+      "observed": 0.399
+     }
+    ],
+    "brier": 0.1777,
+    "brier_base": 0.1649,
+    "brier_naive": 0.2957,
+    "skill_vs_base": -0.078,
+    "skill_split_10_90": [
+     -0.379,
+     0.174
+    ],
+    "ece": 0.072,
+    "rank80_coverage": 0.756,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "poss_buildup",
+    "pit_n": 12256,
+    "cover80": 0.664,
+    "cover50": 0.363,
+    "pit_hist": [
+     1973,
+     1412,
+     873,
+     778,
+     864,
+     883,
+     958,
+     1082,
+     1289,
+     2144
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1182,
+      "predicted": 0.021,
+      "observed": 0.095
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 806,
+      "predicted": 0.098,
+      "observed": 0.176
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1756,
+      "predicted": 0.22,
+      "observed": 0.304
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 556,
+      "predicted": 0.376,
+      "observed": 0.295
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 308,
+      "predicted": 0.583,
+      "observed": 0.114
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 140,
+      "predicted": 0.87,
+      "observed": 0.1
+     }
+    ],
+    "brier": 0.1964,
+    "brier_base": 0.1649,
+    "brier_naive": 0.3256,
+    "skill_vs_base": -0.191,
+    "skill_split_10_90": [
+     -0.465,
+     0.058
+    ],
+    "ece": 0.1253,
+    "rank80_coverage": 0.747,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "poss_finish",
+    "pit_n": 12256,
+    "cover80": 0.658,
+    "cover50": 0.405,
+    "pit_hist": [
+     2067,
+     1316,
+     1134,
+     1178,
+     881,
+     1028,
+     888,
+     868,
+     772,
+     2124
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 868,
+      "predicted": 0.024,
+      "observed": 0.146
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 1182,
+      "predicted": 0.104,
+      "observed": 0.153
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1750,
+      "predicted": 0.208,
+      "observed": 0.197
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 554,
+      "predicted": 0.383,
+      "observed": 0.294
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 208,
+      "predicted": 0.591,
+      "observed": 0.394
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 186,
+      "predicted": 0.847,
+      "observed": 0.554
+     }
+    ],
+    "brier": 0.1663,
+    "brier_base": 0.1649,
+    "brier_naive": 0.2692,
+    "skill_vs_base": -0.008,
+    "skill_split_10_90": [
+     -0.257,
+     0.196
+    ],
+    "ece": 0.069,
+    "rank80_coverage": 0.754,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "stop_reduce_pct",
+    "pit_n": 12256,
+    "cover80": 0.752,
+    "cover50": 0.472,
+    "pit_hist": [
+     1287,
+     1054,
+     928,
+     1019,
+     1055,
+     1279,
+     1346,
+     1231,
+     1310,
+     1747
+    ],
+    "n": 12071,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 4912,
+      "predicted": 0.019,
+      "observed": 0.04
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 5823,
+      "predicted": 0.084,
+      "observed": 0.091
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 880,
+      "predicted": 0.207,
+      "observed": 0.231
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 269,
+      "predicted": 0.366,
+      "observed": 0.268
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 92,
+      "predicted": 0.613,
+      "observed": 0.0
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 95,
+      "predicted": 0.836,
+      "observed": 0.0
+     }
+    ],
+    "brier": 0.081,
+    "brier_base": 0.0759,
+    "brier_naive": 0.1437,
+    "skill_vs_base": -0.067,
+    "skill_split_10_90": [
+     -0.311,
+     0.144
+    ],
+    "ece": 0.0271,
+    "rank80_coverage": 0.744,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "carries_at_speed",
+    "pit_n": 13385,
+    "cover80": 0.776,
+    "cover50": 0.541,
+    "pit_hist": [
+     1543,
+     1019,
+     1002,
+     1314,
+     1403,
+     1710,
+     1574,
+     1298,
+     1071,
+     1451
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 180,
+      "predicted": 0.029,
+      "observed": 0.106
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 919,
+      "predicted": 0.105,
+      "observed": 0.125
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2616,
+      "predicted": 0.216,
+      "observed": 0.193
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 695,
+      "predicted": 0.37,
+      "observed": 0.413
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 113,
+      "predicted": 0.572,
+      "observed": 0.584
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 13,
+      "predicted": 0.735,
+      "observed": 0.615
+     }
+    ],
+    "brier": 0.1589,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2456,
+    "skill_vs_base": 0.067,
+    "skill_split_10_90": [
+     -0.064,
+     0.218
+    ],
+    "ece": 0.0276,
+    "rank80_coverage": 0.846,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "forward_momentum",
+    "pit_n": 13385,
+    "cover80": 0.794,
+    "cover50": 0.497,
+    "pit_hist": [
+     1353,
+     1349,
+     1286,
+     1362,
+     1301,
+     1332,
+     1306,
+     1366,
+     1322,
+     1408
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 37,
+      "predicted": 0.039,
+      "observed": 0.054
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 883,
+      "predicted": 0.111,
+      "observed": 0.058
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2965,
+      "predicted": 0.219,
+      "observed": 0.24
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 576,
+      "predicted": 0.364,
+      "observed": 0.368
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 74,
+      "predicted": 0.57,
+      "observed": 0.311
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 1,
+      "predicted": 0.731,
+      "observed": 1.0
+     }
+    ],
+    "brier": 0.1636,
+    "brier_base": 0.1703,
+    "brier_naive": 0.3034,
+    "skill_vs_base": 0.039,
+    "skill_split_10_90": [
+     -0.058,
+     0.143
+    ],
+    "ece": 0.029,
+    "rank80_coverage": 0.846,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "options_second_last",
+    "pit_n": 13385,
+    "cover80": 0.602,
+    "cover50": 0.35,
+    "pit_hist": [
+     2589,
+     894,
+     880,
+     707,
+     867,
+     1110,
+     960,
+     1343,
+     1300,
+     2735
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1026,
+      "predicted": 0.011,
+      "observed": 0.116
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 689,
+      "predicted": 0.101,
+      "observed": 0.245
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1859,
+      "predicted": 0.218,
+      "observed": 0.243
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 518,
+      "predicted": 0.371,
+      "observed": 0.353
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 201,
+      "predicted": 0.594,
+      "observed": 0.189
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 243,
+      "predicted": 0.83,
+      "observed": 0.165
+     }
+    ],
+    "brier": 0.2049,
+    "brier_base": 0.1703,
+    "brier_naive": 0.3272,
+    "skill_vs_base": -0.203,
+    "skill_split_10_90": [
+     -0.463,
+     0.028
+    ],
+    "ece": 0.1115,
+    "rank80_coverage": 0.688,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "passes_to_behind_runs",
+    "pit_n": 13385,
+    "cover80": 0.788,
+    "cover50": 0.507,
+    "pit_hist": [
+     1403,
+     1306,
+     1333,
+     1328,
+     1382,
+     1416,
+     1335,
+     1308,
+     1140,
+     1434
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 82,
+      "predicted": 0.036,
+      "observed": 0.11
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 963,
+      "predicted": 0.109,
+      "observed": 0.153
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2766,
+      "predicted": 0.215,
+      "observed": 0.248
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 585,
+      "predicted": 0.368,
+      "observed": 0.21
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 126,
+      "predicted": 0.571,
+      "observed": 0.278
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 14,
+      "predicted": 0.751,
+      "observed": 0.071
+     }
+    ],
+    "brier": 0.1783,
+    "brier_base": 0.1703,
+    "brier_naive": 0.3558,
+    "skill_vs_base": -0.047,
+    "skill_split_10_90": [
+     -0.227,
+     0.082
+    ],
+    "ece": 0.0614,
+    "rank80_coverage": 0.818,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "passes_to_cross_runs",
+    "pit_n": 13385,
+    "cover80": 0.769,
+    "cover50": 0.466,
+    "pit_hist": [
+     1451,
+     1421,
+     1476,
+     1299,
+     1216,
+     1291,
+     1173,
+     1092,
+     1330,
+     1636
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 125,
+      "predicted": 0.034,
+      "observed": 0.08
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 1036,
+      "predicted": 0.109,
+      "observed": 0.103
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2584,
+      "predicted": 0.209,
+      "observed": 0.229
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 601,
+      "predicted": 0.381,
+      "observed": 0.354
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 166,
+      "predicted": 0.574,
+      "observed": 0.434
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 24,
+      "predicted": 0.764,
+      "observed": 0.25
+     }
+    ],
+    "brier": 0.1664,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2809,
+    "skill_vs_base": 0.023,
+    "skill_split_10_90": [
+     -0.124,
+     0.181
+    ],
+    "ece": 0.0255,
+    "rank80_coverage": 0.841,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "poss_finish",
+    "pit_n": 13385,
+    "cover80": 0.712,
+    "cover50": 0.466,
+    "pit_hist": [
+     1764,
+     1193,
+     1231,
+     1557,
+     1174,
+     1092,
+     1138,
+     1118,
+     1032,
+     2086
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 749,
+      "predicted": 0.021,
+      "observed": 0.135
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 835,
+      "predicted": 0.104,
+      "observed": 0.164
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1984,
+      "predicted": 0.211,
+      "observed": 0.187
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 580,
+      "predicted": 0.378,
+      "observed": 0.302
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 250,
+      "predicted": 0.575,
+      "observed": 0.444
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 138,
+      "predicted": 0.844,
+      "observed": 0.761
+     }
+    ],
+    "brier": 0.1623,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2637,
+    "skill_vs_base": 0.047,
+    "skill_split_10_90": [
+     -0.189,
+     0.28
+    ],
+    "ece": 0.0598,
+    "rank80_coverage": 0.764,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "tight_receptions",
+    "pit_n": 13385,
+    "cover80": 0.764,
+    "cover50": 0.455,
+    "pit_hist": [
+     1190,
+     1273,
+     1378,
+     1266,
+     996,
+     1202,
+     1324,
+     1286,
+     1507,
+     1963
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 532,
+      "predicted": 0.026,
+      "observed": 0.023
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 798,
+      "predicted": 0.1,
+      "observed": 0.102
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2300,
+      "predicted": 0.221,
+      "observed": 0.239
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 670,
+      "predicted": 0.37,
+      "observed": 0.379
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 171,
+      "predicted": 0.591,
+      "observed": 0.491
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 65,
+      "predicted": 0.762,
+      "observed": 0.308
+     }
+    ],
+    "brier": 0.1607,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2857,
+    "skill_vs_base": 0.056,
+    "skill_split_10_90": [
+     -0.131,
+     0.27
+    ],
+    "ece": 0.0214,
+    "rank80_coverage": 0.821,
+    "mean_predicted_in_top5": 5.0
+   }
+  ],
+  "roles": [
+   {
+    "group": "Full Back",
+    "name": "Inverted full-back",
+    "n": 3071,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 6,
+      "predicted": 0.041,
+      "observed": 0.333
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 214,
+      "predicted": 0.112,
+      "observed": 0.229
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1265,
+      "predicted": 0.242,
+      "observed": 0.228
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 1355,
+      "predicted": 0.37,
+      "observed": 0.37
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 159,
+      "predicted": 0.572,
+      "observed": 0.503
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 72,
+      "predicted": 0.867,
+      "observed": 0.875
+     }
+    ],
+    "brier": 0.2048,
+    "brier_base": 0.2145,
+    "brier_naive": 0.3771,
+    "skill_vs_base": 0.045,
+    "skill_split_10_90": [
+     -0.086,
+     0.187
+    ],
+    "ece": 0.0183,
+    "rank80_coverage": 0.841,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "Number 6",
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1122,
+      "predicted": 0.014,
+      "observed": 0.151
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 881,
+      "predicted": 0.101,
+      "observed": 0.193
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1694,
+      "predicted": 0.214,
+      "observed": 0.238
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 581,
+      "predicted": 0.382,
+      "observed": 0.322
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 308,
+      "predicted": 0.594,
+      "observed": 0.192
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 162,
+      "predicted": 0.783,
+      "observed": 0.074
+     }
+    ],
+    "brier": 0.1977,
+    "brier_base": 0.1649,
+    "brier_naive": 0.3201,
+    "skill_vs_base": -0.199,
+    "skill_split_10_90": [
+     -0.424,
+     0.038
+    ],
+    "ece": 0.1156,
+    "rank80_coverage": 0.684,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "Inverted winger",
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 604,
+      "predicted": 0.027,
+      "observed": 0.003
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 901,
+      "predicted": 0.101,
+      "observed": 0.099
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2122,
+      "predicted": 0.215,
+      "observed": 0.256
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 557,
+      "predicted": 0.374,
+      "observed": 0.332
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 241,
+      "predicted": 0.591,
+      "observed": 0.477
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 111,
+      "predicted": 0.781,
+      "observed": 0.595
+     }
+    ],
+    "brier": 0.1551,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2853,
+    "skill_vs_base": 0.089,
+    "skill_split_10_90": [
+     -0.107,
+     0.287
+    ],
+    "ece": 0.0385,
+    "rank80_coverage": 0.825,
+    "mean_predicted_in_top5": 5.0
+   }
+  ],
+  "pooled_metrics": {
+   "n": 151386,
+   "reliability": [
+    {
+     "bin": [
+      0,
+      0.05
+     ],
+     "n": 23882,
+     "predicted": 0.019,
+     "observed": 0.077
+    },
+    {
+     "bin": [
+      0.05,
+      0.15
+     ],
+     "n": 36410,
+     "predicted": 0.099,
+     "observed": 0.136
+    },
+    {
+     "bin": [
+      0.15,
+      0.3
+     ],
+     "n": 60116,
+     "predicted": 0.218,
+     "observed": 0.232
+    },
+    {
+     "bin": [
+      0.3,
+      0.5
+     ],
+     "n": 20389,
+     "predicted": 0.371,
+     "observed": 0.332
+    },
+    {
+     "bin": [
+      0.5,
+      0.7
+     ],
+     "n": 6367,
+     "predicted": 0.587,
+     "observed": 0.375
+    },
+    {
+     "bin": [
+      0.7,
+      1
+     ],
+     "n": 4222,
+     "predicted": 0.836,
+     "observed": 0.501
+    }
+   ],
+   "brier": 0.1624,
+   "brier_base": 0.162,
+   "brier_naive": 0.2793,
+   "skill_vs_base": -0.003,
+   "skill_split_10_90": [
+    -0.242,
+    0.223
+   ],
+   "ece": 0.0471,
+   "rank80_coverage": 0.78,
+   "mean_predicted_in_top5": 5.0
+  },
+  "cover80": {
+   "mean": 0.721,
+   "min": 0.573,
+   "max": 0.8
+  },
+  "cover50_mean": 0.437
+ },
+ "quasi": {
+  "metrics": [
+   {
+    "group": "Center Forward",
+    "name": "options_second_last",
+    "pit_n": 9494,
+    "cover80": 0.782,
+    "cover50": 0.497,
+    "pit_hist": [
+     1095,
+     447,
+     619,
+     789,
+     991,
+     902,
+     1094,
+     1221,
+     1360,
+     976
+    ],
+    "n": 3398,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 114,
+      "predicted": 0.015,
+      "observed": 0.061
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 145,
+      "predicted": 0.108,
+      "observed": 0.193
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1596,
+      "predicted": 0.254,
+      "observed": 0.287
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 1408,
+      "predicted": 0.352,
+      "observed": 0.333
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 104,
+      "predicted": 0.563,
+      "observed": 0.298
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 31,
+      "predicted": 0.773,
+      "observed": 0.226
+     }
+    ],
+    "brier": 0.2119,
+    "brier_base": 0.206,
+    "brier_naive": 0.402,
+    "skill_vs_base": -0.029,
+    "skill_split_10_90": [
+     -0.148,
+     0.055
+    ],
+    "ece": 0.0416,
+    "rank80_coverage": 0.843,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Center Forward",
+    "name": "passes_to_behind_runs",
+    "pit_n": 9494,
+    "cover80": 0.796,
+    "cover50": 0.488,
+    "pit_hist": [
+     918,
+     950,
+     859,
+     920,
+     901,
+     928,
+     950,
+     1034,
+     1013,
+     1021
+    ],
+    "n": 3398,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 1,
+      "predicted": 0.035,
+      "observed": 0.0
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 137,
+      "predicted": 0.12,
+      "observed": 0.131
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1849,
+      "predicted": 0.248,
+      "observed": 0.279
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 1299,
+      "predicted": 0.352,
+      "observed": 0.334
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 92,
+      "predicted": 0.576,
+      "observed": 0.293
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 20,
+      "predicted": 0.766,
+      "observed": 0.3
+     }
+    ],
+    "brier": 0.2106,
+    "brier_base": 0.206,
+    "brier_naive": 0.4338,
+    "skill_vs_base": -0.022,
+    "skill_split_10_90": [
+     -0.128,
+     0.072
+    ],
+    "ece": 0.0346,
+    "rank80_coverage": 0.848,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Center Forward",
+    "name": "passes_to_cross_runs",
+    "pit_n": 9494,
+    "cover80": 0.784,
+    "cover50": 0.492,
+    "pit_hist": [
+     1005,
+     1012,
+     939,
+     935,
+     904,
+     926,
+     931,
+     975,
+     820,
+     1047
+    ],
+    "n": 3398,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 3,
+      "predicted": 0.042,
+      "observed": 0.667
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 178,
+      "predicted": 0.118,
+      "observed": 0.191
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2032,
+      "predicted": 0.245,
+      "observed": 0.232
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 978,
+      "predicted": 0.351,
+      "observed": 0.358
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 130,
+      "predicted": 0.585,
+      "observed": 0.623
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 77,
+      "predicted": 0.799,
+      "observed": 0.792
+     }
+    ],
+    "brier": 0.1936,
+    "brier_base": 0.206,
+    "brier_naive": 0.3167,
+    "skill_vs_base": 0.06,
+    "skill_split_10_90": [
+     -0.036,
+     0.193
+    ],
+    "ece": 0.0158,
+    "rank80_coverage": 0.853,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Center Forward",
+    "name": "runs_transition",
+    "pit_n": 9494,
+    "cover80": 0.726,
+    "cover50": 0.439,
+    "pit_hist": [
+     1272,
+     924,
+     750,
+     729,
+     799,
+     951,
+     917,
+     856,
+     964,
+     1332
+    ],
+    "n": 3398,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 37,
+      "predicted": 0.029,
+      "observed": 0.081
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 361,
+      "predicted": 0.107,
+      "observed": 0.116
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1663,
+      "predicted": 0.238,
+      "observed": 0.256
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 1047,
+      "predicted": 0.363,
+      "observed": 0.371
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 217,
+      "predicted": 0.585,
+      "observed": 0.479
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 73,
+      "predicted": 0.794,
+      "observed": 0.521
+     }
+    ],
+    "brier": 0.1994,
+    "brier_base": 0.206,
+    "brier_naive": 0.3449,
+    "skill_vs_base": 0.032,
+    "skill_split_10_90": [
+     -0.132,
+     0.175
+    ],
+    "ece": 0.0254,
+    "rank80_coverage": 0.857,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "direct_regain_pct",
+    "pit_n": 8389,
+    "cover80": 0.792,
+    "cover50": 0.495,
+    "pit_hist": [
+     868,
+     730,
+     722,
+     792,
+     836,
+     822,
+     859,
+     958,
+     921,
+     881
+    ],
+    "n": 8194,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 815,
+      "predicted": 0.034,
+      "observed": 0.02
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 4990,
+      "predicted": 0.101,
+      "observed": 0.09
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2219,
+      "predicted": 0.186,
+      "observed": 0.219
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 170,
+      "predicted": 0.33,
+      "observed": 0.282
+     }
+    ],
+    "brier": 0.102,
+    "brier_base": 0.107,
+    "brier_naive": 0.2006,
+    "skill_vs_base": 0.047,
+    "skill_split_10_90": [
+     -0.031,
+     0.118
+    ],
+    "ece": 0.018,
+    "rank80_coverage": 0.821,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "passes_first_line",
+    "pit_n": 8390,
+    "cover80": 0.724,
+    "cover50": 0.424,
+    "pit_hist": [
+     1272,
+     944,
+     619,
+     717,
+     942,
+     677,
+     597,
+     748,
+     834,
+     1040
+    ],
+    "n": 4351,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 508,
+      "predicted": 0.026,
+      "observed": 0.024
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 946,
+      "predicted": 0.098,
+      "observed": 0.093
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1890,
+      "predicted": 0.216,
+      "observed": 0.213
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 639,
+      "predicted": 0.373,
+      "observed": 0.429
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 234,
+      "predicted": 0.592,
+      "observed": 0.658
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 134,
+      "predicted": 0.817,
+      "observed": 0.515
+     }
+    ],
+    "brier": 0.1517,
+    "brier_base": 0.1756,
+    "brier_naive": 0.2289,
+    "skill_vs_base": 0.136,
+    "skill_split_10_90": [
+     -0.098,
+     0.359
+    ],
+    "ece": 0.0237,
+    "rank80_coverage": 0.845,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "passes_second_last",
+    "pit_n": 8390,
+    "cover80": 0.765,
+    "cover50": 0.493,
+    "pit_hist": [
+     1038,
+     902,
+     843,
+     734,
+     869,
+     823,
+     855,
+     741,
+     648,
+     937
+    ],
+    "n": 4351,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 76,
+      "predicted": 0.032,
+      "observed": 0.171
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 643,
+      "predicted": 0.11,
+      "observed": 0.213
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2987,
+      "predicted": 0.219,
+      "observed": 0.212
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 509,
+      "predicted": 0.36,
+      "observed": 0.287
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 90,
+      "predicted": 0.577,
+      "observed": 0.522
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 46,
+      "predicted": 0.811,
+      "observed": 0.543
+     }
+    ],
+    "brier": 0.1767,
+    "brier_base": 0.1756,
+    "brier_naive": 0.3176,
+    "skill_vs_base": -0.007,
+    "skill_split_10_90": [
+     -0.182,
+     0.133
+    ],
+    "ece": 0.035,
+    "rank80_coverage": 0.832,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "poss_buildup",
+    "pit_n": 8390,
+    "cover80": 0.737,
+    "cover50": 0.426,
+    "pit_hist": [
+     1079,
+     583,
+     825,
+     729,
+     734,
+     678,
+     690,
+     726,
+     1219,
+     1127
+    ],
+    "n": 4351,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 591,
+      "predicted": 0.019,
+      "observed": 0.005
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 760,
+      "predicted": 0.098,
+      "observed": 0.111
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1937,
+      "predicted": 0.222,
+      "observed": 0.267
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 727,
+      "predicted": 0.376,
+      "observed": 0.338
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 259,
+      "predicted": 0.584,
+      "observed": 0.421
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 77,
+      "predicted": 0.77,
+      "observed": 0.532
+     }
+    ],
+    "brier": 0.1641,
+    "brier_base": 0.1756,
+    "brier_naive": 0.2914,
+    "skill_vs_base": 0.065,
+    "skill_split_10_90": [
+     -0.114,
+     0.255
+    ],
+    "ece": 0.0445,
+    "rank80_coverage": 0.876,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "recovery_press",
+    "pit_n": 8390,
+    "cover80": 0.769,
+    "cover50": 0.49,
+    "pit_hist": [
+     811,
+     812,
+     723,
+     846,
+     999,
+     783,
+     682,
+     815,
+     793,
+     1126
+    ],
+    "n": 4744,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 343,
+      "predicted": 0.026,
+      "observed": 0.073
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 1109,
+      "predicted": 0.103,
+      "observed": 0.116
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2488,
+      "predicted": 0.212,
+      "observed": 0.237
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 615,
+      "predicted": 0.372,
+      "observed": 0.283
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 143,
+      "predicted": 0.581,
+      "observed": 0.336
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 46,
+      "predicted": 0.789,
+      "observed": 0.739
+     }
+    ],
+    "brier": 0.1619,
+    "brier_base": 0.165,
+    "brier_naive": 0.3128,
+    "skill_vs_base": 0.019,
+    "skill_split_10_90": [
+     -0.131,
+     0.173
+    ],
+    "ece": 0.039,
+    "rank80_coverage": 0.798,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Central Defender",
+    "name": "stop_reduce_pct",
+    "pit_n": 8389,
+    "cover80": 0.764,
+    "cover50": 0.453,
+    "pit_hist": [
+     866,
+     681,
+     674,
+     661,
+     650,
+     762,
+     872,
+     1136,
+     977,
+     1110
+    ],
+    "n": 8194,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 569,
+      "predicted": 0.026,
+      "observed": 0.109
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 5686,
+      "predicted": 0.107,
+      "observed": 0.098
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1846,
+      "predicted": 0.184,
+      "observed": 0.199
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 87,
+      "predicted": 0.351,
+      "observed": 0.161
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 5,
+      "predicted": 0.564,
+      "observed": 0.0
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 1,
+      "predicted": 0.778,
+      "observed": 0.0
+     }
+    ],
+    "brier": 0.1063,
+    "brier_base": 0.107,
+    "brier_naive": 0.2026,
+    "skill_vs_base": 0.007,
+    "skill_split_10_90": [
+     -0.088,
+     0.066
+    ],
+    "ece": 0.0178,
+    "rank80_coverage": 0.795,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "forward_momentum",
+    "pit_n": 9539,
+    "cover80": 0.788,
+    "cover50": 0.508,
+    "pit_hist": [
+     1033,
+     983,
+     974,
+     994,
+     958,
+     933,
+     998,
+     870,
+     805,
+     991
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 142,
+      "predicted": 0.129,
+      "observed": 0.155
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2680,
+      "predicted": 0.229,
+      "observed": 0.219
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 774,
+      "predicted": 0.357,
+      "observed": 0.379
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 87,
+      "predicted": 0.574,
+      "observed": 0.552
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 52,
+      "predicted": 0.798,
+      "observed": 0.962
+     }
+    ],
+    "brier": 0.1826,
+    "brier_base": 0.1939,
+    "brier_naive": 0.3127,
+    "skill_vs_base": 0.058,
+    "skill_split_10_90": [
+     -0.039,
+     0.183
+    ],
+    "ece": 0.0155,
+    "rank80_coverage": 0.861,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "obe_transition",
+    "pit_n": 9539,
+    "cover80": 0.828,
+    "cover50": 0.534,
+    "pit_hist": [
+     700,
+     735,
+     956,
+     1094,
+     1047,
+     1016,
+     1021,
+     854,
+     1171,
+     945
+    ],
+    "n": 3910,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 12,
+      "predicted": 0.036,
+      "observed": 0.5
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 228,
+      "predicted": 0.111,
+      "observed": 0.197
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2796,
+      "predicted": 0.236,
+      "observed": 0.23
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 842,
+      "predicted": 0.352,
+      "observed": 0.338
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 28,
+      "predicted": 0.55,
+      "observed": 0.607
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 4,
+      "predicted": 0.739,
+      "observed": 1.0
+     }
+    ],
+    "brier": 0.187,
+    "brier_base": 0.1881,
+    "brier_naive": 0.3335,
+    "skill_vs_base": 0.006,
+    "skill_split_10_90": [
+     -0.055,
+     0.059
+    ],
+    "ece": 0.0144,
+    "rank80_coverage": 0.839,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "options_first_line",
+    "pit_n": 9539,
+    "cover80": 0.713,
+    "cover50": 0.444,
+    "pit_hist": [
+     1422,
+     706,
+     623,
+     711,
+     937,
+     954,
+     784,
+     1062,
+     1029,
+     1311
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 348,
+      "predicted": 0.022,
+      "observed": 0.023
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 563,
+      "predicted": 0.1,
+      "observed": 0.075
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1583,
+      "predicted": 0.232,
+      "observed": 0.21
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 870,
+      "predicted": 0.372,
+      "observed": 0.414
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 243,
+      "predicted": 0.586,
+      "observed": 0.65
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 128,
+      "predicted": 0.814,
+      "observed": 0.773
+     }
+    ],
+    "brier": 0.1596,
+    "brier_base": 0.1939,
+    "brier_naive": 0.2672,
+    "skill_vs_base": 0.177,
+    "skill_split_10_90": [
+     -0.001,
+     0.331
+    ],
+    "ece": 0.0285,
+    "rank80_coverage": 0.843,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "passes_second_last",
+    "pit_n": 9539,
+    "cover80": 0.767,
+    "cover50": 0.47,
+    "pit_hist": [
+     1277,
+     870,
+     881,
+     884,
+     885,
+     799,
+     936,
+     1004,
+     1059,
+     944
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 55,
+      "predicted": 0.035,
+      "observed": 0.091
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 301,
+      "predicted": 0.106,
+      "observed": 0.213
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2239,
+      "predicted": 0.237,
+      "observed": 0.262
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 1015,
+      "predicted": 0.361,
+      "observed": 0.297
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 122,
+      "predicted": 0.556,
+      "observed": 0.352
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 3,
+      "predicted": 0.728,
+      "observed": 0.333
+     }
+    ],
+    "brier": 0.2001,
+    "brier_base": 0.1939,
+    "brier_naive": 0.3898,
+    "skill_vs_base": -0.032,
+    "skill_split_10_90": [
+     -0.134,
+     0.046
+    ],
+    "ece": 0.0488,
+    "rank80_coverage": 0.853,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "passes_to_cross_runs",
+    "pit_n": 9539,
+    "cover80": 0.79,
+    "cover50": 0.48,
+    "pit_hist": [
+     1157,
+     998,
+     1019,
+     990,
+     805,
+     825,
+     923,
+     996,
+     979,
+     847
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 84,
+      "predicted": 0.036,
+      "observed": 0.0
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 491,
+      "predicted": 0.104,
+      "observed": 0.084
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2059,
+      "predicted": 0.229,
+      "observed": 0.237
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 844,
+      "predicted": 0.368,
+      "observed": 0.393
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 197,
+      "predicted": 0.581,
+      "observed": 0.452
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 60,
+      "predicted": 0.835,
+      "observed": 0.833
+     }
+    ],
+    "brier": 0.178,
+    "brier_base": 0.1939,
+    "brier_naive": 0.2999,
+    "skill_vs_base": 0.082,
+    "skill_split_10_90": [
+     -0.087,
+     0.266
+    ],
+    "ece": 0.0203,
+    "rank80_coverage": 0.859,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "poss_create",
+    "pit_n": 9539,
+    "cover80": 0.792,
+    "cover50": 0.488,
+    "pit_hist": [
+     964,
+     1163,
+     1132,
+     970,
+     975,
+     957,
+     747,
+     949,
+     660,
+     1022
+    ],
+    "n": 3735,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 134,
+      "predicted": 0.027,
+      "observed": 0.164
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 580,
+      "predicted": 0.106,
+      "observed": 0.148
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1873,
+      "predicted": 0.232,
+      "observed": 0.207
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 894,
+      "predicted": 0.367,
+      "observed": 0.394
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 150,
+      "predicted": 0.576,
+      "observed": 0.56
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 104,
+      "predicted": 0.821,
+      "observed": 0.654
+     }
+    ],
+    "brier": 0.1805,
+    "brier_base": 0.1939,
+    "brier_naive": 0.2806,
+    "skill_vs_base": 0.069,
+    "skill_split_10_90": [
+     -0.112,
+     0.22
+    ],
+    "ece": 0.0357,
+    "rank80_coverage": 0.841,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Full Back",
+    "name": "recovery_press",
+    "pit_n": 9539,
+    "cover80": 0.773,
+    "cover50": 0.513,
+    "pit_hist": [
+     924,
+     754,
+     760,
+     837,
+     902,
+     1181,
+     1041,
+     1035,
+     862,
+     1243
+    ],
+    "n": 3910,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 355,
+      "predicted": 0.026,
+      "observed": 0.056
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 727,
+      "predicted": 0.098,
+      "observed": 0.07
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1694,
+      "predicted": 0.229,
+      "observed": 0.218
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 776,
+      "predicted": 0.371,
+      "observed": 0.384
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 222,
+      "predicted": 0.59,
+      "observed": 0.604
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 136,
+      "predicted": 0.825,
+      "observed": 0.934
+     }
+    ],
+    "brier": 0.1534,
+    "brier_base": 0.1881,
+    "brier_naive": 0.2757,
+    "skill_vs_base": 0.185,
+    "skill_split_10_90": [
+     -0.027,
+     0.378
+    ],
+    "ece": 0.0199,
+    "rank80_coverage": 0.869,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "carries_at_speed",
+    "pit_n": 12256,
+    "cover80": 0.804,
+    "cover50": 0.445,
+    "pit_hist": [
+     1303,
+     1523,
+     1122,
+     959,
+     983,
+     993,
+     1258,
+     1466,
+     1547,
+     1102
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 50,
+      "predicted": 0.037,
+      "observed": 0.52
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 884,
+      "predicted": 0.114,
+      "observed": 0.129
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3289,
+      "predicted": 0.21,
+      "observed": 0.194
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 457,
+      "predicted": 0.365,
+      "observed": 0.435
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 60,
+      "predicted": 0.574,
+      "observed": 0.383
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 8,
+      "predicted": 0.722,
+      "observed": 0.125
+     }
+    ],
+    "brier": 0.1618,
+    "brier_base": 0.1649,
+    "brier_naive": 0.2515,
+    "skill_vs_base": 0.019,
+    "skill_split_10_90": [
+     -0.071,
+     0.111
+    ],
+    "ece": 0.0291,
+    "rank80_coverage": 0.85,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "obe",
+    "pit_n": 12256,
+    "cover80": 0.786,
+    "cover50": 0.47,
+    "pit_hist": [
+     1427,
+     913,
+     856,
+     743,
+     956,
+     1369,
+     1442,
+     1772,
+     1582,
+     1196
+    ],
+    "n": 4803,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 339,
+      "predicted": 0.021,
+      "observed": 0.053
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 862,
+      "predicted": 0.11,
+      "observed": 0.115
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2880,
+      "predicted": 0.211,
+      "observed": 0.205
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 623,
+      "predicted": 0.374,
+      "observed": 0.401
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 87,
+      "predicted": 0.561,
+      "observed": 0.448
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 12,
+      "predicted": 0.74,
+      "observed": 0.25
+     }
+    ],
+    "brier": 0.1554,
+    "brier_base": 0.1635,
+    "brier_naive": 0.2482,
+    "skill_vs_base": 0.049,
+    "skill_split_10_90": [
+     -0.056,
+     0.165
+    ],
+    "ece": 0.0135,
+    "rank80_coverage": 0.825,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "options_buildup",
+    "pit_n": 12256,
+    "cover80": 0.769,
+    "cover50": 0.452,
+    "pit_hist": [
+     1099,
+     1150,
+     1136,
+     1086,
+     1176,
+     1265,
+     984,
+     1125,
+     1499,
+     1736
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 271,
+      "predicted": 0.026,
+      "observed": 0.033
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 773,
+      "predicted": 0.106,
+      "observed": 0.113
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3117,
+      "predicted": 0.221,
+      "observed": 0.243
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 526,
+      "predicted": 0.358,
+      "observed": 0.266
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 55,
+      "predicted": 0.567,
+      "observed": 0.145
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 6,
+      "predicted": 0.731,
+      "observed": 0.0
+     }
+    ],
+    "brier": 0.1649,
+    "brier_base": 0.1649,
+    "brier_naive": 0.3151,
+    "skill_vs_base": 0.0,
+    "skill_split_10_90": [
+     -0.12,
+     0.076
+    ],
+    "ece": 0.032,
+    "rank80_coverage": 0.805,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "options_first_line",
+    "pit_n": 12256,
+    "cover80": 0.771,
+    "cover50": 0.451,
+    "pit_hist": [
+     1439,
+     985,
+     1025,
+     1014,
+     1098,
+     1049,
+     1180,
+     1449,
+     1648,
+     1369
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 271,
+      "predicted": 0.026,
+      "observed": 0.037
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 909,
+      "predicted": 0.105,
+      "observed": 0.096
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2899,
+      "predicted": 0.219,
+      "observed": 0.225
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 589,
+      "predicted": 0.363,
+      "observed": 0.351
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 62,
+      "predicted": 0.566,
+      "observed": 0.5
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 18,
+      "predicted": 0.808,
+      "observed": 0.722
+     }
+    ],
+    "brier": 0.156,
+    "brier_base": 0.1649,
+    "brier_naive": 0.2923,
+    "skill_vs_base": 0.054,
+    "skill_split_10_90": [
+     -0.047,
+     0.165
+    ],
+    "ece": 0.0087,
+    "rank80_coverage": 0.827,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "passes_second_last",
+    "pit_n": 12256,
+    "cover80": 0.814,
+    "cover50": 0.518,
+    "pit_hist": [
+     1243,
+     1276,
+     1271,
+     1210,
+     1257,
+     1311,
+     1330,
+     1212,
+     1107,
+     1039
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 371,
+      "predicted": 0.026,
+      "observed": 0.1
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 1197,
+      "predicted": 0.105,
+      "observed": 0.17
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2491,
+      "predicted": 0.205,
+      "observed": 0.209
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 404,
+      "predicted": 0.369,
+      "observed": 0.351
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 146,
+      "predicted": 0.593,
+      "observed": 0.288
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 139,
+      "predicted": 0.848,
+      "observed": 0.403
+     }
+    ],
+    "brier": 0.1715,
+    "brier_base": 0.1649,
+    "brier_naive": 0.2957,
+    "skill_vs_base": -0.04,
+    "skill_split_10_90": [
+     -0.282,
+     0.161
+    ],
+    "ece": 0.0482,
+    "rank80_coverage": 0.804,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "poss_buildup",
+    "pit_n": 12256,
+    "cover80": 0.743,
+    "cover50": 0.421,
+    "pit_hist": [
+     1525,
+     1358,
+     1009,
+     941,
+     952,
+     1064,
+     1139,
+     1258,
+     1382,
+     1628
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 334,
+      "predicted": 0.029,
+      "observed": 0.078
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 1161,
+      "predicted": 0.102,
+      "observed": 0.12
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2482,
+      "predicted": 0.217,
+      "observed": 0.274
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 617,
+      "predicted": 0.374,
+      "observed": 0.225
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 88,
+      "predicted": 0.571,
+      "observed": 0.114
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 66,
+      "predicted": 0.794,
+      "observed": 0.091
+     }
+    ],
+    "brier": 0.1773,
+    "brier_base": 0.1649,
+    "brier_naive": 0.3256,
+    "skill_vs_base": -0.075,
+    "skill_split_10_90": [
+     -0.27,
+     0.071
+    ],
+    "ece": 0.0752,
+    "rank80_coverage": 0.817,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "poss_finish",
+    "pit_n": 12256,
+    "cover80": 0.756,
+    "cover50": 0.477,
+    "pit_hist": [
+     1497,
+     1223,
+     1205,
+     1217,
+     1201,
+     1206,
+     1170,
+     1005,
+     1044,
+     1488
+    ],
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 58,
+      "predicted": 0.034,
+      "observed": 0.103
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 922,
+      "predicted": 0.116,
+      "observed": 0.162
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3281,
+      "predicted": 0.209,
+      "observed": 0.2
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 379,
+      "predicted": 0.361,
+      "observed": 0.348
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 75,
+      "predicted": 0.577,
+      "observed": 0.48
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 33,
+      "predicted": 0.761,
+      "observed": 0.667
+     }
+    ],
+    "brier": 0.1619,
+    "brier_base": 0.1649,
+    "brier_naive": 0.2692,
+    "skill_vs_base": 0.018,
+    "skill_split_10_90": [
+     -0.073,
+     0.123
+    ],
+    "ece": 0.0192,
+    "rank80_coverage": 0.839,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "stop_reduce_pct",
+    "pit_n": 12256,
+    "cover80": 0.781,
+    "cover50": 0.508,
+    "pit_hist": [
+     1140,
+     969,
+     974,
+     1047,
+     1191,
+     1361,
+     1465,
+     1229,
+     1333,
+     1547
+    ],
+    "n": 12071,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 3955,
+      "predicted": 0.022,
+      "observed": 0.033
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 6968,
+      "predicted": 0.083,
+      "observed": 0.092
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 822,
+      "predicted": 0.208,
+      "observed": 0.22
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 183,
+      "predicted": 0.367,
+      "observed": 0.24
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 93,
+      "predicted": 0.611,
+      "observed": 0.0
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 50,
+      "predicted": 0.8,
+      "observed": 0.0
+     }
+    ],
+    "brier": 0.0784,
+    "brier_base": 0.0759,
+    "brier_naive": 0.1435,
+    "skill_vs_base": -0.033,
+    "skill_split_10_90": [
+     -0.22,
+     0.125
+    ],
+    "ece": 0.0196,
+    "rank80_coverage": 0.765,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "carries_at_speed",
+    "pit_n": 13385,
+    "cover80": 0.777,
+    "cover50": 0.544,
+    "pit_hist": [
+     1540,
+     1024,
+     963,
+     1279,
+     1454,
+     1672,
+     1601,
+     1337,
+     1067,
+     1448
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 133,
+      "predicted": 0.029,
+      "observed": 0.113
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 814,
+      "predicted": 0.107,
+      "observed": 0.128
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2878,
+      "predicted": 0.217,
+      "observed": 0.196
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 612,
+      "predicted": 0.367,
+      "observed": 0.43
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 90,
+      "predicted": 0.577,
+      "observed": 0.533
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 9,
+      "predicted": 0.74,
+      "observed": 0.667
+     }
+    ],
+    "brier": 0.1607,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2456,
+    "skill_vs_base": 0.056,
+    "skill_split_10_90": [
+     -0.056,
+     0.185
+    ],
+    "ece": 0.0291,
+    "rank80_coverage": 0.849,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "forward_momentum",
+    "pit_n": 13385,
+    "cover80": 0.791,
+    "cover50": 0.493,
+    "pit_hist": [
+     1366,
+     1363,
+     1287,
+     1404,
+     1262,
+     1310,
+     1325,
+     1324,
+     1310,
+     1434
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 39,
+      "predicted": 0.039,
+      "observed": 0.051
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 857,
+      "predicted": 0.113,
+      "observed": 0.049
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3016,
+      "predicted": 0.219,
+      "observed": 0.241
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 555,
+      "predicted": 0.362,
+      "observed": 0.373
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 67,
+      "predicted": 0.566,
+      "observed": 0.299
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 2,
+      "predicted": 0.711,
+      "observed": 0.5
+     }
+    ],
+    "brier": 0.1638,
+    "brier_base": 0.1703,
+    "brier_naive": 0.302,
+    "skill_vs_base": 0.038,
+    "skill_split_10_90": [
+     -0.057,
+     0.14
+    ],
+    "ece": 0.0322,
+    "rank80_coverage": 0.848,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "options_second_last",
+    "pit_n": 13385,
+    "cover80": 0.743,
+    "cover50": 0.462,
+    "pit_hist": [
+     1770,
+     797,
+     765,
+     924,
+     1263,
+     1486,
+     1355,
+     1535,
+     1821,
+     1669
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 389,
+      "predicted": 0.02,
+      "observed": 0.003
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 630,
+      "predicted": 0.107,
+      "observed": 0.187
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 2795,
+      "predicted": 0.222,
+      "observed": 0.246
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 552,
+      "predicted": 0.364,
+      "observed": 0.312
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 140,
+      "predicted": 0.582,
+      "observed": 0.121
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 30,
+      "predicted": 0.761,
+      "observed": 0.167
+     }
+    ],
+    "brier": 0.1762,
+    "brier_base": 0.1703,
+    "brier_naive": 0.3272,
+    "skill_vs_base": -0.035,
+    "skill_split_10_90": [
+     -0.182,
+     0.071
+    ],
+    "ece": 0.0518,
+    "rank80_coverage": 0.807,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "passes_to_behind_runs",
+    "pit_n": 13385,
+    "cover80": 0.792,
+    "cover50": 0.509,
+    "pit_hist": [
+     1449,
+     1260,
+     1225,
+     1256,
+     1348,
+     1466,
+     1462,
+     1354,
+     1226,
+     1339
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 34,
+      "predicted": 0.037,
+      "observed": 0.088
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 643,
+      "predicted": 0.115,
+      "observed": 0.124
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3329,
+      "predicted": 0.215,
+      "observed": 0.239
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 450,
+      "predicted": 0.359,
+      "observed": 0.229
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 73,
+      "predicted": 0.565,
+      "observed": 0.233
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 7,
+      "predicted": 0.731,
+      "observed": 0.143
+     }
+    ],
+    "brier": 0.1744,
+    "brier_base": 0.1703,
+    "brier_naive": 0.3536,
+    "skill_vs_base": -0.024,
+    "skill_split_10_90": [
+     -0.149,
+     0.061
+    ],
+    "ece": 0.0384,
+    "rank80_coverage": 0.828,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "passes_to_cross_runs",
+    "pit_n": 13385,
+    "cover80": 0.772,
+    "cover50": 0.473,
+    "pit_hist": [
+     1439,
+     1409,
+     1366,
+     1249,
+     1311,
+     1263,
+     1243,
+     1133,
+     1355,
+     1617
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 39,
+      "predicted": 0.035,
+      "observed": 0.128
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 629,
+      "predicted": 0.115,
+      "observed": 0.091
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3316,
+      "predicted": 0.212,
+      "observed": 0.224
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 469,
+      "predicted": 0.368,
+      "observed": 0.341
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 75,
+      "predicted": 0.576,
+      "observed": 0.427
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 8,
+      "predicted": 0.745,
+      "observed": 0.25
+     }
+    ],
+    "brier": 0.1676,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2804,
+    "skill_vs_base": 0.016,
+    "skill_split_10_90": [
+     -0.072,
+     0.139
+    ],
+    "ece": 0.019,
+    "rank80_coverage": 0.848,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "poss_finish",
+    "pit_n": 13385,
+    "cover80": 0.789,
+    "cover50": 0.507,
+    "pit_hist": [
+     1317,
+     1278,
+     1217,
+     1504,
+     1369,
+     1165,
+     1470,
+     1315,
+     1245,
+     1505
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 56,
+      "predicted": 0.031,
+      "observed": 0.179
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 655,
+      "predicted": 0.116,
+      "observed": 0.168
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3262,
+      "predicted": 0.215,
+      "observed": 0.201
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 490,
+      "predicted": 0.355,
+      "observed": 0.365
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 50,
+      "predicted": 0.582,
+      "observed": 0.54
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 23,
+      "predicted": 0.814,
+      "observed": 0.783
+     }
+    ],
+    "brier": 0.1658,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2637,
+    "skill_vs_base": 0.026,
+    "skill_split_10_90": [
+     -0.08,
+     0.144
+    ],
+    "ece": 0.0211,
+    "rank80_coverage": 0.843,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "tight_receptions",
+    "pit_n": 13385,
+    "cover80": 0.79,
+    "cover50": 0.488,
+    "pit_hist": [
+     1122,
+     1110,
+     1346,
+     1245,
+     1162,
+     1199,
+     1418,
+     1541,
+     1547,
+     1695
+    ],
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 203,
+      "predicted": 0.03,
+      "observed": 0.025
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 643,
+      "predicted": 0.104,
+      "observed": 0.087
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3064,
+      "predicted": 0.221,
+      "observed": 0.227
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 518,
+      "predicted": 0.355,
+      "observed": 0.398
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 91,
+      "predicted": 0.581,
+      "observed": 0.33
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 17,
+      "predicted": 0.754,
+      "observed": 0.412
+     }
+    ],
+    "brier": 0.1639,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2857,
+    "skill_vs_base": 0.038,
+    "skill_split_10_90": [
+     -0.054,
+     0.168
+    ],
+    "ece": 0.0179,
+    "rank80_coverage": 0.834,
+    "mean_predicted_in_top5": 5.0
+   }
+  ],
+  "roles": [
+   {
+    "group": "Full Back",
+    "name": "Inverted full-back",
+    "n": 3071,
+    "reliability": [
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 35,
+      "predicted": 0.127,
+      "observed": 0.2
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 1305,
+      "predicted": 0.257,
+      "observed": 0.244
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 1659,
+      "predicted": 0.363,
+      "observed": 0.366
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 57,
+      "predicted": 0.556,
+      "observed": 0.684
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 15,
+      "predicted": 0.818,
+      "observed": 0.867
+     }
+    ],
+    "brier": 0.2098,
+    "brier_base": 0.2145,
+    "brier_naive": 0.3745,
+    "skill_vs_base": 0.022,
+    "skill_split_10_90": [
+     -0.031,
+     0.097
+    ],
+    "ece": 0.0106,
+    "rank80_coverage": 0.858,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Midfield",
+    "name": "Number 6",
+    "n": 4748,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 227,
+      "predicted": 0.025,
+      "observed": 0.11
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 740,
+      "predicted": 0.108,
+      "observed": 0.151
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3222,
+      "predicted": 0.216,
+      "observed": 0.22
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 499,
+      "predicted": 0.364,
+      "observed": 0.305
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 45,
+      "predicted": 0.573,
+      "observed": 0.044
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 15,
+      "predicted": 0.77,
+      "observed": 0.0
+     }
+    ],
+    "brier": 0.1695,
+    "brier_base": 0.1649,
+    "brier_naive": 0.313,
+    "skill_vs_base": -0.028,
+    "skill_split_10_90": [
+     -0.186,
+     0.061
+    ],
+    "ece": 0.0271,
+    "rank80_coverage": 0.813,
+    "mean_predicted_in_top5": 5.0
+   },
+   {
+    "group": "Wide Attacker",
+    "name": "Inverted winger",
+    "n": 4536,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.05
+      ],
+      "n": 57,
+      "predicted": 0.036,
+      "observed": 0.0
+     },
+     {
+      "bin": [
+       0.05,
+       0.15
+      ],
+      "n": 502,
+      "predicted": 0.114,
+      "observed": 0.064
+     },
+     {
+      "bin": [
+       0.15,
+       0.3
+      ],
+      "n": 3512,
+      "predicted": 0.218,
+      "observed": 0.228
+     },
+     {
+      "bin": [
+       0.3,
+       0.5
+      ],
+      "n": 423,
+      "predicted": 0.354,
+      "observed": 0.348
+     },
+     {
+      "bin": [
+       0.5,
+       0.7
+      ],
+      "n": 34,
+      "predicted": 0.552,
+      "observed": 0.471
+     },
+     {
+      "bin": [
+       0.7,
+       1
+      ],
+      "n": 8,
+      "predicted": 0.739,
+      "observed": 0.625
+     }
+    ],
+    "brier": 0.1651,
+    "brier_base": 0.1703,
+    "brier_naive": 0.2959,
+    "skill_vs_base": 0.03,
+    "skill_split_10_90": [
+     -0.029,
+     0.139
+    ],
+    "ece": 0.0151,
+    "rank80_coverage": 0.838,
+    "mean_predicted_in_top5": 5.0
+   }
+  ],
+  "pooled_metrics": {
+   "n": 151386,
+   "reliability": [
+    {
+     "bin": [
+      0,
+      0.05
+     ],
+     "n": 10587,
+     "predicted": 0.025,
+     "observed": 0.048
+    },
+    {
+     "bin": [
+      0.05,
+      0.15
+     ],
+     "n": 36534,
+     "predicted": 0.102,
+     "observed": 0.11
+    },
+    {
+     "bin": [
+      0.15,
+      0.3
+     ],
+     "n": 78352,
+     "predicted": 0.22,
+     "observed": 0.227
+    },
+    {
+     "bin": [
+      0.3,
+      0.5
+     ],
+     "n": 20918,
+     "predicted": 0.362,
+     "observed": 0.349
+    },
+    {
+     "bin": [
+      0.5,
+      0.7
+     ],
+     "n": 3575,
+     "predicted": 0.58,
+     "observed": 0.435
+    },
+    {
+     "bin": [
+      0.7,
+      1
+     ],
+     "n": 1420,
+     "predicted": 0.805,
+     "observed": 0.578
+    }
+   ],
+   "brier": 0.1573,
+   "brier_base": 0.162,
+   "brier_naive": 0.2792,
+   "skill_vs_base": 0.029,
+   "skill_split_10_90": [
+    -0.107,
+    0.184
+   ],
+   "ece": 0.0145,
+   "rank80_coverage": 0.829,
+   "mean_predicted_in_top5": 5.0
+  },
+  "cover80": {
+   "mean": 0.774,
+   "min": 0.713,
+   "max": 0.828
+  },
+  "cover50_mean": 0.48
+ }
+}

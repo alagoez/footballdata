@@ -136,6 +136,10 @@ function method() {
     return `<tr><td>${h.group}</td><td>${M.metrics[h.metric].label}</td><td>${M.metrics[h.standin].label}</td><td class="num">${f(h.leaky)}</td><td class="num">${f(h.minus_test)}</td>
     <td>${h.adopted ? '<b>yes</b>' : '<span class="mute">no</span>'}</td></tr>`; }).join('')}</table>
   <p class="note">Version 3 used one split with the leak left in and kept 9 of these 25 stand-ins; version 4 keeps one.</p>
+  <h3>Are the intervals calibrated?</h3>
+  <p>Tested on held-out matches (200 random 10/10 splits, 32 event metrics): with Poisson noise, 80% intervals held only 72% of held-out counts, and top-5 calls at 0.84 came true half the time. Players vary more from match to match than Poisson
+  counts, so the model now estimates that noise per metric (quasi-likelihood dispersion, 1.0 to 4.5). With it, 80% intervals hold 77%, the calibration error of P(top 5) falls from 0.047 to 0.015, and the observed rank falls inside the 80% rank range 83% of the time.
+  The highest probabilities are still somewhat too high. Season and physical metrics have no per-match data and cannot be tested this way.</p>
   <h3>Did the version-1 stand-ins track the real metrics?</h3><table><tr><th>Group</th><th>Stand-in (season data)</th><th>Real metric (20 matches)</th><th>Players</th><th>Spearman ρ</th><th>Corrected for noise</th></tr>${prox}</table>
   <p class="note">Corrected: ρ divided by the root of both reliabilities (Spearman's correction for attenuation), shown only when both are at least 0.3. Samples are small (8–20 players), so treat single values loosely.</p>
   <p class="note">Limits: one league and one season; no outcome data, so the model ranks profiles, it does not predict success. Off-screen positions are extrapolated by SkillCorner (about 97% of identities correct, per SkillCorner).

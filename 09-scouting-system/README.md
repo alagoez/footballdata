@@ -8,28 +8,29 @@ Every role uses **SkillCorner's own metric list**. The open season aggregates la
 
 1. **The stand-ins I used first were mostly wrong.** Version 1 filled the gaps with the closest season column. Measured against the real metric, only five of the 26 stand-ins held up, with a noise-corrected ρ ≥ 0.7. Several pointed the wrong way: for full-backs, "options offered through a line" against SkillCorner's "passing options through the first line" gives **ρ = −0.47**.
 2. **Twenty matches is not enough for some metrics.** A player has a median of 2 matches of event data. Forward momentum for full-backs (reliability **0.01**) and direct disruption or regain % for centre-backs (**0.05**) are almost pure noise at that sample size. The model shrinks them to the league average, so they barely move a ranking.
-3. **Roles built mostly on event data cannot rank with confidence.** For inverted full-backs, no player has more than a **37%** chance of being in the top five. The model says so instead of pretending.
+3. **Roles built mostly on event data cannot rank with confidence.** For inverted full-backs, no player has more than a **28%** chance of being in the top five. The model says so instead of pretending.
 4. **Roles built on season data still separate players.** In the Direct striker role, L. Rose (90%) and A. Goodwin (86%) stand out, as they did in [08](../08-scouting-shortlist/).
 5. **My version-3 result was mostly leakage.** Version 3 let a season metric set the prior of an event metric and kept 9 of 25 stand-ins because they "predicted held-out matches". But the season totals already contain those matches: by group, a median 17–23% of a player's season possession minutes come from the 20 open matches. Version 4 rebuilds each stand-in match by match, takes the held-out matches out of the season total, and repeats the test over 200 random splits with a team-level bootstrap. **One stand-in survives**: passes attempted as the prior for midfielders' possessions in build-up. The rank ranges are back to version 2's (ball-playing centre-back 20.5 places, link-up striker 17.0), so the version-3 narrowing (to 17.9 and 14.1) was not real.
+6. **Version 4 was overconfident, and version 5 fixes most of it.** On held-out matches, its 80% intervals contained only 72% of the outcomes, and top-5 calls made at 0.84 came true half the time. Players' counts vary from match to match up to 4.5 times more than the Poisson model assumed. Version 5 estimates that noise per metric. Coverage rises to 77%, and the calibration error of P(top 5) falls from 0.047 to 0.015. The price is wider rank ranges, most of all for event-heavy roles (Number 6: 22.8 → 28.4 places).
 
 ![Dashboard](outputs/dashboard.png)
 
-## Roles (version 4: SkillCorner's metrics, one tested hybrid prior)
+## Roles (version 5: SkillCorner's metrics, estimated match-to-match noise, one tested hybrid prior)
 
 The metric lists come from SkillCorner's "Smarter Scouting" series (Nov–Dec 2025); see [`roles.py`](roles.py). Metrics marked * come from the 20-match event data.
 
 | Role | Metrics | Behave like | Top three, P(top 5) |
 |---|---|---|---|
-| Ball-playing centre-back | Possessions in build-up*, pass attempts through the first line*, through the second-last line*, dropping-off runs, support runs | 3.9 | B. Vriends (89%), D. Leonard (69%), B. Warland (52%) |
-| Physical centre-back | PSV-99, time to sprint, recovery press engagements*, direct disruption or regain %*, stop or reduce possession danger %* | 3.9 | D. Hall (77%), I. Hughes (46%), A. Lebib (34%) |
-| Intense full-back | High-intensity distance, overlap runs, runs ahead of the ball, pass attempts to cross-receiver runs*, recovery press engagements* | 3.3 | D. Pierias (71%), Z. de Jesus (70%), W. Scott (69%) |
-| Inverted full-back | Passing options through the first line*, pass attempts through the second-last line*, possessions in create*, forward momentum*, on-ball engagements in transition* | 4.1 | Dane Ingham (37%), S. Roux (33%), T. Aquilina (32%) |
-| Number 6 | Passing options in build-up*, possessions in build-up*, passing options through the first line*, pass attempts through the second-last line*, stop or reduce danger %* | 3.4 | Léo Sena (78%), C. Timmins (67%), K. Grozos (52%) |
-| Box-to-box midfielder | High-intensity distance, possessions in build-up*, possessions in finish*, carries at speed*, on-ball engagements* | 3.7 | F. Gallegos (57%), A. Ouahim (54%), Léo Sena (48%) |
-| Wide winger | PSV-99, carries at speed*, runs ahead of the ball, runs in behind, pass attempts to cross-receiver runs* | 4.1 | N. Mileusnić (67%), J. Drew (61%), L. Gillion (59%) |
-| Inverted winger | Passing options through the second-last line*, receptions in tight spaces*, forward momentum*, possessions in finish*, pass attempts to runs in behind* | 4.3 | R. Piscopo (52%), N. Mileusnić (52%), D. Arzani (51%) |
-| Direct striker | Runs in behind, cross-receiver runs, off-ball runs in transition*, PSV-99, sprint distance | 2.8 | L. Rose (90%), A. Goodwin (87%), M. Ruhs (66%) |
-| Link-up striker | Passing options through the second-last line*, coming-short runs, quick passes, pass attempts to runs in behind*, pass attempts to cross-receiver runs* | 3.8 | H. Ishige (77%), G. May (74%), A. Kuen (61%) |
+| Ball-playing centre-back | Possessions in build-up*, pass attempts through the first line*, through the second-last line*, dropping-off runs, support runs | 3.8 | B. Vriends (85%), D. Leonard (65%), B. Warland (36%) |
+| Physical centre-back | PSV-99, time to sprint, recovery press engagements*, direct disruption or regain %*, stop or reduce possession danger %* | 3.9 | D. Hall (72%), I. Hughes (43%), J. Donachie (31%) |
+| Intense full-back | High-intensity distance, overlap runs, runs ahead of the ball, pass attempts to cross-receiver runs*, recovery press engagements* | 3.3 | D. Pierias (70%), W. Scott (67%), Z. de Jesus (62%) |
+| Inverted full-back | Passing options through the first line*, pass attempts through the second-last line*, possessions in create*, forward momentum*, on-ball engagements in transition* | 4.0 | Dane Ingham (28%), S. Roux (26%), T. Aquilina (25%) |
+| Number 6 | Passing options in build-up*, possessions in build-up*, passing options through the first line*, pass attempts through the second-last line*, stop or reduce danger %* | 3.3 | Léo Sena (76%), J. Brillante (41%), K. Grozos (31%) |
+| Box-to-box midfielder | High-intensity distance, possessions in build-up*, possessions in finish*, carries at speed*, on-ball engagements* | 3.8 | F. Gallegos (54%), Léo Sena (45%), A. Cáceres (41%) |
+| Wide winger | PSV-99, carries at speed*, runs ahead of the ball, runs in behind, pass attempts to cross-receiver runs* | 4.1 | J. Drew (61%), N. Mileusnić (61%), Clarismario Rodrigues (52%) |
+| Inverted winger | Passing options through the second-last line*, receptions in tight spaces*, forward momentum*, possessions in finish*, pass attempts to runs in behind* | 4.3 | D. Arzani (44%), R. Piscopo (43%), Z. Clough (32%) |
+| Direct striker | Runs in behind, cross-receiver runs, off-ball runs in transition*, PSV-99, sprint distance | 2.8 | L. Rose (89%), A. Goodwin (85%), M. Ruhs (62%) |
+| Link-up striker | Passing options through the second-last line*, coming-short runs, quick passes, pass attempts to runs in behind*, pass attempts to cross-receiver runs* | 3.8 | H. Ishige (73%), G. May (73%), A. Kuen (60%) |
 
 **Behave like** is the effective number of independent metrics. Version 1's Number 6 behaved like 1.1, because all four of its stand-ins measured involvement in possession; with SkillCorner's own metrics it is 3.3. Part of that rise is noise: noisy metrics also look independent.
 
@@ -81,9 +82,56 @@ The version-3 narrowing of the ball-playing centre-back and link-up striker rang
 
 Run with `NO_HYBRID=1` to get version 2, and `SPLITS=20` for a quick run.
 
+## Version 5: are the intervals and P(top 5) calibrated?
+
+The model's selling point is that it says how sure it is. That is only worth something if it is right about it: an 80% interval should contain the outcome about 80% of the time, and of the players given P(top 5) = 0.3, about 30% should end up there. The true rates are never seen, but held-out matches are. [`calibration.py`](calibration.py) runs this test on the posterior predictive:
+
+1. 200 random splits of the 20 open matches into 10 training and 10 held-out matches.
+2. On the training matches, each event metric is fitted exactly as `model.py` fits it, per position group, and each player's posterior is formed.
+3. The held-out matches are predicted from the posterior, given each player's held-out minutes. The checks:
+   - **Interval coverage and PIT.** This uses the randomised probability integral transform for counts (Czado, Gneiting & Held, 2009). If the model is calibrated, the PIT values are uniform, so 80% of them fall between 0.1 and 0.9.
+   - **Top 5.** The held-out counts are simulated 1,000 times, and players are ranked by held-out rate. The predicted P(top 5) is then compared with how often each player really was in the held-out top 5, with the Brier score (Brier, 1950) as the measure. There are two baselines. One gives every player 5 / n. The other is a naive scout who picks the top 5 by raw training rate.
+   - **Rank range.** Does the predicted 80% range of the held-out rank contain the observed rank?
+
+The test covers 32 event metric × position group pairs. It also covers the three roles built only from event data: inverted full-back, Number 6 and inverted winger, each scored as the equal-weight mean z-score. Players are ranked if they have 30+ held-out minutes.
+
+**Version 4 was overconfident.** Its 80% intervals contained a mean of **72%** of the held-out counts, and the worst metric only 57%. Its most confident top-5 calls, predicted at 0.84, came true half the time (0.50). The cause is the noise model. Version 4 assumes a player's counts vary from match to match like Poisson counts. They vary more than that, because the opponent, the score and the player's job change from match to match.
+
+**The fix: estimate the noise** ([`noise.py`](noise.py)). For each metric and position group, the dispersion D is the Pearson χ² of each match against the player's own rate, over its degrees of freedom. This is the quasi-likelihood approach (McCullagh & Nelder, 1989). D = 1 is Poisson. The model then treats the noise as D times Poisson: counts and exposures are divided by D in the update. In the test, D is estimated on the training matches only.
+
+| Check, 200 splits | Version 4, Poisson noise | Version 5, estimated noise | Calibrated |
+|---|---|---|---|
+| Held-out counts inside the 80% interval (mean, 32 rows) | 72% (57–80%) | **77%** (71–83%) | 80% |
+| Inside the 50% interval | 44% | **48%** | 50% |
+| Top 5: expected calibration error | 0.047 | **0.015** | 0 |
+| Top 5: the most confident calls (predicted ≈ 0.8) | 0.84 → 0.50 | 0.81 → 0.58 | equal |
+| Top 5: Brier score (base rate 0.162, naive scout 0.279) | 0.162 | **0.157** | lower is better |
+| Observed held-out rank inside the 80% rank range | 78% | **83%** | 80% |
+| Number 6 role: calibration error / rank-range coverage | 0.116 / 68% | **0.027 / 81%** | 0 / 80% |
+
+![Calibration](outputs/calibration.png)
+
+- **D is far from 1.** For event metrics it ranges from 1.0 to 4.5 when estimated on all 20 matches. It is highest for passing options and on-ball engagements, which depend heavily on the opponent. For the season counts it ranges from 1.0 to 2.1, measured on their match-by-match rebuild ([`standins.py`](standins.py)). Physical metrics keep their published match-to-match CVs.
+- **Calibrated is not the same as sharp.** With about one held-out match per player, the held-out top 5 is mostly noise. Even the calibrated model beats the base rate by only 3% in Brier score (0.157 vs 0.162). The naive scout, who trusts raw rates, does much worse, at 0.279. That gap is the point of the shrinkage. The model's main value on this sample is to say correctly that it does not know, rather than to pick the top 5.
+- **The highest probabilities are still too high** (0.81 → 0.58). About 1% of predictions fall in that bin. The test covers only event metrics; season and physical metrics have no per-match data, so they cannot be checked this way.
+
+What it changes in the rankings: every role is less certain, and most so the event-heavy ones.
+
+| Role | Top P(top 5), v4 → v5 | Mean 80% rank range, v4 → v5 |
+|---|---|---|
+| Number 6 | 0.78 → 0.76 | 22.8 → 28.4 |
+| Inverted winger | 0.52 → 0.44 | 23.3 → 26.6 |
+| Ball-playing centre-back | 0.89 → 0.85 | 20.5 → 23.8 |
+| Box-to-box midfielder | 0.57 → 0.54 | 27.2 → 30.7 |
+| Inverted full-back | 0.37 → 0.28 | 32.6 → 35.0 |
+| Link-up striker | 0.77 → 0.73 | 17.0 → 19.0 |
+| Direct striker | 0.90 → 0.89 | 11.1 → 12.0 |
+
+Run with `NO_DISPERSION=1` for version 4's Poisson noise. The hybrid test of version 4 still uses Poisson noise; the one adopted stand-in passes again in version 5 (+4.1 [+1.4, +6.8]).
+
 ## Did the version-1 stand-ins track the real metrics?
 
-Each row compares a season-data stand-in with SkillCorner's metric from the 20 matches, among players with 5+ matches and at least 60 event minutes. **Caveat found in version 4:** the season stand-in also contains those 20 matches, so these correlations share the overlap that inflated the version-3 test and are probably too high; a cleaned table is still to do. *Corrected* is Spearman's (1904) correction for attenuation, ρ / √(reliability × reliability). It is shown only when both reliabilities are at least 0.3. With 8–20 players per row, treat single values loosely: the 90% intervals (Fisher z, with the Spearman variance of Fieller, Hartley & Pearson, 1957) are in `outputs/scouting.json` and are wide, for example +0.58 [+0.25, +0.79] for centre-backs' line-breaking passes against passes through the first line.
+Each row compares a season-data stand-in with SkillCorner's metric from the 20 matches, among players with 5+ matches and at least 60 event minutes. **Caveat found in version 4:** the season stand-in also contains those 20 matches, so these correlations share the overlap that inflated the version-3 test and are probably too high; a cleaned table is still to do. The table uses version 4's Poisson noise (`NO_DISPERSION=1`). With version 5's estimated noise the raw ρ values barely move, but the reliabilities fall, so fewer rows pass the 0.3 bar for a corrected value. *Corrected* is Spearman's (1904) correction for attenuation, ρ / √(reliability × reliability). It is shown only when both reliabilities are at least 0.3. With 8–20 players per row, treat single values loosely: the 90% intervals (Fisher z, with the Spearman variance of Fieller, Hartley & Pearson, 1957) are in `outputs/scouting.json` and are wide, for example +0.58 [+0.25, +0.79] for centre-backs' line-breaking passes against passes through the first line.
 
 | Group | Stand-in | Real metric | n | ρ | Corrected |
 |---|---|---|---|---|---|
@@ -118,8 +166,8 @@ The pattern is clear. Where the stand-in counts the same kind of action, it work
 
 1. **Exposure.** Every count is turned back into a total with its exposure: minutes of team possession for P30 TIP, minutes out of possession for P30 OTIP. Event-data exposures come from each match file.
 2. **Shrinkage, per position group and metric** (empirical Bayes; Efron & Morris, 1975):
-   - Counts use a Gamma-Poisson model.
-   - Shares of on-ball engagements use a Beta-binomial model.
+   - Counts use a Gamma-Poisson model, with the noise scaled by an estimated dispersion D per metric and group (quasi-likelihood, version 5).
+   - Shares of on-ball engagements use a Beta-binomial model, scaled the same way.
    - Physical per-match averages use a normal-normal model. The match-to-match noise is 16.2% for high-speed running and 30.8% for sprint distance (Gregson et al., 2010). 16.2% is also used, as an approximation, for high-intensity distance and counts.
    - Season peaks (PSV-99, time to sprint) are not shrunk, but need 5+ matches.
    - A player with no event coverage keeps the prior for event metrics: the league average with its full uncertainty.
@@ -162,6 +210,8 @@ python 09-scouting-system/events.py           # -> data/skillcorner/event_metric
 python 09-scouting-system/standins.py         # -> season stand-ins rebuilt per match, with their calibration
 python 09-scouting-system/model.py            # -> outputs/scouting.json (NO_HYBRID=1 for version 2; about 2 minutes)
 python 09-scouting-system/build_dashboard.py  # -> outputs/dashboard.html
+python 09-scouting-system/calibration.py      # -> outputs/calibration.json (about 4 minutes)
+python 09-scouting-system/plot_calibration.py # -> outputs/calibration.png
 ```
 
 Data, from [SkillCorner open data](https://github.com/SkillCorner/opendata):
@@ -171,9 +221,12 @@ Data, from [SkillCorner open data](https://github.com/SkillCorner/opendata):
 ## Sources
 
 - SkillCorner open data, A-League 2024/25 (MIT licence), and the "Smarter Scouting: Profiling Players Beyond the Position Group" series (centre-backs, full-backs, midfielders, wingers, strikers; SkillCorner, 2025).
+- Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review* 78(1), 1–3.
+- Czado, C., Gneiting, T. & Held, L. (2009). Predictive model assessment for count data. *Biometrics* 65(4), 1254–1261.
 - Efron, B. & Morris, C. (1975). Data analysis using Stein's estimator and its generalizations. *Journal of the American Statistical Association* 70, 311–319.
 - Franks, A., D'Amour, A., Cervone, D. & Bornn, L. (2016). Meta-analytics: tools for understanding the statistical properties of sports metrics. *Journal of Quantitative Analysis in Sports* 12(4), 151–165.
 - Gregson, W., Drust, B., Atkinson, G. & Di Salvo, V. (2010). Match-to-match variability of high-speed activities in Premier League soccer. *International Journal of Sports Medicine* 31(4), 237–242.
+- McCullagh, P. & Nelder, J. A. (1989). *Generalized Linear Models*, 2nd ed. Chapman & Hall.
 - Pappalardo, L. et al. (2019). PlayeRank. *ACM Transactions on Intelligent Systems and Technology* 10(5), 59.
 - Fay, R. E. & Herriot, R. A. (1979). Estimates of income for small places: an application of James-Stein procedures to census data. *Journal of the American Statistical Association* 74, 269–277.
 - Fieller, E. C., Hartley, H. O. & Pearson, E. S. (1957). Tests for rank correlation coefficients. I. *Biometrika* 44(3/4), 470–481.
