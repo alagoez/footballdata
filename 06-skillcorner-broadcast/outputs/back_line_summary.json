@@ -1,0 +1,106 @@
+{
+  "matches": [
+    "Brisbane FC - Perth Glory",
+    "CC Mariners - Melbourne City",
+    "Sydney FC - Adelaide United",
+    "Melbourne City - Macarthur FC"
+  ],
+  "seconds": 13148,
+  "spearman_line_vs_ball_depth": 0.902915522069043,
+  "all_frames": [
+    {
+      "ball_depth": "0-30 m",
+      "seconds": 2607,
+      "back4_all_on_screen_pct": 83.19907940161104,
+      "back4_none_on_screen_pct": 4.794783275795933,
+      "space_tight_m2": 151.72500000000002,
+      "space_loose_m2": 223.12500000000003
+    },
+    {
+      "ball_depth": "30-45 m",
+      "seconds": 2084,
+      "back4_all_on_screen_pct": 77.49520153550864,
+      "back4_none_on_screen_pct": 3.1190019193857963,
+      "space_tight_m2": 223.12500000000003,
+      "space_loose_m2": 267.75
+    },
+    {
+      "ball_depth": "45-60 m",
+      "seconds": 2794,
+      "back4_all_on_screen_pct": 55.153901216893345,
+      "back4_none_on_screen_pct": 9.520400858983537,
+      "space_tight_m2": 187.425,
+      "space_loose_m2": 303.45000000000005
+    },
+    {
+      "ball_depth": "60-75 m",
+      "seconds": 2793,
+      "back4_all_on_screen_pct": 28.71464375223774,
+      "back4_none_on_screen_pct": 28.07017543859649,
+      "space_tight_m2": 182.9625,
+      "space_loose_m2": 312.375
+    },
+    {
+      "ball_depth": "75-105 m",
+      "seconds": 2868,
+      "back4_all_on_screen_pct": 5.090655509065551,
+      "back4_none_on_screen_pct": 57.77545327754533,
+      "space_tight_m2": 176.26875,
+      "space_loose_m2": 240.97500000000002
+    }
+  ],
+  "back4_on_screen_only": [
+    {
+      "ball_depth": "0-30 m",
+      "seconds": 2169,
+      "back4_all_on_screen_pct": 100.0,
+      "back4_none_on_screen_pct": 0.0,
+      "space_tight_m2": 174.03750000000002,
+      "space_loose_m2": 232.05
+    },
+    {
+      "ball_depth": "30-45 m",
+      "seconds": 1615,
+      "back4_all_on_screen_pct": 100.0,
+      "back4_none_on_screen_pct": 0.0,
+      "space_tight_m2": 236.51250000000002,
+      "space_loose_m2": 267.75
+    },
+    {
+      "ball_depth": "45-60 m",
+      "seconds": 1541,
+      "back4_all_on_screen_pct": 100.0,
+      "back4_none_on_screen_pct": 0.0,
+      "space_tight_m2": 169.57500000000002,
+      "space_loose_m2": 307.9125
+    },
+    {
+      "ball_depth": "60-75 m",
+      "seconds": 802,
+      "back4_all_on_screen_pct": 100.0,
+      "back4_none_on_screen_pct": 0.0,
+      "space_tight_m2": 227.5875,
+      "space_loose_m2": 258.82500000000005
+    },
+    {
+      "ball_depth": "75-105 m",
+      "seconds": 146,
+      "back4_all_on_screen_pct": 100.0,
+      "back4_none_on_screen_pct": 0.0,
+      "space_tight_m2": 298.9875,
+      "space_loose_m2": 303.45000000000005
+    }
+  ],
+  "raw_speed_over_12_ms": {
+    "detected": {
+      "impossible": 12,
+      "pairs": 2433924,
+      "pct": 0.0004930310067200126
+    },
+    "extrapolated": {
+      "impossible": 10,
+      "pairs": 1474327,
+      "pct": 0.0006782755792982154
+    }
+  }
+}
