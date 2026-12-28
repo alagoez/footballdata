@@ -14,7 +14,7 @@ Every role uses **SkillCorner's own metric list**. The open season aggregates la
 6. **Version 4 was overconfident, and version 5 fixes most of it.** On held-out matches, its 80% intervals contained only 72% of the outcomes, and top-5 calls made at 0.84 came true half the time. Players' counts vary from match to match up to 4.5 times more than the Poisson model assumed. Version 5 estimates that noise per metric. Coverage rises to 77%, and the calibration error of P(top 5) falls from 0.047 to 0.015. The price is wider rank ranges, most of all for event-heavy roles (Number 6: 22.8 → 28.4 places).
 7. **A value metric and clips, as context.** Version 6 adds xT added (the grid from project 02) and SkillCorner's EPV to every profile. It also adds 110 tracking clips of a player's best action. At 2 matches per player both value metrics are mostly noise (reliability 0.00–0.51), and they agree only moderately with each other (Spearman 0.40). So they inform a scout rather than rank players.
 
-![Dashboard](outputs/dashboard.png)
+![Dashboard: the Direct striker ranking, with A. Goodwin's profile, value metrics and a frame from his tracking clip](outputs/dashboard.png)
 
 ## Roles (version 5: SkillCorner's metrics, estimated match-to-match noise, one tested hybrid prior)
 
